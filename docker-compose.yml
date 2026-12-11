@@ -1,0 +1,38 @@
+services:
+  homeassistant:
+    image: ${REGISTRY_IMAGE}/ha:latest
+    restart: unless-stopped
+    ports:
+      - "${HA_PORT:-8333}:8123"
+    volumes:
+      - ha_config:/config
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+    depends_on: [mqtt]
+    # Raspberry Pi-like limits (see .env.example for presets)
+    cpus: ${PI_CPUS:-2.0}
+    mem_limit: ${PI_MEM:-2g}
+    memswap_limit: ${PI_MEM:-2g}
+    pids_limit: 1024
+
+  mqtt:
+    image: ${REGISTRY_IMAGE}/mqtt:latest
+    restart: unless-stopped
+    volumes:
+      - mqtt_data:/mosquitto/data
+    mem_limit: 128m
+
+  simulator:
+    image: ${REGISTRY_IMAGE}/simulator:latest
+    restart: unless-stopped
+    depends_on: [mqtt]
+    environment:
+      MQTT_HOST: mqtt
+      SCENARIO: ${SCENARIO:-normal}
+      TICK_SECONDS: ${TICK_SECONDS:-5}
+      TIME_SPEEDUP: ${TIME_SPEEDUP:-1}
+    mem_limit: 64m
+
+volumes:
+  ha_config:
+  mqtt_data:

@@ -1,0 +1,60 @@
+title: Camper
+views:
+  - title: Overview
+    path: overview
+    cards:
+      - type: gauge
+        entity: sensor.camper_battery_soc
+        name: Battery
+        min: 0
+        max: 100
+        severity:
+          green: 50
+          yellow: 20
+          red: 0
+      - type: gauge
+        entity: sensor.camper_solar_power
+        name: Solar
+        min: 0
+        max: 400
+        unit: W
+      - type: entities
+        title: Power
+        entities:
+          - sensor.camper_battery_voltage
+          - sensor.camper_battery_current
+          - sensor.camper_solar_power
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.camper_fresh_water
+            name: Fresh water
+          - type: gauge
+            entity: sensor.camper_grey_water
+            name: Grey water
+            severity:
+              green: 0
+              yellow: 70
+              red: 90
+      - type: entities
+        title: Climate
+        entities:
+          - sensor.camper_interior_temperature
+          - sensor.camper_exterior_temperature
+          - sensor.camper_fridge_temperature
+      - type: entities
+        title: Controls
+        entities:
+          - switch.camper_water_pump
+          - switch.camper_heater
+          - binary_sensor.camper_door
+          - binary_sensor.camper_window
+      - type: history-graph
+        title: Battery and solar
+        hours_to_show: 12
+        entities:
+          - sensor.camper_battery_soc
+          - sensor.camper_solar_power
+      - type: map
+        entities:
+          - device_tracker.camper_gps

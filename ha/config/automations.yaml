@@ -1,0 +1,49 @@
+- id: camper_low_battery_alert
+  alias: Camper - low battery alert
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.camper_battery_soc
+      below: 20
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: Low battery
+        message: "House battery at {{ states('sensor.camper_battery_soc') }}%"
+
+- id: camper_heater_off_low_soc
+  alias: Camper - heater off at low battery
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.camper_battery_soc
+      below: 15
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.camper_heater
+
+- id: camper_pump_off_low_water
+  alias: Camper - pump off when fresh water low
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.camper_fresh_water
+      below: 10
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.camper_water_pump
+    - action: persistent_notification.create
+      data:
+        title: Fresh water low
+        message: "Fresh water at {{ states('sensor.camper_fresh_water') }}%"
+
+- id: camper_freeze_warning
+  alias: Camper - freeze warning
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.camper_exterior_temperature
+      below: 1
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: Freeze warning
+        message: "Outside is {{ states('sensor.camper_exterior_temperature') }} °C - drain water lines."

@@ -1,0 +1,32 @@
+default_config:
+
+homeassistant:
+  name: Camper
+  unit_system: metric
+  time_zone: Europe/Berlin
+
+# Broker is a sibling container; MQTT integration is configured via UI
+# (host: mqtt, port: 1883) unless a config entry is added automatically below.
+
+# Go easy on the SD card, like a real Pi would need.
+recorder:
+  commit_interval: 30
+  purge_keep_days: 3
+  exclude:
+    domains:
+      - updater
+
+logger:
+  default: warning
+
+automation: !include automations.yaml
+
+lovelace:
+  mode: storage
+  dashboards:
+    camper-dash:
+      mode: yaml
+      title: Camper
+      icon: mdi:caravan
+      show_in_sidebar: true
+      filename: dashboards/camper.yaml
