@@ -167,6 +167,11 @@
     #tab-overview .ovbottom{grid-column:1 / span 2;grid-row:3;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
     #tab-overview .strip .ltile{padding:8px 12px}
   }
+
+  #hadlg{position:fixed;inset:0;background:#000a;z-index:100;align-items:center;justify-content:center;padding:20px} #hadlg[style*="flex"]{display:flex!important}
+  .hacard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(520px,100%)} .hacard input{width:100%;box-sizing:border-box;background:#0c131a;color:var(--fg);border:1px solid var(--line);padding:0 14px;margin-top:4px}
+  .hacard h2{font-size:18px;text-transform:none;letter-spacing:0;margin:0 0 8px}
+  #pill-ha{cursor:pointer;font:inherit;color:inherit} #pill-ha.ok{border-color:#30d158;color:#6ddf8a} #pill-ha.bad{border-color:#ff453a;color:#ff8a80}
 </style>
 </head>
 <body>
@@ -176,7 +181,7 @@
   <button class="pill ok" id="pill-lock">🔒 Cabin locked</button>
   <button class="pill ok" id="pill-shore">🔌 Shore power · 230 V</button>
   <span class="pill ok">● Parked · Camping Lac Bleu</span>
-  <span class="pill" id="pill-pi">Pi 4 · 2 CPU / 2 GB</span>
+  <button class="pill" id="pill-ha" title="Home Assistant connection">⚪ Demo data</button><span class="pill" id="pill-pi">Pi 4 · 2 CPU / 2 GB</span>
   <span class="pill" id="clock">--:--</span>
 </header>
 <nav class="tabs">
@@ -186,11 +191,11 @@
 
 <section class="tab on" id="tab-overview">
 <div class="strip">
-  <div class="ltile"><i class="dot" style="background:var(--water)"></i><div><span>Fresh water</span><b>68%</b></div><div class="bar"><i style="width:68%;background:var(--water)"></i></div><small>≈ 95 L · 2.5 days</small></div>
-  <div class="ltile"><i class="dot" style="background:var(--grey)"></i><div><span>Grey water</span><b>34%</b></div><div class="bar"><i style="width:34%;background:var(--grey)"></i></div><small>full in ~3 days</small></div>
-  <div class="ltile"><i class="dot" style="background:var(--gas)"></i><div><span>Gas 1 × 11 kg</span><b>52%</b></div><div class="bar"><i style="width:52%;background:var(--gas)"></i></div><small>≈ 5.7 kg · ~6 days</small></div>
-  <div class="ltile"><i class="dot" style="background:var(--bat)"></i><div><span>House battery</span><b>87%</b></div><div class="bar"><i style="width:87%;background:var(--bat)"></i></div><small>13.1 V · +6.2 A</small></div>
-  <div class="ltile"><i class="dot" style="background:var(--sun)"></i><div><span>Solar</span><b>312 W</b></div><div class="bar"><i style="width:78%;background:var(--sun)"></i></div><small>2.1 kWh today</small></div>
+  <div class="ltile" data-live="fresh"><i class="dot" style="background:var(--water)"></i><div><span>Fresh water</span><b>68%</b></div><div class="bar"><i style="width:68%;background:var(--water)"></i></div><small>≈ 95 L · 2.5 days</small></div>
+  <div class="ltile" data-live="grey"><i class="dot" style="background:var(--grey)"></i><div><span>Grey water</span><b>34%</b></div><div class="bar"><i style="width:34%;background:var(--grey)"></i></div><small>full in ~3 days</small></div>
+  <div class="ltile" data-live="gas"><i class="dot" style="background:var(--gas)"></i><div><span>Gas 1 × 11 kg</span><b>52%</b></div><div class="bar"><i style="width:52%;background:var(--gas)"></i></div><small>≈ 5.7 kg · ~6 days</small></div>
+  <div class="ltile" data-live="batt"><i class="dot" style="background:var(--bat)"></i><div><span>House battery</span><b>87%</b></div><div class="bar"><i style="width:87%;background:var(--bat)"></i></div><small>13.1 V · +6.2 A</small></div>
+  <div class="ltile" data-live="solar"><i class="dot" style="background:var(--sun)"></i><div><span>Solar</span><b>312 W</b></div><div class="bar"><i style="width:78%;background:var(--sun)"></i></div><small>2.1 kWh today</small></div>
 </div>
 <section class="card" id="hero">
   <div id="plan"><svg id="planSvg" viewBox="0 0 1000 470" role="img" aria-label="Challenger 260 floor plan"></svg>
@@ -218,8 +223,8 @@
 </div>
 <div class="ovbottom">
   <div class="mini"><h3>Security</h3><div class="mrow"><span>Doors <b data-bind="secDoors"></b></span><span>Windows <b data-bind="secWindows"></b></span></div><div class="msub">Shore: <span data-bind="shoreRow"></span></div></div>
-  <a class="mini" href="#power"><h3>Power</h3><div class="mrow"><span>Solar <b class="pos">312 W</b></span><span>Use <b data-bind="usageW"></b></span><span>Net <b class="pos" data-bind="netW"></b></span></div><div id="spark" hidden></div></a>
-  <div class="mini"><h3>Vehicle</h3><div class="mrow"><span>Diesel <b>64%</b></span><span>Range <b>520 km</b></span></div><div class="msub">12.6 V starter · service in 1 800 km</div></div>
+  <a class="mini" href="#power"><h3>Power</h3><div class="mrow"><span>Solar <b class="pos" data-bind="solarW"></b></span><span>Use <b data-bind="usageW"></b></span><span>Net <b class="pos" data-bind="netW"></b></span></div><div id="spark" hidden></div></a>
+  <div class="mini"><h3>Vehicle</h3><div class="mrow"><span>Diesel <b data-bind="fuelPct"></b></span><span>Range <b data-bind="fuelRange"></b></span></div><div class="msub"><span data-bind="odoTxt"></span> · starter <span data-bind="startV"></span></div></div>
   <div class="mini"><h3>Weather · Lac Bleu</h3><div class="mrow"><span><b>17°</b> cloudy</span><span class="rainc">🌧 Showers 15:00</span></div><div class="msub">Wind 18 km/h SW · tomorrow ☀ 21°</div></div>
   <a class="mini" href="#trips"><h3>Next stop</h3><div class="mrow"><span><b>Annecy</b></span><span>164 km · 2 h 10</span></div><div class="msub rainc">☔ Rain in ~35 min · dry spot 1 h 40 SE</div></a>
 </div>
@@ -248,16 +253,16 @@
 
 <section class="tab" id="tab-power">
   <div class="grid g4" style="margin-bottom:12px">
-    <div class="tile"><span>Battery</span><b>87% <small class="muted">13.1 V</small></b></div>
+    <div class="tile"><span>Battery</span><b><span data-bind="battPct"></span> <small class="muted" data-bind="battV"></small></b></div>
     <div class="tile"><span>Charging now</span><b class="pos" data-bind="chargeW"></b></div>
     <div class="tile"><span>Consumption now</span><b class="neg" data-bind="usageNeg"></b></div>
-    <div class="tile"><span>Full in</span><b>1 h 40</b></div>
+    <div class="tile"><span>Full in</span><b data-bind="fullIn"></b></div>
   </div>
   <div class="grid" style="grid-template-columns:2fr 1fr">
     <section class="card"><h2>Power over time <span class="rng" data-range="power"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2>
       <div class="legend" id="lg-power"></div><div class="chart" id="ch-power"></div></section>
     <section class="card"><h2>Charging sources</h2>
-      <div class="kv"><span>☀ Solar MPPT (3 × 100 W)</span><span class="pos">312 W</span><span>🚗 Alternator (B2B 30 A)</span><span class="muted">idle</span><span>🔌 Shore charger</span><span data-bind="shoreRow"></span></div>
+      <div class="kv"><span>☀ Solar MPPT (3 × 100 W)</span><span class="pos" data-bind="solarW"></span><span>🚗 Alternator (B2B 30 A)</span><span class="muted">idle</span><span>🔌 Shore charger</span><span data-bind="shoreRow"></span></div>
       <h2 style="margin-top:12px">Who uses the power</h2>
       <div class="cons"><span>Fridge</span><div class="bar"><i style="width:42%;background:#3fb6a8"></i></div><span>48 W</span></div>
       <div class="cons"><span>Pi + router</span><div class="bar"><i style="width:24%;background:#5aa0ff"></i></div><span>16 W</span></div>
@@ -274,9 +279,9 @@
   <div class="grid" style="grid-template-columns:1.1fr 1fr">
     <section class="card"><h2>Tanks</h2>
       <div class="grid g3">
-        <div class="tank"><div class="tankbox"><i style="height:68%;background:var(--water)"></i></div><div><b style="font-size:22px">68%</b><div class="muted small">Fresh<br>95 L / 140 L<br>~2.5 days</div></div></div>
-        <div class="tank"><div class="tankbox"><i style="height:34%;background:var(--grey)"></i></div><div><b style="font-size:22px">34%</b><div class="muted small">Grey<br>48 L / 140 L<br>~3 days left</div></div></div>
-        <div class="tank"><div class="tankbox"><i style="height:52%;background:var(--gas)"></i></div><div><b style="font-size:22px">52%</b><div class="muted small">Gas<br>5.7 kg / 11 kg<br>~6 days</div></div></div>
+        <div class="tank" data-tank="fresh"><div class="tankbox"><i style="height:68%;background:var(--water)"></i></div><div><b style="font-size:22px">68%</b><div class="muted small">Fresh<br>95 L / 140 L<br>~2.5 days</div></div></div>
+        <div class="tank" data-tank="grey"><div class="tankbox"><i style="height:34%;background:var(--grey)"></i></div><div><b style="font-size:22px">34%</b><div class="muted small">Grey<br>48 L / 140 L<br>~3 days left</div></div></div>
+        <div class="tank" data-tank="gas"><div class="tankbox"><i style="height:52%;background:var(--gas)"></i></div><div><b style="font-size:22px">52%</b><div class="muted small">Gas<br>5.7 kg / 11 kg<br>~6 days</div></div></div>
       </div>
       <div class="small muted" style="margin-top:10px">No toilet cassette level: this camper has no cassette sensor.</div></section>
     <section class="card"><h2>Pump &amp; valves</h2>
@@ -353,6 +358,12 @@
 </section>
 
 <div id="rotate"><span style="flex:1">📱↻ Rotate the tablet to landscape for the full dashboard.</span><button class="btn" onclick="this.parentNode.classList.remove('show')">OK</button></div>
+<div id="hadlg" style="display:none"><div class="hacard"><h2>Connect to Home Assistant</h2>
+  <p class="small muted">Create a <b>long-lived access token</b> in HA (profile → Security → Long-lived access tokens). It is stored only in this browser.</p>
+  <label class="small muted">Home Assistant URL</label><input type="text" id="ha-url" placeholder="http://192.168.1.10:8333">
+  <label class="small muted" style="margin-top:10px">Access token</label><input type="text" id="ha-token" placeholder="eyJhbGciOi…">
+  <div id="ha-msg" class="small" style="margin:10px 0;min-height:18px"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="ha-demo">Use demo data</button><button class="btn on" id="ha-go">Connect</button></div></div></div>
 <div id="toast"></div>
 <script>if(matchMedia("(orientation:portrait) and (max-width:900px)").matches)document.getElementById("rotate").classList.add("show")</script>
 <!--BUNDLE-->

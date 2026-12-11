@@ -82,10 +82,10 @@ o += LIGHTS.map(l => `<g class="zone lightico" data-light="${l.id}" data-tip="<b
 
 // ---- cab/door lock + shore power
 o += [['door', 3.09, 1.78], ['cabL', 5.95, 0.22], ['cabR', 5.95, 1.83]].map(([id, x, y]) => `<g class="zone" data-act="lock" data-tip="<b>Cabin lock</b><br>{{lock}}<br><i>click to lock / unlock all</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/><text class="locktxt" x="${X(x)}" y="${Y(y) + 5}" font-size="15" text-anchor="middle" style="pointer-events:none">🔒</text></g>`).join('');
-o += pill(3.3, -0.22, '☀ 312 W · 3 panels', '#ffd166') + pill(6.1, -0.22, '☁ 17 °C outside', '#8fb4e6');
+o += pill(3.3, -0.22, '☀ 312 W · 3 panels', '#ffd166', 'chipSolar') + pill(6.1, -0.22, '☁ 17 °C outside', '#8fb4e6', 'chipExt');
 o += `<g id="shore" class="zone" data-act="shore" data-tip="<b>Shore power</b><br>{{shore}}<br><i>click to simulate plug / unplug</i>"><g id="shorePlug"><rect x="${X(0.62) - 90}" y="${Y(-0.22) - 24}" width="180" height="48" fill="transparent"/>${pill(0.62, -0.22, '🔌 230 V · 3.1 A', '#6ddf8a')}</g></g>`;
-o += `<g id="chipHeat" style="display:none">${pill(4.11, 1.35, '🔥 Webasto → 21 °C', '#ff9f43')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, '🌀 fan on', '#8fb4e6')}</g>`;
-o += pill(2.33, 1.38, '4.8 °C', '#3fb6a8') + pill(6.1, 1.05, '23 °C', '#3fb6a8') + `<g id="chipLounge">${pill(4.8, 1.17, '21.4 °C · 58%', '#3fb6a8')}</g>`;
+o += `<g id="chipHeat" style="display:none">${pill(4.11, 1.35, '🔥 Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, '🌀 fan on', '#8fb4e6')}</g>`;
+o += pill(2.33, 1.38, '4.8 °C', '#3fb6a8', 'chipFridge') + pill(6.1, 1.05, '23 °C', '#3fb6a8', 'chipCab') + `<g id="chipLounge">${pill(4.8, 1.17, '21.4 °C · 58%', '#3fb6a8', 'pillLounge')}</g>`;
 
 // ---- under-floor strip
 function cap(x0, x1, pct, col, label, tip, id) {
@@ -94,8 +94,8 @@ function cap(x0, x1, pct, col, label, tip, id) {
     + `<text x="${px + w / 2}" y="${py + 19}" font-size="13.5" fill="#fff" text-anchor="middle" font-weight="600">${label} ${pct}%</text>`, id ? `id="${id}"` : '');
 }
 o += T(0.07, 2.4, 'UNDER FLOOR', 11, '#5c7188', 'start', 'letter-spacing="1.5"');
-o += cap(1.9, 3.05, 68, '#2f86d6', 'Fresh', '<b>Fresh water</b><br>95 L of 140 L (68%)', 'capFresh') + cap(3.15, 4.3, 34, '#6c7885', 'Grey', '<b>Grey water</b><br>48 L of 140 L (34%)')
-  + cap(4.4, 5.05, 52, '#e08a32', 'Gas', '<b>Gas bottle</b><br>11 kg · 52% · ~5.7 kg') + cap(5.15, 5.95, 87, '#3fae67', 'Batt', '<b>House battery</b><br>87% · 13.1 V · +6.2 A');
+o += cap(1.9, 3.05, 68, '#2f86d6', 'Fresh', '<b>Fresh water</b><br>95 L of 140 L (68%)', 'capFresh') + cap(3.15, 4.3, 34, '#6c7885', 'Grey', '<b>Grey water</b><br>48 L of 140 L (34%)', 'capGrey')
+  + cap(4.4, 5.05, 52, '#e08a32', 'Gas', '<b>Gas bottle</b><br>11 kg · 52% · ~5.7 kg', 'capGas') + cap(5.15, 5.95, 87, '#3fae67', 'Batt', '<b>House battery</b><br>87% · 13.1 V · +6.2 A', 'capBatt');
 svg.innerHTML = o;
 
 /* ---------- hover tips + clicks ---------- */
@@ -124,7 +124,17 @@ svg.addEventListener('click', e => {
 
 /* ---------- api ---------- */
 const $ = (sel, r = svg) => r.querySelector(sel), $$ = (sel, r = svg) => [...r.querySelectorAll(sel)];
+const setPill = (g, txt) => { if (!g) return; const r = $('rect', g), t = $('text', g), cx = +t.getAttribute('x'), w = txt.length * 7.4 + 22; r.setAttribute('width', w); r.setAttribute('x', cx - w / 2); t.textContent = txt; };
 export const api = {
+  setInfo(i) {   // any of: solar, ext, fridge, cab, lounge, heat (strings)
+    const m = { solar: '#chipSolar', ext: '#chipExt', fridge: '#chipFridge', cab: '#chipCab', lounge: '#pillLounge', heat: '#pillHeat' };
+    Object.entries(i).forEach(([k, v]) => v != null && setPill($(m[k]), v));
+  },
+  setLevels(l) {   // {fresh, grey, gas, batt: {pct, label, tip}}
+    const ids = { fresh: 'capFresh', grey: 'capGrey', gas: 'capGas', batt: 'capBatt' };
+    Object.entries(ids).forEach(([k, id]) => { const v = l[k], g = $('#' + id); if (!v || !g) return; const rs = $$('rect', g), w = +rs[0].getAttribute('width');
+      rs[1].setAttribute('width', Math.max(6, (w - 4) * v.pct / 100)); $('text', g).textContent = v.label + ' ' + Math.round(v.pct) + '%'; if (v.tip) g.dataset.tip = v.tip; });
+  },
   on(name, fn) { handlers[name] = fn; },
   setLights(state) {   // {id: {on, level 0..100, color}}
     LIGHTS.forEach(l => {

@@ -33,3 +33,17 @@ Three images, built by GitHub Actions and pulled by your Docker server:
 Change `HA_PORT` in `.env` to use another host port.
 
 Note: HA's MQTT broker setup can't be seeded by YAML in current HA versions, hence step 4.
+
+## Tablet dashboard (live)
+
+The Challenger 260 dashboard (`mockup/`, source in `mockup/src`) ships inside the HA image and is served by HA itself:
+
+`http://<server>:8333/local/camper.html`
+
+1. In HA: profile (bottom left) > Security > **Long-lived access tokens** > create one.
+2. Open the page, tap the grey **Demo data** pill in the header, enter the HA URL (pre-filled) and the token. The token stays in that browser only (localStorage). The pill turns green and every control now drives HA: 8 lights, cabin lock, Webasto heater (switch + target + heat/vent), superfan, pump, valves, bed/table, shore power; levels, power and temperatures come from the sensors, charts from HA history.
+3. iPad: Safari > Share > Add to Home Screen for a full-screen app.
+
+Entities are found by their MQTT unique id (`camper_sim_*`), so renaming entities in HA does not break the page. Doors/windows are read-only in the dashboard (change them in the simulator via `mosquitto_pub -t camper/win_kitchen/set -m ON`).
+Rebuild the page after editing `mockup/src`: `cd mockup && npm install && node build.mjs` (also refreshes `ha/config/www/camper.html`).
+Not wired yet: map position (still the fixed sample spot), trips history and the settings sliders. With a real Webasto the simulator is replaced by a W-Bus bridge exposing the same entities.

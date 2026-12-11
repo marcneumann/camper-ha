@@ -1,6 +1,7 @@
 import { api } from './plan.js';
 import { LIGHTS, SENSORS } from './shared.js';
 import { initMap } from './map.js';
+import { ha } from './ha.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -33,17 +34,30 @@ const SCENES = {
   reading: ['#fff1d8', { loungeRead: 90, loungeMain: 40 }], movie: ['#7b8cff', { loungeMain: 8 }],
   goodnight: ['#ff5a3a', { bedA: 12, bedB: 12 }], off: ['#445566', {}],
 };
+const LKEY = { kitchen: 'light_kitchen', loungeMain: 'light_lounge_main', loungeRead: 'light_lounge_read', wardrobe: 'light_wardrobe', wc: 'light_wc', bedA: 'light_bed_a', bedB: 'light_bed_b', outside: 'light_outside' };
+const SKEY = { door: 'door_main', cabL: 'door_cab_l', cabR: 'door_cab_r', wKitchen: 'win_kitchen', wLoungeL: 'win_lounge_l', wLoungeR: 'win_lounge_r', fanLid: 'fan_lid' };
+const LIVE = () => ha.status === 'live';
+const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null, fresh: 68, grey: 34, gas: 52, fuel: 64, range: 520, odo: 48213, startV: 12.6, tint: 21.4, text: 17, tfridge: 4.8, tcab: 23 };
+const sw = (key, on) => ha.call(key, 'switch', on ? 'turn_on' : 'turn_off');
+const lightCall = id => { if (!LIVE()) return; const l = S.lights[id]; l.on ? ha.call(LKEY[id], 'light', 'turn_on', { brightness: Math.max(1, Math.round(l.level * 2.55)) }) : ha.call(LKEY[id], 'light', 'turn_off'); };
+let busy = 0; const lt = {}, throttle = (k, fn) => { busy = Date.now(); clearTimeout(lt[k]); lt[k] = setTimeout(fn, 160); };
 const fanOn = () => S.fanMode !== 'off';
 const openCount = kind => SENSORS.filter(x => (kind === 'door' ? x.kind === 'door' : x.kind !== 'door') && S.sens[x.id]).length;
 const lightW = () => Math.round(LIGHTS.reduce((a, l) => a + (S.lights[l.id].on ? l.w * S.lights[l.id].level / 100 : 0), 0));
 const watts = () => ({ lights: lightW(), heat: S.heater ? (S.heatMode === 'vent' ? 14 : 38) : 0, fan: fanOn() ? Math.round(S.fanSpeed * 3.2) : 0, pump: S.pump ? 85 : 0 });
 const totalW = () => { const w = watts(); return 64 + w.lights + w.heat + w.fan + w.pump; };
+const usageNow = () => LIVE() && V.usage != null ? Math.round(V.usage) : totalW();
+const chargeNow = () => LIVE() && V.charge != null ? Math.round(V.charge) : 312 + (S.shore ? 41 : 0);
+const solarNow = () => Math.round(V.solar);
 const fmt = {
   heatSet: () => S.heatSet + ' °C', heatLabel: () => S.heater ? (S.heatMode === 'vent' ? 'ventilating' : '→ ' + S.heatSet + ' °C') : 'off',
   webState: () => S.heater ? (S.heatMode === 'vent' ? 'State: ventilation · blower level 3' : 'State: heating · power level 2/4 · exhaust 96 °C · 12.8 V') : 'State: off · last run 06:40–07:35 (0.4 L)',
   fanLabel: () => fanOn() ? ({ in: 'intake', out: 'exhaust', auto: 'auto' }[S.fanMode] + ' · ' + S.fanSpeed) : 'off', fanSpeed: () => S.fanSpeed + ' / 10',
-  usageW: () => totalW() + ' W', netW: () => { const n = 312 - totalW(); return (n >= 0 ? '+' : '') + n + ' W'; },
-  chargeW: () => '+' + (312 + (S.shore ? 41 : 0)) + ' W', usageNeg: () => '−' + totalW() + ' W',
+  usageW: () => usageNow() + ' W', netW: () => { const n = chargeNow() - usageNow(); return (n >= 0 ? '+' : '') + n + ' W'; },
+  chargeW: () => '+' + chargeNow() + ' W', usageNeg: () => '−' + usageNow() + ' W', solarW: () => solarNow() + ' W',
+  battPct: () => Math.round(V.soc) + '%', battV: () => V.volt.toFixed(1) + ' V', fuelPct: () => Math.round(V.fuel) + '%', fuelRange: () => Math.round(V.range) + ' km',
+  odoTxt: () => Math.round(V.odo).toLocaleString('en') + ' km', startV: () => V.startV.toFixed(1) + ' V',
+  fullIn: () => { const n = chargeNow() - usageNow(); if (n <= 5) return '—'; const h = (100 - V.soc) / 100 * 1200 / n; return Math.floor(h) + ' h ' + String(Math.round(h % 1 * 60)).padStart(2, '0'); },
   lockLabel: () => !S.locked ? 'unlocked' : (openCount('door') + openCount('win') ? openCount('door') + openCount('win') + ' open' : 'secured'),
   shoreRow: () => S.shore ? '41 W (float)' : 'not connected',
   secDoors: () => openCount('door') ? openCount('door') + ' open' : 'all closed', secWindows: () => openCount('win') ? openCount('win') + ' open' : 'all closed',
@@ -54,11 +68,11 @@ function renderLists() {
   $('#lightlist').innerHTML = LIGHTS.map(l => `<div class="lrow"><span>${l.name}</span><button class="btn tgl" data-lt="${l.id}" style="padding:4px 8px"><span class="sw"></span></button>
     <input type="range" min="1" max="100" value="${S.lights[l.id].level}" data-ll="${l.id}"><span class="small muted" data-lv="${l.id}"></span></div>`).join('');
   $$('[data-lt]').forEach(b => b.onclick = () => lightToggle(b.dataset.lt));
-  $$('[data-ll]').forEach(r => r.oninput = () => { const l = S.lights[r.dataset.ll]; l.level = +r.value; l.on = true; S.scene = ''; apply(); });
+  $$('[data-ll]').forEach(r => r.oninput = () => { const l = S.lights[r.dataset.ll]; l.level = +r.value; l.on = true; S.scene = ''; throttle('l' + r.dataset.ll, () => lightCall(r.dataset.ll)); apply(); });
   $('#seclist').innerHTML = SENSORS.map(x => `<div class="srow" data-sn="${x.id}"><span>${x.kind === 'door' ? '🚪' : x.kind === 'window' ? '🪟' : '🌀'} ${x.name}</span><span class="st"></span></div>`).join('');
-  $$('[data-sn]').forEach(r => r.onclick = () => { S.sens[r.dataset.sn] = !S.sens[r.dataset.sn]; toast(r.firstElementChild.textContent.replace(/^\S+\s/, '') + (S.sens[r.dataset.sn] ? ' opened' : ' closed') + ' (simulated)'); apply(); });
+  $$('[data-sn]').forEach(r => r.onclick = () => { if (LIVE()) { toast('Sensors are read-only (real hardware)'); return; } S.sens[r.dataset.sn] = !S.sens[r.dataset.sn]; toast(r.firstElementChild.textContent.replace(/^\S+\s/, '') + (S.sens[r.dataset.sn] ? ' opened' : ' closed') + ' (simulated)'); apply(); });
 }
-function lightToggle(id) { const l = S.lights[id]; l.on = !l.on; if (l.on && l.level < 1) l.level = 60; S.scene = ''; apply(); }
+function lightToggle(id) { const l = S.lights[id]; l.on = !l.on; if (l.on && l.level < 1) l.level = 60; S.scene = ''; lightCall(id); apply(); }
 
 function apply() {
   const w = watts();
@@ -85,36 +99,52 @@ function apply() {
   api.setFan(fanOn() ? S.fanSpeed : 0); api.setHeater(S.heater, fmt.webState()); api.setPump(S.pump); api.setLocked(S.locked); api.setShore(S.shore);
   api.setSensors(Object.fromEntries(SENSORS.map(x => [x.id, { open: S.sens[x.id], text: sensorText(x) }])));
   api.setBed(S.bed === 'down'); api.setTable(S.table === 'down', S.bed === 'down');
+  liveBits();
+}
+function liveBits() {
+  const pct = v => Math.max(0, Math.min(100, v)), set = (key, big, width, small) => { const e = $(`[data-live="${key}"]`); if (!e) return; $('b', e).textContent = big; $('.bar i', e).style.width = pct(width) + '%'; if (small != null) $('small', e).textContent = small; };
+  set('fresh', Math.round(V.fresh) + '%', V.fresh, '≈ ' + Math.round(V.fresh * 1.4) + ' L of 140 L'); set('grey', Math.round(V.grey) + '%', V.grey, '≈ ' + Math.round(V.grey * 1.4) + ' L of 140 L');
+  set('gas', Math.round(V.gas) + '%', V.gas, '≈ ' + (V.gas * 0.11).toFixed(1) + ' kg'); set('batt', Math.round(V.soc) + '%', V.soc, V.volt.toFixed(1) + ' V · ' + (V.cur >= 0 ? '+' : '') + V.cur.toFixed(1) + ' A');
+  set('solar', solarNow() + ' W', solarNow() / 4, null);
+  const tank = (k, p, lbl, l2) => { const e = $(`[data-tank="${k}"]`); if (!e) return; $('.tankbox i', e).style.height = pct(p) + '%'; $('b', e).textContent = Math.round(p) + '%'; $('.small', e).innerHTML = lbl + '<br>' + l2; };
+  tank('fresh', V.fresh, 'Fresh', Math.round(V.fresh * 1.4) + ' L / 140 L'); tank('grey', V.grey, 'Grey', Math.round(V.grey * 1.4) + ' L / 140 L'); tank('gas', V.gas, 'Gas', (V.gas * 0.11).toFixed(1) + ' kg / 11 kg');
+  api.setLevels({ fresh: { pct: V.fresh, label: 'Fresh', tip: `<b>Fresh water</b><br>${Math.round(V.fresh * 1.4)} L of 140 L (${Math.round(V.fresh)}%)` }, grey: { pct: V.grey, label: 'Grey', tip: `<b>Grey water</b><br>${Math.round(V.grey * 1.4)} L of 140 L (${Math.round(V.grey)}%)` },
+    gas: { pct: V.gas, label: 'Gas', tip: `<b>Gas bottle</b><br>11 kg · ${Math.round(V.gas)}% · ~${(V.gas * 0.11).toFixed(1)} kg` }, batt: { pct: V.soc, label: 'Batt', tip: `<b>House battery</b><br>${Math.round(V.soc)}% · ${V.volt.toFixed(1)} V · ${(V.cur >= 0 ? '+' : '') + V.cur.toFixed(1)} A` } });
+  api.setInfo({ solar: `☀ ${solarNow()} W · 3 panels`, ext: `☁ ${Math.round(V.text)} °C outside`, fridge: V.tfridge.toFixed(1) + ' °C', cab: Math.round(V.tcab) + ' °C', lounge: V.tint.toFixed(1) + ' °C', heat: `🔥 Webasto → ${S.heatSet} °C` });
+  // header connection pill
+  const hp = $('#pill-ha'), st = ha.status;
+  hp.textContent = st === 'live' ? '🟢 Home Assistant' : st === 'connecting' ? '🟡 Connecting…' : st === 'error' ? '🔴 HA error' : '⚪ Demo data';
+  hp.className = 'pill ' + (st === 'live' ? 'ok' : st === 'error' ? 'bad' : '');
 }
 function toggle(k) {
-  if (k === 'fan') { S.fanMode = fanOn() ? 'off' : 'out'; toast('Superfan ' + (fanOn() ? 'on (exhaust)' : 'off')); }
-  else if (k === 'locked') { S.locked = !S.locked; const o = SENSORS.filter(x => S.sens[x.id]); toast(S.locked ? (o.length ? 'Locked, but ' + o.length + ' open: ' + o.map(x => x.name).join(', ') : 'Cabin locked: doors secured, all closed') : 'Cabin unlocked'); }
-  else { S[k] = !S[k]; toast({ heater: 'Webasto heater', pump: 'Water pump' }[k] + (S[k] ? ' on' : ' off') + ' (simulated)'); }
+  if (k === 'fan') { S.fanMode = fanOn() ? 'off' : 'out'; if (LIVE()) fanOn() ? ha.call('superfan', 'fan', 'turn_on', { preset_mode: 'exhaust' }) : ha.call('superfan', 'fan', 'turn_off'); toast('Superfan ' + (fanOn() ? 'on (exhaust)' : 'off')); }
+  else if (k === 'locked') { S.locked = !S.locked; ha.call('cabin_lock', 'lock', S.locked ? 'lock' : 'unlock'); const o = SENSORS.filter(x => S.sens[x.id]); toast(S.locked ? (o.length ? 'Locked, but ' + o.length + ' open: ' + o.map(x => x.name).join(', ') : 'Cabin locked: doors secured, all closed') : 'Cabin unlocked'); }
+  else { S[k] = !S[k]; sw({ heater: 'heater', pump: 'water_pump' }[k], S[k]); toast({ heater: 'Webasto heater', pump: 'Water pump' }[k] + (S[k] ? ' on' : ' off') + (LIVE() ? '' : ' (simulated)')); }
   apply();
 }
 $$('[data-tgl]').forEach(b => { if (!b.dataset.local) b.onclick = () => toggle(b.dataset.tgl); else b.onclick = () => b.classList.toggle('on'); });
 $('#pill-lock').onclick = () => toggle('locked');
-$('#pill-shore').onclick = () => { S.shore = !S.shore; toast(S.shore ? 'Shore power connected' : 'Shore power unplugged'); apply(); };
-api.on('light', lightToggle); api.on('lock', () => toggle('locked')); api.on('shore', () => { S.shore = !S.shore; toast(S.shore ? 'Shore power connected' : 'Shore power unplugged'); apply(); });
+$('#pill-shore').onclick = () => { S.shore = !S.shore; sw('shore_power', S.shore); toast(S.shore ? 'Shore power connected' : 'Shore power unplugged'); apply(); };
+api.on('light', lightToggle); api.on('lock', () => toggle('locked')); api.on('shore', () => { S.shore = !S.shore; sw('shore_power', S.shore); toast(S.shore ? 'Shore power connected' : 'Shore power unplugged'); apply(); });
 function setScene(name) {
   const [color, m] = SCENES[name]; S.scene = name;
   LIGHTS.forEach(l => { const v = m[l.id]; S.lights[l.id] = { on: !!v, level: v || S.lights[l.id].level, color }; });
-  apply(); toast('Scene: ' + name);
+  LIGHTS.forEach(l => lightCall(l.id)); apply(); toast('Scene: ' + name);
 }
 $$('[data-scene]').forEach(b => b.onclick = () => setScene(b.dataset.scene));
 $('#alloff').onclick = () => setScene('off');
-$('#fanSpeed').oninput = e => { S.fanSpeed = +e.target.value; apply(); };
-$$('[data-seg=fanMode] button').forEach(b => b.onclick = () => { S.fanMode = b.dataset.v; apply(); });
-$$('[data-seg=heatMode] button').forEach(b => b.onclick = () => { S.heatMode = b.dataset.v; apply(); });
-$$('[data-seg=bed] button').forEach(b => b.onclick = () => { S.bed = b.dataset.v; toast('Bed ' + (S.bed === 'down' ? 'lowering…' : 'raising…') + ' (simulated)'); apply(); });
-$$('[data-seg=table] button').forEach(b => b.onclick = () => { S.table = b.dataset.v; toast('Table ' + (S.table === 'down' ? 'lowering…' : 'raising…') + ' (simulated)'); apply(); });
-$('#heat-minus').onclick = () => { S.heatSet = Math.max(5, S.heatSet - 1); apply(); };
-$('#heat-plus').onclick = () => { S.heatSet = Math.min(30, S.heatSet + 1); apply(); };
+$('#fanSpeed').oninput = e => { S.fanSpeed = +e.target.value; throttle('fan', () => LIVE() && ha.call('superfan', 'fan', 'set_percentage', { percentage: S.fanSpeed * 10 })); apply(); };
+$$('[data-seg=fanMode] button').forEach(b => b.onclick = () => { S.fanMode = b.dataset.v; if (LIVE()) S.fanMode === 'off' ? ha.call('superfan', 'fan', 'turn_off') : ha.call('superfan', 'fan', 'turn_on', { preset_mode: { in: 'intake', out: 'exhaust', auto: 'auto' }[S.fanMode] }); apply(); });
+$$('[data-seg=heatMode] button').forEach(b => b.onclick = () => { S.heatMode = b.dataset.v; ha.call('heater_mode', 'select', 'select_option', { option: S.heatMode }); apply(); });
+$$('[data-seg=bed] button').forEach(b => b.onclick = () => { S.bed = b.dataset.v; sw('bed_lowered', S.bed === 'down'); toast('Bed ' + (S.bed === 'down' ? 'lowering…' : 'raising…') + (LIVE() ? '' : ' (simulated)')); apply(); });
+$$('[data-seg=table] button').forEach(b => b.onclick = () => { S.table = b.dataset.v; sw('table_lowered', S.table === 'down'); toast('Table ' + (S.table === 'down' ? 'lowering…' : 'raising…') + (LIVE() ? '' : ' (simulated)')); apply(); });
+$('#heat-minus').onclick = () => { S.heatSet = Math.max(5, S.heatSet - 1); throttle('heat', () => ha.call('heater_target', 'number', 'set_value', { value: S.heatSet })); apply(); };
+$('#heat-plus').onclick = () => { S.heatSet = Math.min(30, S.heatSet + 1); throttle('heat', () => ha.call('heater_target', 'number', 'set_value', { value: S.heatSet })); apply(); };
 let armed = null, armT;
 $$('[data-valve]').forEach(b => b.onclick = () => {
   const k = b.dataset.valve;
   if (b.dataset.danger && !S[k] && armed !== k) { armed = k; clearTimeout(armT); armT = setTimeout(() => armed = null, 3000); toast('Click again within 3 s to open this valve'); return; }
-  armed = null; S[k] = !S[k]; toast(b.closest('.valve').firstElementChild.textContent + ' ' + (S[k] ? 'opened' : 'closed') + ' (simulated)'); apply();
+  armed = null; S[k] = !S[k]; sw(k, S[k]); toast(b.closest('.valve').firstElementChild.textContent + ' ' + (S[k] ? 'opened' : 'closed') + (LIVE() ? '' : ' (simulated)')); apply();
 });
 $$('[data-set]').forEach(r => { const out = $(`[data-set-out=${r.dataset.set}]`); const f = () => out.textContent = r.value + r.dataset.unit; r.oninput = f; f(); });
 
@@ -183,7 +213,20 @@ const legend = (el, series) => el.innerHTML = series.map(s => `<span><i style="b
 
 const ranges = { power: '24h', soc: '24h', water: '24h', climate: '24h' };
 const cache = {};
-const get = r => cache[r] || (cache[r] = gen(r));
+const liveCache = {};
+const get = r => (LIVE() && liveCache[r]) || cache[r] || (cache[r] = gen(r));
+async function loadLive(r) {
+  if (!LIVE()) return;
+  const days = r === '7d' ? 7 : 1, step = r === '7d' ? 1800e3 : 300e3, d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const start = d0.getTime() - (days - 1) * 864e5, end = d0.getTime() + 864e5;
+  try {
+    const h = await ha.history(['solar_power', 'usage_power', 'battery_soc', 'exterior_temperature', 'interior_temperature', 'fridge_temperature', 'fresh_water', 'grey_water'], start, end, step);
+    const n = h.solar_power.length, xs = [...Array(n)].map((_, i) => i * step / 36e5), none = xs.map(() => null);
+    liveCache[r] = { days, xs, solar: h.solar_power, fcst: none, alt: none, cons: h.usage_power, soc: h.battery_soc, ext: h.exterior_temperature, int: h.interior_temperature, fridge: h.fridge_temperature, set: xs.map(() => S.heatSet), fresh: h.fresh_water, grey: h.grey_water };
+  } catch (e) { console.warn('history failed', e); }
+}
+const refreshLive = async () => { await Promise.all(['24h', '7d'].map(loadLive)); render(); };
+setInterval(() => LIVE() && refreshLive(), 60000);
 function render() {
   const dp = get(ranges.power), neg = dp.cons.map(v => v == null ? null : v);
   const ps = [
@@ -202,4 +245,33 @@ function render() {
   const d1 = get('24h'); chart($('#spark'), { series: [{ name: 'Solar', color: '#ffd166', xs: d1.xs, data: d1.solar, fill: true, u: ' W' }, { name: 'Use', color: '#ef6a5b', xs: d1.xs, data: d1.cons, u: ' W' }], days: 1, unit: '', yMax: 400, height: 110 });
 }
 $$('.rng').forEach(g => $$('button', g).forEach(b => b.onclick = () => { ranges[g.dataset.range] = b.dataset.r; $$('button', g).forEach(x => x.classList.toggle('on', x === b)); render(); }));
+/* ---------- Home Assistant sync ---------- */
+function syncFromHA() {
+  if (!LIVE()) return;
+  if (Date.now() - busy < 700) { setTimeout(syncFromHA, 750); return; }   // don't fight a slider being dragged
+  LIGHTS.forEach(l => { const e = ha.ent(LKEY[l.id]); if (!e || e.state === 'unavailable') return; const b = e.attributes && e.attributes.brightness; S.lights[l.id] = { ...S.lights[l.id], on: e.state === 'on', level: b ? Math.max(1, Math.round(b / 2.55)) : S.lights[l.id].level }; });
+  SENSORS.forEach(x => { const v = ha.val(SKEY[x.id]); if (v !== undefined) S.sens[x.id] = v === 'on'; });
+  let v = ha.val('cabin_lock'); if (v) S.locked = v === 'locked';
+  [['shore', 'shore_power'], ['pump', 'water_pump'], ['heater', 'heater'], ['valve_in', 'valve_in'], ['valve_fresh', 'valve_fresh'], ['valve_grey', 'valve_grey'], ['valve_low', 'valve_low']].forEach(([k, key]) => { const x = ha.val(key); if (x) S[k] = x === 'on'; });
+  v = ha.val('bed_lowered'); if (v) S.bed = v === 'on' ? 'down' : 'up'; v = ha.val('table_lowered'); if (v) S.table = v === 'on' ? 'down' : 'up';
+  const fan = ha.ent('superfan');
+  if (fan && fan.state !== 'unavailable') { if (fan.state === 'on') { S.fanMode = { intake: 'in', exhaust: 'out', auto: 'auto' }[fan.attributes.preset_mode] || 'out'; if (fan.attributes.percentage != null) S.fanSpeed = Math.max(1, Math.min(10, Math.round(fan.attributes.percentage / 10))); } else S.fanMode = 'off'; }
+  const t = ha.num('heater_target'); if (t != null) S.heatSet = t; v = ha.val('heater_mode'); if (v) S.heatMode = v;
+  Object.entries({ soc: 'battery_soc', volt: 'battery_voltage', cur: 'battery_current', solar: 'solar_power', usage: 'usage_power', charge: 'charge_power', fresh: 'fresh_water', grey: 'grey_water', gas: 'gas_level', fuel: 'fuel_level', range: 'fuel_range', odo: 'odometer', startV: 'starter_voltage', tint: 'interior_temperature', text: 'exterior_temperature', tfridge: 'fridge_temperature' })
+    .forEach(([k, key]) => { const n = ha.num(key); if (n != null) V[k] = n; });
+  V.tcab = V.tint + 1.5;
+  if (!LIGHTS.some(l => S.lights[l.id].on)) S.scene = 'off'; else if (S.scene === 'off') S.scene = '';
+  apply();
+}
+ha.onChange(syncFromHA);
+ha.onStatus(st => { if (st === 'live') { syncFromHA(); refreshLive(); toast('Connected to Home Assistant'); } else { apply(); render(); } });
+
+const dlg = $('#hadlg'), msg = t => $('#ha-msg').textContent = t;
+function openDlg() { const c = ha.conf() || {}; $('#ha-url').value = c.url || (/^https?:/.test(location.protocol) ? location.origin : ''); $('#ha-token').value = c.token || ''; msg(''); dlg.style.display = 'flex'; }
+$('#pill-ha').onclick = openDlg;
+$('#ha-demo').onclick = () => { ha.forget(); dlg.style.display = 'none'; toast('Demo data'); };
+$('#ha-go').onclick = async () => { msg('Connecting…'); try { await ha.connect($('#ha-url').value, $('#ha-token').value.trim()); dlg.style.display = 'none'; } catch (e) { msg('✗ ' + e.message); } };
+dlg.onclick = e => { if (e.target === dlg) dlg.style.display = 'none'; };
+const saved = ha.conf(); if (saved) ha.connect(saved.url, saved.token).catch(() => { });
+
 renderLists(); render(); apply(); showTab(location.hash.slice(1) || 'overview');
