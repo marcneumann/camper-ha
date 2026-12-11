@@ -16,7 +16,7 @@ function pill(x, y, txt, col, id = '') {
   return `<g ${id ? `id="${id}"` : ''} class="pill-svg"><rect x="${px - w / 2}" y="${py - 13}" width="${w}" height="26" rx="13" fill="rgba(14,12,40,.72)" stroke="${col}" stroke-opacity=".7"/><text x="${px}" y="${py + 5}" font-size="13" fill="#fff" text-anchor="middle" font-weight="500">${txt}</text></g>`;
 }
 const bodyPath = `M${X(0.14)} ${Y(0)} H${X(5.6)} L${X(6.2)} ${Y(0.02)} Q${X(6.85)} ${Y(0.1)} ${X(6.99)} ${Y(0.5)} V${Y(1.55)} Q${X(6.85)} ${Y(1.95)} ${X(6.2)} ${Y(2.03)} L${X(5.6)} ${Y(2.05)} H${X(0.14)} Q${X(0)} ${Y(2.05)} ${X(0)} ${Y(1.91)} V${Y(0.14)} Q${X(0)} ${Y(0)} ${X(0.14)} ${Y(0)}Z`;
-const lab = (x, y, t) => T(x, y, t.toUpperCase(), 9.5, 'rgba(255,255,255,.55)', 'middle', 'letter-spacing="1.6" font-weight="600"');
+const lab = () => '';   // room labels removed
 const W = 'rgba(255,255,255,'; // white with alpha helper
 
 let o = `
@@ -37,8 +37,8 @@ o += `<path d="${bodyPath}" fill="${W}.07)" stroke="${W}.4)" stroke-width="2.5"/
 // ---- rear: wardrobe / dressing room (warm tone like the manufacturer drawing)
 o += Z('<b>Ankleide / Kleiderschrank</b><br>Heckbereich über die ganze Breite', R(0.07, 0.07, 0.88, 1.91, 5, 'rgba(214,176,128,.34)', 'rgba(214,176,128,.55)') + R(0.12, 0.12, 0.26, 1.81, 6, 'rgba(214,176,128,.3)') + lab(0.68, 1.55, 'Schrank'));
 // shower + WC strip (white fixtures)
-o += Z('<b>Dusche</b>', R(0.95, 0.07, 0.85, 0.93, 4, `${W}.1)`) + R(1.03, 0.15, 0.3, 0.3, 8, `${W}.55)`) + lab(1.37, 0.82, 'Dusche'));
-o += Z('<b>Toilette</b><br>{{wc}}<br><i>Tippen: Beutel, Versiegelungen, Akku</i>', R(0.95, 1.0, 0.85, 0.98, 4, `${W}.08)`) + `<ellipse cx="${X(1.3)}" cy="${Y(1.73)}" rx="${L(0.17)}" ry="${L(0.13)}" fill="${W}.85)"/>` + R(1.03, 1.6, 0.2, 0.26, 8, `${W}.85)`) + R(1.52, 1.62, 0.24, 0.3, 8, `${W}.6)`) + lab(1.37, 1.15, 'WC'), 'data-act="wc"');
+o += Z('<b>Dusche</b>', R(0.95, 0.07, 0.85, 0.93, 4, `${W}.1)`)  + lab(1.37, 0.82, 'Dusche'));
+o += Z('<b>Toilette</b><br>{{wc}}<br><i>Tippen: Beutel, Versiegelungen, Akku</i>', R(0.95, 1.0, 0.85, 0.98, 4, `${W}.08)`) + `<g transform="rotate(-90 ${X(1.25)} ${Y(1.73)})"><ellipse cx="${X(1.3)}" cy="${Y(1.73)}" rx="${L(0.17)}" ry="${L(0.13)}" fill="${W}.85)"/>` + R(1.03, 1.6, 0.2, 0.26, 8, `${W}.85)`) + `</g>` + lab(1.37, 1.15, 'WC'), 'data-act="wc"');
 // superfan in the WC room
 o += Z('<b>Dachlüfter (WC-Raum)</b><br>{{fan}}<br><i>Tippen: Drehzahl und Richtung</i>', `<circle cx="${X(1.25)}" cy="${Y(1.2)}" r="34" fill="transparent"/><g transform="translate(${X(1.25)} ${Y(1.2)})"><circle r="${L(0.17)}" fill="rgba(10,8,30,.55)" stroke="${W}.3)"/><g id="fan" class="spin" style="opacity:.45">${[0, 72, 144, 216, 288].map(a => `<path d="M0 0 q${L(0.06)} ${L(-0.07)} ${L(0.14)} ${L(-0.04)} q${L(-0.06)} ${L(0.09)} ${L(-0.14)} ${L(0.04)}Z" fill="#9ec5ff" transform="rotate(${a})"/>`).join('')}</g></g>`, 'data-act="fan"');
 
@@ -73,15 +73,15 @@ o += `<circle id="hglow" cx="${X(4.11)}" cy="${Y(1.73)}" r="${L(1.2)}" fill="url
 o += `</g>`; // clip end
 
 // light nodes (clickable): ring + dot, like the reference design
-o += LIGHTS.map(l => `<g class="zone lightico" data-light="${l.id}" data-tip="<b>${l.name}</b><br>{{l_${l.id}}}<br><i>Tippen zum Schalten</i>"><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="24" fill="transparent"/><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="11" class="lring"/><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="3.5" class="ldot" style="pointer-events:none"/></g>`).join('');
+o += LIGHTS.map(l => `<g class="zone lightico" data-light="${l.id}" data-tip="<b>${l.name}</b><br>{{l_${l.id}}}<br><i>Tippen zum Schalten</i>"><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="24" fill="transparent"/><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="15" class="lring"/><path class="ldot" transform="translate(${X(l.x)} ${Y(l.y) - 0.5}) scale(1.05)" style="pointer-events:none" d="M0 -7 c-3.8 0 -5.8 2.7 -5.8 5.4 0 2 1 3.2 2.1 4.3 .6 .6 .8 1.1 .8 2 h5.8 c0 -.9 .2 -1.4 .8 -2 1.1 -1.1 2.1 -2.3 2.1 -4.3 0 -2.7 -2 -5.4 -5.8 -5.4Z M-2.3 6.8 h4.6 v1.3 a1 1 0 0 1 -1 1 h-2.6 a1 1 0 0 1 -1 -1Z"/></g>`).join('');
 
 // ---- cab/door locks (padlock glyph) + shore power
 const padlock = (x, y) => `<g class="lockg" transform="translate(${X(x)} ${Y(y)})" style="pointer-events:none"><rect x="-6" y="-2" width="12" height="9" rx="2.5" class="lockbody"/><path class="shackle" d="M-3.6 -2 V-4.5 a3.6 3.6 0 0 1 7.2 0 V-2" fill="none" stroke-width="1.8" stroke-linecap="round"/></g>`;
 o += [['back', 3.09, 1.78, 'Hecktür'], ['cab', 5.95, 0.22, 'Fahrerhaustüren'], ['cab', 5.95, 1.83, 'Fahrerhaustüren']].map(([id, x, y, nm]) => `<g class="zone" data-act="lock" data-id="${id}" data-lk="${id}" data-tip="<b>${nm}</b><br>{{lock_${id}}}<br><i>Tippen: ver-/entriegeln</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/>${padlock(x, y)}</g>`).join('');
-o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + pill(6.1, -0.22, 'Außen 17 °C', '#9ec5ff', 'chipExt');
+o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + pill(-0.65, 0.7, 'Außen 17 °C', '#9ec5ff', 'chipExt');
 o += `<g id="shore" class="zone" data-act="shore" data-tip="<b>Landstrom</b><br>{{shore}}<br><i>Tippen: Stecker simulieren</i>"><g id="shorePlug"><rect x="${X(0.62) - 90}" y="${Y(-0.22) - 24}" width="180" height="48" fill="transparent"/>${pill(0.62, -0.22, 'Landstrom 230 V', '#46e0a0')}</g></g>`;
 o += `<g id="chipHeat" style="display:none">${pill(4.11, 1.35, 'Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, 'Lüfter an', '#9ec5ff')}</g>`;
-o += pill(2.33, 1.38, '4,8 °C', '#46e0a0', 'chipFridge') + pill(6.1, 1.05, '23 °C', '#46e0a0', 'chipCab') + `<g id="chipLounge">${pill(4.8, 1.17, '21,4 °C', '#46e0a0', 'pillLounge')}</g>`;
+o += pill(-0.65, 1.15, 'Innen 21,4 °C', '#46e0a0', 'pillLounge');
 
 // ---- under-floor strip
 function cap(x0, x1, pct, col, label, tip, id) {
@@ -120,7 +120,7 @@ svg.addEventListener('click', e => {
 
 /* ---------- api ---------- */
 const $ = (sel, r = svg) => r.querySelector(sel), $$ = (sel, r = svg) => [...r.querySelectorAll(sel)];
-const setPill = (g, txt) => { if (!g) return; const r = $('rect', g), t = $('text', g), cx = +t.getAttribute('x'), w = txt.length * 7.6 + 24; r.setAttribute('width', w); r.setAttribute('x', cx - w / 2); t.textContent = txt; };
+const setPill = (g, txt) => { if (!g) return; txt = txt.replace(/(\d)\.(\d)/g, '$1,$2'); const r = $('rect', g), t = $('text', g), cx = +t.getAttribute('x'), w = txt.length * 7.6 + 24; r.setAttribute('width', w); r.setAttribute('x', cx - w / 2); t.textContent = txt; };
 export const api = {
   setVal(k, v) { vals[k] = v; },
   setInfo(i) {   // any of: solar, ext, fridge, cab, lounge, heat (strings)
@@ -156,7 +156,7 @@ export const api = {
   },
 
   setShore(on) { $('#shorePlug').style.opacity = on ? 1 : 0.35; setPill($('#shorePlug .pill-svg'), on ? 'Landstrom 230 V' : 'Getrennt'); $('#shorePlug .pill-svg rect').setAttribute('stroke', on ? '#46e0a0' : '#8b8fa8'); vals.shore = on ? 'Verbunden · 230 V · 3,1 A' : 'Nicht verbunden'; },
-  setBed(down) { $('#bed').style.opacity = down ? 1 : 0; $('#chipLounge').style.opacity = down ? 0 : 1; },
+  setBed(down) { $('#bed').style.opacity = down ? 1 : 0; },
   setTable(down, bedDown) { $('#table').style.transform = down ? 'scale(.82)' : 'none'; $('#table').style.opacity = down || bedDown ? 0.25 : 1; vals.table = down ? 'Abgesenkt (Sitzbett)' : 'Oben'; $('#loungeBed').style.opacity = down && !bedDown ? 1 : 0; },
 };
 // per-light colour: use a dedicated gradient per glow

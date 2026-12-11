@@ -27,6 +27,7 @@ LIGHTS = [
     ("light_lounge_main", "Lounge main light", 12),
     ("light_lounge_read", "Lounge reading light", 5),
     ("light_wardrobe", "Wardrobe light", 4),
+    ("light_garage", "Garage light", 6),
     ("light_wc", "WC light", 6),
     ("light_bed_a", "Bedside lamp left", 3),
     ("light_bed_b", "Bedside lamp right", 3),

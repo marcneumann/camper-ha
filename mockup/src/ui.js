@@ -36,7 +36,7 @@ const SCENES = {
   reading: ['#fff1d8', { loungeRead: 90, loungeMain: 40 }], movie: ['#7b8cff', { loungeMain: 8 }],
   goodnight: ['#ff5a3a', { bedA: 12, bedB: 12 }], off: ['#445566', {}],
 };
-const LKEY = { kitchen: 'light_kitchen', loungeMain: 'light_lounge_main', loungeRead: 'light_lounge_read', wardrobe: 'light_wardrobe', wc: 'light_wc', bedA: 'light_bed_a', bedB: 'light_bed_b', outside: 'light_outside' };
+const LKEY = { kitchen: 'light_kitchen', loungeMain: 'light_lounge_main', loungeRead: 'light_lounge_read', wardrobe: 'light_wardrobe', garage: 'light_garage', wc: 'light_wc', bedA: 'light_bed_a', bedB: 'light_bed_b', outside: 'light_outside' };
 const SKEY = { door: 'door_main', cabL: 'door_cab_l', cabR: 'door_cab_r', wKitchen: 'win_kitchen', wLoungeL: 'win_lounge_l', wLoungeR: 'win_lounge_r', fanLid: 'fan_lid' };
 const LIVE = () => ha.status === 'live';
 const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null, fresh: 68, grey: 34, gas: 52, fuel: 64, range: 520, odo: 48213, startV: 12.6, tint: 21.4, text: 17, tfridge: 4.8, tcab: 23, pitch: 1.4, roll: -0.8, wcN: 23, wcLiner: Date.now() - 9 * 864e5, wcBatt: Date.now() - 4 * 864e5 };
@@ -125,7 +125,7 @@ function liveBits() {
   tank('fresh', V.fresh, 'Frisch', Math.round(V.fresh * 1.4) + ' L / 140 L'); tank('grey', V.grey, 'Grau', Math.round(V.grey * 1.4) + ' L / 140 L'); tank('gas', V.gas, 'Gas', (V.gas * 0.11).toFixed(1) + ' kg / 11 kg');
   api.setLevels({ fresh: { pct: V.fresh, label: 'Frisch', tip: `<b>Frischwasser</b><br>${Math.round(V.fresh * 1.4)} L von 140 L (${Math.round(V.fresh)}%)` }, grey: { pct: V.grey, label: 'Grau', tip: `<b>Grauwasser</b><br>${Math.round(V.grey * 1.4)} L von 140 L (${Math.round(V.grey)}%)` },
     gas: { pct: V.gas, label: 'Gas', tip: `<b>Gasflasche</b><br>11 kg · ${Math.round(V.gas)}% · ca. ${(V.gas * 0.11).toFixed(1)} kg` }, batt: { pct: V.soc, label: 'Akku', tip: `<b>Aufbaubatterie</b><br>${Math.round(V.soc)}% · ${V.volt.toFixed(1)} V · ${(V.cur >= 0 ? '+' : '') + V.cur.toFixed(1)} A` } });
-  api.setInfo({ solar: `Solar ${solarNow()} W`, ext: `Außen ${Math.round(V.text)} °C`, fridge: V.tfridge.toFixed(1) + ' °C', cab: Math.round(V.tcab) + ' °C', lounge: V.tint.toFixed(1) + ' °C', heat: `Webasto → ${S.heatSet} °C` });
+  api.setInfo({ solar: `Solar ${solarNow()} W`, ext: `Außen ${Math.round(V.text)} °C`, fridge: V.tfridge.toFixed(1) + ' °C', cab: Math.round(V.tcab) + ' °C', lounge: 'Innen ' + V.tint.toFixed(1) + ' °C', heat: `Webasto → ${S.heatSet} °C` });
   // header connection pill
   const hp = $('#pill-ha'), st = ha.status;
   hp.innerHTML = '<small>Home Assistant</small><b>' + (st === 'live' ? 'Verbunden' : st === 'connecting' ? 'Verbinde…' : st === 'error' ? 'Fehler' : 'Demodaten') + '</b>';
