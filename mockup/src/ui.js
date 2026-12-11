@@ -24,7 +24,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 /* ---------- device state ---------- */
 const S = {
-  heater: false, heatSet: 21, heatMode: 'heat', fanMode: 'off', fanSpeed: 4, pump: false, locked: true, shore: true, bed: 'up', table: 'up',
+  heater: false, heatSet: 21, heatMode: 'heat', fanMode: 'off', fanSpeed: 4, pump: false, lockCab: true, lockBack: true, shore: true, bed: 'up', table: 'up',
   valve_in: true, valve_fresh: false, valve_grey: false, valve_low: false, scene: 'off',
   lights: Object.fromEntries(LIGHTS.map(l => [l.id, { on: false, level: 60, color: '#ffc98a' }])),
   sens: Object.fromEntries(SENSORS.map(x => [x.id, x.id === 'wLoungeR'])),
@@ -41,6 +41,7 @@ const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null
 const sw = (key, on) => ha.call(key, 'switch', on ? 'turn_on' : 'turn_off');
 const lightCall = id => { if (!LIVE()) return; const l = S.lights[id]; l.on ? ha.call(LKEY[id], 'light', 'turn_on', { brightness: Math.max(1, Math.round(l.level * 2.55)) }) : ha.call(LKEY[id], 'light', 'turn_off'); };
 let busy = 0; const lt = {}, throttle = (k, fn) => { busy = Date.now(); clearTimeout(lt[k]); lt[k] = setTimeout(fn, 160); };
+const allLocked = () => S.lockCab && S.lockBack;
 const fanOn = () => S.fanMode !== 'off';
 const openCount = kind => SENSORS.filter(x => (kind === 'door' ? x.kind === 'door' : x.kind !== 'door') && S.sens[x.id]).length;
 const lightW = () => Math.round(LIGHTS.reduce((a, l) => a + (S.lights[l.id].on ? l.w * S.lights[l.id].level / 100 : 0), 0));
@@ -58,7 +59,6 @@ const fmt = {
   battPct: () => Math.round(V.soc) + '%', battV: () => V.volt.toFixed(1) + ' V', fuelPct: () => Math.round(V.fuel) + '%', fuelRange: () => Math.round(V.range) + ' km',
   odoTxt: () => Math.round(V.odo).toLocaleString('en') + ' km', startV: () => V.startV.toFixed(1) + ' V',
   fullIn: () => { const n = chargeNow() - usageNow(); if (n <= 5) return '—'; const h = (100 - V.soc) / 100 * 1200 / n; return Math.floor(h) + ' h ' + String(Math.round(h % 1 * 60)).padStart(2, '0'); },
-  lockLabel: () => !S.locked ? 'unlocked' : (openCount('door') + openCount('win') ? openCount('door') + openCount('win') + ' open' : 'secured'),
   shoreRow: () => S.shore ? '41 W (float)' : 'not connected',
   secDoors: () => openCount('door') ? openCount('door') + ' open' : 'all closed', secWindows: () => openCount('win') ? openCount('win') + ' open' : 'all closed',
 };
@@ -76,7 +76,7 @@ function lightToggle(id) { const l = S.lights[id]; l.on = !l.on; if (l.on && l.l
 
 function apply() {
   const w = watts();
-  $$('[data-tgl]').forEach(b => { const k = b.dataset.tgl; if (k in S || k === 'fan') b.classList.toggle('on', k === 'fan' ? fanOn() : !!S[k]); });
+  $$('[data-tgl]').forEach(b => { const k = b.dataset.tgl; if (k in S || k === 'fan' || k === 'locked') b.classList.toggle('on', k === 'fan' ? fanOn() : k === 'locked' ? allLocked() : !!S[k]); });
   $$('[data-bind]').forEach(e => { const f = fmt[e.dataset.bind]; if (f) e.textContent = f(); });
   $$('[data-valvest]').forEach(e => { const open = S[e.dataset.valvest]; e.textContent = open ? 'open' : 'closed'; e.classList.toggle('open', open); });
   $$('[data-scene]').forEach(b => b.classList.toggle('on', b.dataset.scene === S.scene));
@@ -90,13 +90,14 @@ function apply() {
   [['lights', 36], ['heat', 38], ['fan', 32], ['pump', 85]].forEach(([k, max]) => { $('#pw-' + k).style.width = Math.min(100, w[k] / max * 100) + '%'; $('#pw-' + k + '-w').textContent = w[k] + ' W'; });
   // header pills
   const open = openCount('door') + openCount('win'), lp = $('#pill-lock');
-  lp.textContent = S.locked ? (open ? `🔒 Locked · ${open} open` : '🔒 Cabin locked') : '🔓 Cabin unlocked'; lp.className = 'pill ' + (S.locked ? (open ? 'warn' : 'ok') : 'bad');
+  const lockedOpen = SENSORS.filter(x => S.sens[x.id] && (x.id === 'door' ? S.lockBack : x.kind === 'door' ? S.lockCab : (S.lockBack || S.lockCab)));
+  lp.textContent = allLocked() ? (lockedOpen.length ? `🔒 Locked · ${lockedOpen.length} open` : '🔒 Cabin locked') : (S.lockBack || S.lockCab) ? `🔓 ${S.lockBack ? 'Cab' : 'Back door'} unlocked` : '🔓 All unlocked'; lp.className = 'pill ' + (allLocked() ? (lockedOpen.length ? 'warn' : 'ok') : (S.lockBack || S.lockCab) ? 'warn' : 'bad');
   const sp = $('#pill-shore'); sp.textContent = S.shore ? '🔌 Shore power · 230 V' : '🔌 On battery'; sp.className = 'pill ' + (S.shore ? 'ok' : 'warn');
   const warn = $('#secwarn'); const names = SENSORS.filter(x => S.sens[x.id]).map(x => x.name);
-  if (S.locked && names.length) { warn.style.display = ''; warn.textContent = 'Locked, but still open: ' + names.join(', '); } else warn.style.display = 'none';
+  if (lockedOpen.length) { warn.style.display = ''; warn.textContent = 'Locked, but still open: ' + lockedOpen.map(x => x.name).join(', '); } else warn.style.display = 'none';
   // plan
   api.setLights(S.lights);
-  api.setFan(fanOn() ? S.fanSpeed : 0); api.setHeater(S.heater, fmt.webState()); api.setPump(S.pump); api.setLocked(S.locked); api.setShore(S.shore);
+  api.setFan(fanOn() ? S.fanSpeed : 0); api.setHeater(S.heater, fmt.webState()); api.setPump(S.pump); api.setLocked({ cab: S.lockCab, back: S.lockBack }); api.setShore(S.shore);
   api.setSensors(Object.fromEntries(SENSORS.map(x => [x.id, { open: S.sens[x.id], text: sensorText(x) }])));
   api.setBed(S.bed === 'down'); api.setTable(S.table === 'down', S.bed === 'down');
   liveBits();
@@ -118,14 +119,20 @@ function liveBits() {
 }
 function toggle(k) {
   if (k === 'fan') { S.fanMode = fanOn() ? 'off' : 'out'; if (LIVE()) fanOn() ? ha.call('superfan', 'fan', 'turn_on', { preset_mode: 'exhaust' }) : ha.call('superfan', 'fan', 'turn_off'); toast('Superfan ' + (fanOn() ? 'on (exhaust)' : 'off')); }
-  else if (k === 'locked') { S.locked = !S.locked; ha.call('cabin_lock', 'lock', S.locked ? 'lock' : 'unlock'); const o = SENSORS.filter(x => S.sens[x.id]); toast(S.locked ? (o.length ? 'Locked, but ' + o.length + ' open: ' + o.map(x => x.name).join(', ') : 'Cabin locked: doors secured, all closed') : 'Cabin unlocked'); }
+  else if (k === 'locked' || k === 'lockCab' || k === 'lockBack') {
+    const was = allLocked(), key = { lockCab: 'lock_cab', lockBack: 'lock_back' };
+    if (k === 'locked') { S.lockCab = S.lockBack = !was; } else S[k] = !S[k];
+    Object.keys(key).forEach(n => { if (k === 'locked' || k === n) ha.call(key[n], 'lock', S[n] ? 'lock' : 'unlock'); });
+    const o = SENSORS.filter(x => S.sens[x.id]);
+    toast(k === 'locked' ? (S.lockCab ? (o.length ? 'Locked, but ' + o.length + ' open: ' + o.map(x => x.name).join(', ') : 'Everything locked, all closed') : 'Everything unlocked') : (k === 'lockCab' ? 'Cab doors ' : 'Back door ') + (S[k] ? 'locked' : 'unlocked'));
+  }
   else { S[k] = !S[k]; sw({ heater: 'heater', pump: 'water_pump' }[k], S[k]); toast({ heater: 'Webasto heater', pump: 'Water pump' }[k] + (S[k] ? ' on' : ' off') + (LIVE() ? '' : ' (simulated)')); }
   apply();
 }
 $$('[data-tgl]').forEach(b => { if (!b.dataset.local) b.onclick = () => toggle(b.dataset.tgl); else b.onclick = () => b.classList.toggle('on'); });
 $('#pill-lock').onclick = () => toggle('locked');
 $('#pill-shore').onclick = () => { S.shore = !S.shore; sw('shore_power', S.shore); toast(S.shore ? 'Shore power connected' : 'Shore power unplugged'); apply(); };
-api.on('light', lightToggle); api.on('lock', () => toggle('locked')); api.on('shore', () => { S.shore = !S.shore; sw('shore_power', S.shore); toast(S.shore ? 'Shore power connected' : 'Shore power unplugged'); apply(); });
+api.on('light', lightToggle); api.on('lock', id => toggle(id === 'cab' ? 'lockCab' : 'lockBack')); api.on('shore', () => { S.shore = !S.shore; sw('shore_power', S.shore); toast(S.shore ? 'Shore power connected' : 'Shore power unplugged'); apply(); });
 function setScene(name) {
   const [color, m] = SCENES[name]; S.scene = name;
   LIGHTS.forEach(l => { const v = m[l.id]; S.lights[l.id] = { on: !!v, level: v || S.lights[l.id].level, color }; });
@@ -251,7 +258,7 @@ function syncFromHA() {
   if (Date.now() - busy < 700) { setTimeout(syncFromHA, 750); return; }   // don't fight a slider being dragged
   LIGHTS.forEach(l => { const e = ha.ent(LKEY[l.id]); if (!e || e.state === 'unavailable') return; const b = e.attributes && e.attributes.brightness; S.lights[l.id] = { ...S.lights[l.id], on: e.state === 'on', level: b ? Math.max(1, Math.round(b / 2.55)) : S.lights[l.id].level }; });
   SENSORS.forEach(x => { const v = ha.val(SKEY[x.id]); if (v !== undefined) S.sens[x.id] = v === 'on'; });
-  let v = ha.val('cabin_lock'); if (v) S.locked = v === 'locked';
+  let v = ha.val('lock_cab'); if (v) S.lockCab = v === 'locked'; v = ha.val('lock_back'); if (v) S.lockBack = v === 'locked';
   [['shore', 'shore_power'], ['pump', 'water_pump'], ['heater', 'heater'], ['valve_in', 'valve_in'], ['valve_fresh', 'valve_fresh'], ['valve_grey', 'valve_grey'], ['valve_low', 'valve_low']].forEach(([k, key]) => { const x = ha.val(key); if (x) S[k] = x === 'on'; });
   v = ha.val('bed_lowered'); if (v) S.bed = v === 'on' ? 'down' : 'up'; v = ha.val('table_lowered'); if (v) S.table = v === 'on' ? 'down' : 'up';
   const fan = ha.ent('superfan');

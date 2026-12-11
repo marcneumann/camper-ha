@@ -172,6 +172,7 @@
   .hacard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(520px,100%)} .hacard input{width:100%;box-sizing:border-box;background:#0c131a;color:var(--fg);border:1px solid var(--line);padding:0 14px;margin-top:4px}
   .hacard h2{font-size:18px;text-transform:none;letter-spacing:0;margin:0 0 8px}
   #pill-ha{cursor:pointer;font:inherit;color:inherit} #pill-ha.ok{border-color:#30d158;color:#6ddf8a} #pill-ha.bad{border-color:#ff453a;color:#ff8a80}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:6px} .two .tgl{gap:6px;padding-left:10px;padding-right:10px}
 </style>
 </head>
 <body>
@@ -218,7 +219,7 @@
       <button class="btn tgl" data-tgl="heater">🔥 Heating <span class="muted small" data-bind="heatLabel"></span><span class="sw"></span></button>
       <button class="btn tgl" data-tgl="fan">🌀 Superfan <span class="muted small" data-bind="fanLabel"></span><span class="sw"></span></button>
       <button class="btn tgl" data-tgl="pump">🚰 Water pump <span class="sw"></span></button>
-      <button class="btn tgl" data-tgl="locked">🔒 Lock cabin <span class="muted small" data-bind="lockLabel"></span><span class="sw"></span></button>
+      <div class="two"><button class="btn tgl" data-tgl="lockBack">🚪 Back door<span class="sw"></span></button><button class="btn tgl" data-tgl="lockCab">🚘 Cab<span class="sw"></span></button></div>
     </div></section>
 </div>
 <div class="ovbottom">
@@ -244,6 +245,7 @@
           <span>Table</span><div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Raise</button><button class="btn" data-v="down">▼ Lower</button></div></div>
         <div class="small muted" style="margin-top:8px">Lowering the table turns the lounge into a 130 × 195 cm bed. The hideaway bed (160 × 190 cm) lowers across the van, head at the left wall.</div></section>
       <section class="card"><h2>Security <span><button class="btn" data-tgl="locked">Lock / unlock all</button></span></h2>
+        <div class="two" style="margin-bottom:10px"><button class="btn tgl" data-tgl="lockBack">🚪 Back door lock<span class="sw"></span></button><button class="btn tgl" data-tgl="lockCab">🚘 Cab doors lock<span class="sw"></span></button></div>
         <div id="seclist"></div>
         <div id="secwarn" class="callout" style="display:none;margin-top:8px"></div>
         <div class="small muted" style="margin-top:8px">Click a sensor to simulate it opening or closing.</div></section>

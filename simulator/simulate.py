@@ -85,8 +85,11 @@ def entities():
         ("sensor", "heater_exhaust_temperature", "Heater exhaust temperature", sensor("°C", "temperature")),
         ("binary_sensor", "door", "Door", {"device_class": "door", "payload_on": "ON", "payload_off": "OFF"}),
         ("binary_sensor", "window", "Window", {"device_class": "window", "payload_on": "ON", "payload_off": "OFF"}),
-        ("lock", "cabin_lock", "Cabin lock", {
-            "command_topic": f"{BASE}/cabin_lock/set", "payload_lock": "LOCK", "payload_unlock": "UNLOCK",
+        ("lock", "lock_back", "Back door lock", {
+            "command_topic": f"{BASE}/lock_back/set", "payload_lock": "LOCK", "payload_unlock": "UNLOCK",
+            "state_locked": "LOCKED", "state_unlocked": "UNLOCKED"}),
+        ("lock", "lock_cab", "Cab doors lock", {
+            "command_topic": f"{BASE}/lock_cab/set", "payload_lock": "LOCK", "payload_unlock": "UNLOCK",
             "state_locked": "LOCKED", "state_unlocked": "UNLOCKED"}),
         ("fan", "superfan", "Superfan", {
             "command_topic": f"{BASE}/superfan/set", "payload_on": "ON", "payload_off": "OFF",
@@ -122,7 +125,7 @@ class Camper:
         self.sw = {k: d for k, _, _, d in PLAIN_SWITCHES}
         self.light = {k: (False, 180) for k, _, _ in LIGHTS}  # on, brightness 0-255
         self.open = {k: False for k, _, _ in OPENINGS}
-        self.locked = True
+        self.locks = {"lock_back": True, "lock_cab": True}  # independent: back (entrance) door / cab doors
         self.fan_on, self.fan_speed, self.fan_mode = False, 4, "exhaust"
         self.heater_target, self.heater_mode = 21, "heat"
         self.interior, self.fridge = 20.0, 5.0
@@ -191,7 +194,8 @@ class Camper:
             "heater_exhaust_temperature": 96 if self.sw["heater"] and self.heater_mode == "heat" else round(self.ext, 1),
             "door": "ON" if any(self.open[k] for k, _, dc in OPENINGS if dc == "door") else "OFF",
             "window": "ON" if any(self.open[k] for k, _, dc in OPENINGS if dc == "window") else "OFF",
-            "cabin_lock": "LOCKED" if self.locked else "UNLOCKED",
+            "lock_back": "LOCKED" if self.locks["lock_back"] else "UNLOCKED",
+            "lock_cab": "LOCKED" if self.locks["lock_cab"] else "UNLOCKED",
             "superfan": "ON" if self.fan_on else "OFF",
             "superfan/speed": self.fan_speed,
             "superfan/mode": self.fan_mode,
@@ -221,8 +225,8 @@ class Camper:
                 self.light[key] = (on, b)
         elif key in self.open:
             self.open[key] = on
-        elif key == "cabin_lock":
-            self.locked = val.upper() == "LOCK"
+        elif key in self.locks:
+            self.locks[key] = val.upper() == "LOCK"
         elif key == "superfan":
             if len(parts) == 1:
                 self.fan_on = on

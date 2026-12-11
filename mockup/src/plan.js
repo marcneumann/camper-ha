@@ -81,7 +81,7 @@ o += `</g>`; // clip end
 o += LIGHTS.map(l => `<g class="zone lightico" data-light="${l.id}" data-tip="<b>${l.name}</b><br>{{l_${l.id}}}<br><i>click to toggle</i>"><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="22" fill="transparent"/><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="13" class="lring"/><text x="${X(l.x)}" y="${Y(l.y) + 5}" font-size="14" text-anchor="middle" style="pointer-events:none">💡</text></g>`).join('');
 
 // ---- cab/door lock + shore power
-o += [['door', 3.09, 1.78], ['cabL', 5.95, 0.22], ['cabR', 5.95, 1.83]].map(([id, x, y]) => `<g class="zone" data-act="lock" data-tip="<b>Cabin lock</b><br>{{lock}}<br><i>click to lock / unlock all</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/><text class="locktxt" x="${X(x)}" y="${Y(y) + 5}" font-size="15" text-anchor="middle" style="pointer-events:none">🔒</text></g>`).join('');
+o += [['back', 3.09, 1.78, 'Back door'], ['cab', 5.95, 0.22, 'Cab doors'], ['cab', 5.95, 1.83, 'Cab doors']].map(([id, x, y, nm]) => `<g class="zone" data-act="lock" data-id="${id}" data-lk="${id}" data-tip="<b>${nm}</b><br>{{lock_${id}}}<br><i>tap to lock / unlock</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/><text class="locktxt" x="${X(x)}" y="${Y(y) + 5}" font-size="15" text-anchor="middle" style="pointer-events:none">🔒</text></g>`).join('');
 o += pill(3.3, -0.22, '☀ 312 W · 3 panels', '#ffd166', 'chipSolar') + pill(6.1, -0.22, '☁ 17 °C outside', '#8fb4e6', 'chipExt');
 o += `<g id="shore" class="zone" data-act="shore" data-tip="<b>Shore power</b><br>{{shore}}<br><i>click to simulate plug / unplug</i>"><g id="shorePlug"><rect x="${X(0.62) - 90}" y="${Y(-0.22) - 24}" width="180" height="48" fill="transparent"/>${pill(0.62, -0.22, '🔌 230 V · 3.1 A', '#6ddf8a')}</g></g>`;
 o += `<g id="chipHeat" style="display:none">${pill(4.11, 1.35, '🔥 Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, '🌀 fan on', '#8fb4e6')}</g>`;
@@ -116,10 +116,10 @@ svg.addEventListener('pointerup', e => {   // touch / pen: tap shows the tip bri
   if (!z) { tipEl.style.opacity = 0; return; }
   setTimeout(() => showTip(z, e), 30); tipT = setTimeout(() => tipEl.style.opacity = 0, 2600);
 });
-const handlers = {}; const vals = { fan: 'Off', web: 'Off', pump: 'off', table: 'Raised', lock: 'Locked', shore: 'Connected · 230 V · 3.1 A' };
+const handlers = {}; const vals = { fan: 'Off', web: 'Off', pump: 'off', table: 'Raised', lock_back: 'Locked', lock_cab: 'Locked', shore: 'Connected · 230 V · 3.1 A' };
 svg.addEventListener('click', e => {
   const l = e.target.closest('[data-light]'); if (l) return handlers.light?.(l.dataset.light);
-  const a = e.target.closest('[data-act]'); if (a) return handlers[a.dataset.act]?.();
+  const a = e.target.closest('[data-act]'); if (a) return handlers[a.dataset.act]?.(a.dataset.id);
 });
 
 /* ---------- api ---------- */
@@ -154,7 +154,9 @@ export const api = {
   setSensors(m) { // id -> {open, text}
     Object.entries(m).forEach(([id, v]) => { $$(`[data-sensor="${id}"]`).forEach(g => g.classList.toggle('open', v.open)); vals['s_' + id] = v.text; const f = $(`[data-sensor="${id}"] .wflap`); if (f) f.style.opacity = v.open ? 1 : 0; });
   },
-  setLocked(locked) { $$('.locktxt').forEach(t => t.textContent = locked ? '🔒' : '🔓'); $$('.lockring').forEach(r => r.classList.toggle('unlocked', !locked)); vals.lock = locked ? 'Locked' : 'UNLOCKED'; },
+  setLocked(m) {   // {cab: bool, back: bool}
+    Object.entries(m).forEach(([id, on]) => { $$(`[data-lk="${id}"]`).forEach(g => { $('.locktxt', g).textContent = on ? '🔒' : '🔓'; $('.lockring', g).classList.toggle('unlocked', !on); }); vals['lock_' + id] = on ? 'Locked' : 'UNLOCKED'; });
+  },
   setShore(on) { $('#shorePlug').style.opacity = on ? 1 : 0.35; $('#shorePlug text').textContent = on ? '🔌 230 V · 3.1 A' : '🔌 not connected'; $('#shorePlug .pill-svg rect').setAttribute('stroke', on ? '#6ddf8a' : '#5c7188'); vals.shore = on ? 'Connected · 230 V · 3.1 A' : 'Not connected'; },
   setBed(down) { $('#bed').style.opacity = down ? 1 : 0; $('#chipLounge').style.opacity = down ? 0 : 1; },
   setTable(down, bedDown) { $('#table').style.transform = down ? 'scale(.82)' : 'none'; $('#table').style.opacity = down || bedDown ? 0.25 : 1; vals.table = down ? 'Lowered (lounge bed)' : 'Raised'; $('#loungeBed').style.opacity = down && !bedDown ? 1 : 0; },
