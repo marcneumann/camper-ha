@@ -1,6 +1,6 @@
 services:
   homeassistant:
-    image: ${REGISTRY_IMAGE}/ha:latest
+    image: ${REGISTRY_IMAGE:-ghcr.io/marcneumann/camper-ha}/ha:latest
     restart: unless-stopped
     ports:
       - "${HA_PORT:-8333}:8123"
@@ -16,14 +16,14 @@ services:
     pids_limit: 1024
 
   mqtt:
-    image: ${REGISTRY_IMAGE}/mqtt:latest
+    image: ${REGISTRY_IMAGE:-ghcr.io/marcneumann/camper-ha}/mqtt:latest
     restart: unless-stopped
     volumes:
       - mqtt_data:/mosquitto/data
     mem_limit: 128m
 
   simulator:
-    image: ${REGISTRY_IMAGE}/simulator:latest
+    image: ${REGISTRY_IMAGE:-ghcr.io/marcneumann/camper-ha}/simulator:latest
     restart: unless-stopped
     depends_on: [mqtt]
     environment:
