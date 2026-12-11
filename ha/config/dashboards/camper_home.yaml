@@ -1,0 +1,249 @@
+# Minimal, Apple-style camper dashboard (Lovelace, sections layout, tile cards only).
+title: Camper
+views:
+  # ------------------------------------------------------------------ Home
+  - title: Home
+    path: home
+    icon: mdi:home-variant-outline
+    theme: Camper
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - {type: heading, heading: Levels, heading_style: title}
+          - {type: tile, entity: sensor.camper_fresh_water, name: Fresh water, icon: mdi:water, color: blue, vertical: true, grid_options: {columns: 4}}
+          - {type: tile, entity: sensor.camper_grey_water, name: Grey water, icon: mdi:water-opacity, color: grey, vertical: true, grid_options: {columns: 4}}
+          - {type: tile, entity: sensor.camper_gas_level, name: Gas, icon: mdi:gas-cylinder, color: orange, vertical: true, grid_options: {columns: 4}}
+          - {type: tile, entity: sensor.camper_battery_soc, name: Battery, color: green, vertical: true, grid_options: {columns: 4}}
+          - {type: tile, entity: sensor.camper_solar_power, name: Solar, icon: mdi:solar-power-variant, color: yellow, vertical: true, grid_options: {columns: 4}}
+          - {type: tile, entity: sensor.camper_fuel_level, name: Diesel, icon: mdi:gas-station, color: red, vertical: true, grid_options: {columns: 4}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Scenes, heading_style: title}
+          - {type: tile, entity: script.camper_scene_welcome, name: Welcome, color: amber, vertical: true, grid_options: {columns: 4}, tap_action: {action: toggle}}
+          - {type: tile, entity: script.camper_scene_cosy, name: Cosy, color: orange, vertical: true, grid_options: {columns: 4}, tap_action: {action: toggle}}
+          - {type: tile, entity: script.camper_scene_reading, name: Reading, color: yellow, vertical: true, grid_options: {columns: 4}, tap_action: {action: toggle}}
+          - {type: tile, entity: script.camper_scene_movie, name: Movie, color: indigo, vertical: true, grid_options: {columns: 4}, tap_action: {action: toggle}}
+          - {type: tile, entity: script.camper_scene_goodnight, name: Good night, color: deep-purple, vertical: true, grid_options: {columns: 4}, tap_action: {action: toggle}}
+          - {type: tile, entity: script.camper_scene_off, name: All off, color: grey, vertical: true, grid_options: {columns: 4}, tap_action: {action: toggle}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Comfort, heading_style: title}
+          - type: tile
+            entity: switch.camper_heater
+            name: Heating
+            icon: mdi:radiator
+            color: deep-orange
+            state_content: [state]
+            grid_options: {columns: 12}
+          - type: tile
+            entity: fan.camper_superfan
+            name: Superfan
+            icon: mdi:fan
+            color: blue
+            grid_options: {columns: 12}
+            features:
+              - {type: fan-preset-modes, style: dropdown}
+              - {type: fan-speed}
+            features_position: bottom
+          - {type: tile, entity: switch.camper_water_pump, name: Water pump, icon: mdi:pump, color: blue, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_interior_temperature, name: Inside, icon: mdi:thermometer, color: teal, grid_options: {columns: 6}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Security, heading_style: title}
+          - type: tile
+            entity: lock.camper_back_door_lock
+            name: Back door
+            color: green
+            grid_options: {columns: 12}
+            features: [{type: lock-commands}]
+            features_position: bottom
+          - type: tile
+            entity: lock.camper_cab_doors_lock
+            name: Cab doors
+            color: green
+            grid_options: {columns: 12}
+            features: [{type: lock-commands}]
+            features_position: bottom
+          - {type: tile, entity: binary_sensor.camper_door, name: Doors, grid_options: {columns: 6}}
+          - {type: tile, entity: binary_sensor.camper_window, name: Windows, grid_options: {columns: 6}}
+          - {type: tile, entity: switch.camper_shore_power_connected, name: Shore power, icon: mdi:power-plug, color: green, grid_options: {columns: 12}}
+
+  # ------------------------------------------------------------------ Lights
+  - title: Lights
+    path: lights
+    icon: mdi:lightbulb-outline
+    theme: Camper
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - {type: heading, heading: Living, heading_style: title}
+          - {type: tile, entity: light.camper_lounge_main_light, name: Lounge, features: [{type: light-brightness}], features_position: bottom, grid_options: {columns: 12}}
+          - {type: tile, entity: light.camper_lounge_reading_light, name: Reading, features: [{type: light-brightness}], features_position: bottom, grid_options: {columns: 12}}
+          - {type: tile, entity: light.camper_kitchen_light, name: Kitchen, features: [{type: light-brightness}], features_position: bottom, grid_options: {columns: 12}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Sleeping, heading_style: title}
+          - {type: tile, entity: light.camper_bedside_lamp_left, name: Bedside left, features: [{type: light-brightness}], features_position: bottom, grid_options: {columns: 12}}
+          - {type: tile, entity: light.camper_bedside_lamp_right, name: Bedside right, features: [{type: light-brightness}], features_position: bottom, grid_options: {columns: 12}}
+          - {type: tile, entity: light.camper_wardrobe_light, name: Wardrobe, features: [{type: light-brightness}], features_position: bottom, grid_options: {columns: 12}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Bathroom & outside, heading_style: title}
+          - {type: tile, entity: light.camper_wc_light, name: WC, features: [{type: light-brightness}], features_position: bottom, grid_options: {columns: 12}}
+          - {type: tile, entity: light.camper_outside_light, name: Outside, features: [{type: light-brightness}], features_position: bottom, grid_options: {columns: 12}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Furniture, heading_style: title}
+          - {type: tile, entity: switch.camper_bed_lowered, name: Bed lowered, icon: mdi:bed, color: indigo, grid_options: {columns: 12}}
+          - {type: tile, entity: switch.camper_table_lowered, name: Table lowered, icon: mdi:table-furniture, color: indigo, grid_options: {columns: 12}}
+
+  # ------------------------------------------------------------------ Power
+  - title: Power
+    path: power
+    icon: mdi:flash-outline
+    theme: Camper
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - {type: heading, heading: Now, heading_style: title}
+          - {type: tile, entity: sensor.camper_battery_soc, name: Battery, color: green, vertical: true, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_battery_voltage, name: Voltage, color: green, vertical: true, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_solar_power, name: Solar, icon: mdi:solar-power-variant, color: yellow, vertical: true, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_charging_power, name: Charging, icon: mdi:battery-charging, color: green, vertical: true, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_power_usage, name: Usage, icon: mdi:flash, color: red, vertical: true, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_battery_current, name: Current, vertical: true, grid_options: {columns: 6}}
+      - type: grid
+        column_span: 2
+        cards:
+          - {type: heading, heading: Today, heading_style: title}
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - {entity: sensor.camper_solar_power, name: Solar}
+              - {entity: sensor.camper_power_usage, name: Usage}
+              - {entity: sensor.camper_charging_power, name: Charging}
+            grid_options: {columns: full}
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - {entity: sensor.camper_battery_soc, name: Battery}
+            grid_options: {columns: full}
+
+  # ------------------------------------------------------------------ Water
+  - title: Water
+    path: water
+    icon: mdi:water-outline
+    theme: Camper
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - {type: heading, heading: Tanks, heading_style: title}
+          - {type: tile, entity: sensor.camper_fresh_water, name: Fresh water, icon: mdi:water, color: blue, vertical: true, grid_options: {columns: 4}}
+          - {type: tile, entity: sensor.camper_grey_water, name: Grey water, icon: mdi:water-opacity, color: grey, vertical: true, grid_options: {columns: 4}}
+          - {type: tile, entity: sensor.camper_gas_level, name: Gas, icon: mdi:gas-cylinder, color: orange, vertical: true, grid_options: {columns: 4}}
+          - {type: tile, entity: switch.camper_water_pump, name: Water pump, icon: mdi:pump, color: blue, grid_options: {columns: 12}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Valves, heading_style: title}
+          - {type: tile, entity: switch.camper_valve_shore_water_in, name: Shore water in, icon: mdi:valve, color: blue, grid_options: {columns: 12}}
+          - {type: tile, entity: switch.camper_valve_fresh_water_drain, name: Fresh water drain, icon: mdi:valve, color: red, grid_options: {columns: 12}}
+          - {type: tile, entity: switch.camper_valve_grey_water_drain, name: Grey water drain, icon: mdi:valve, color: red, grid_options: {columns: 12}}
+          - {type: tile, entity: switch.camper_valve_low_point_drain, name: Low-point drain, icon: mdi:valve, color: red, grid_options: {columns: 12}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Over time, heading_style: title}
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - {entity: sensor.camper_fresh_water, name: Fresh}
+              - {entity: sensor.camper_grey_water, name: Grey}
+            grid_options: {columns: full}
+
+  # ------------------------------------------------------------------ Climate
+  - title: Climate
+    path: climate
+    icon: mdi:thermometer
+    theme: Camper
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - {type: heading, heading: Webasto heater, heading_style: title}
+          - {type: tile, entity: switch.camper_heater, name: Heater, icon: mdi:radiator, color: deep-orange, grid_options: {columns: 12}}
+          - type: tile
+            entity: number.camper_heater_target_temperature
+            name: Target temperature
+            icon: mdi:thermometer-chevron-up
+            color: deep-orange
+            grid_options: {columns: 12}
+            features: [{type: numeric-input, style: slider}]
+            features_position: bottom
+          - type: tile
+            entity: select.camper_heater_mode
+            name: Mode
+            icon: mdi:radiator
+            grid_options: {columns: 12}
+            features: [{type: select-options}]
+            features_position: bottom
+          - {type: tile, entity: sensor.camper_heater_exhaust_temperature, name: Exhaust, color: deep-orange, grid_options: {columns: 12}}
+      - type: grid
+        cards:
+          - {type: heading, heading: Superfan, heading_style: title}
+          - type: tile
+            entity: fan.camper_superfan
+            name: Superfan (WC)
+            icon: mdi:fan
+            color: blue
+            grid_options: {columns: 12}
+            features:
+              - {type: fan-preset-modes, style: dropdown}
+              - {type: fan-speed}
+            features_position: bottom
+          - {type: heading, heading: Temperatures, heading_style: title}
+          - {type: tile, entity: sensor.camper_interior_temperature, name: Inside, color: teal, grid_options: {columns: 4}, vertical: true}
+          - {type: tile, entity: sensor.camper_exterior_temperature, name: Outside, color: blue, grid_options: {columns: 4}, vertical: true}
+          - {type: tile, entity: sensor.camper_fridge_temperature, name: Fridge, color: cyan, grid_options: {columns: 4}, vertical: true}
+      - type: grid
+        cards:
+          - {type: heading, heading: Over time, heading_style: title}
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - {entity: sensor.camper_interior_temperature, name: Inside}
+              - {entity: sensor.camper_exterior_temperature, name: Outside}
+              - {entity: sensor.camper_fridge_temperature, name: Fridge}
+            grid_options: {columns: full}
+
+  # ------------------------------------------------------------------ Trips
+  - title: Trips
+    path: trips
+    icon: mdi:map-marker-path
+    theme: Camper
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - {type: heading, heading: Where we are, heading_style: title}
+          - type: map
+            entities: [device_tracker.camper_gps]
+            hours_to_show: 48
+            default_zoom: 12
+            grid_options: {columns: full, rows: 8}
+      - type: grid
+        cards:
+          - {type: heading, heading: Vehicle, heading_style: title}
+          - {type: tile, entity: sensor.camper_fuel_level, name: Diesel, icon: mdi:gas-station, color: red, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_fuel_range, name: Range, icon: mdi:map-marker-distance, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_odometer, name: Odometer, icon: mdi:counter, grid_options: {columns: 6}}
+          - {type: tile, entity: sensor.camper_starter_battery_voltage, name: Starter battery, icon: mdi:car-battery, grid_options: {columns: 6}}

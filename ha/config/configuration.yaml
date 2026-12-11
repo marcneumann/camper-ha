@@ -4,6 +4,11 @@ homeassistant:
   name: Camper
   unit_system: metric
   time_zone: Europe/Berlin
+  packages:
+    camper: !include packages/camper.yaml
+
+frontend:
+  themes: !include_dir_merge_named themes
 
 # Broker is a sibling container; MQTT integration is configured via UI
 # (host: mqtt, port: 1883) unless a config entry is added automatically below.
@@ -24,9 +29,15 @@ automation: !include automations.yaml
 lovelace:
   mode: storage
   dashboards:
-    camper-dash:
+    camper-home:
       mode: yaml
       title: Camper
+      icon: mdi:van-utility
+      show_in_sidebar: true
+      filename: dashboards/camper_home.yaml
+    camper-dash:
+      mode: yaml
+      title: Camper (basic)
       icon: mdi:caravan
       show_in_sidebar: true
       filename: dashboards/camper.yaml

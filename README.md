@@ -47,3 +47,12 @@ The Challenger 260 dashboard (`mockup/`, source in `mockup/src`) ships inside th
 Entities are found by their MQTT unique id (`camper_sim_*`), so renaming entities in HA does not break the page. Doors/windows are read-only in the dashboard (change them in the simulator via `mosquitto_pub -t camper/win_kitchen/set -m ON`).
 Rebuild the page after editing `mockup/src`: `cd mockup && npm install && node build.mjs` (also refreshes `ha/config/www/camper.html`).
 Not wired yet: map position (still the fixed sample spot), trips history and the settings sliders. With a real Webasto the simulator is replaced by a W-Bus bridge exposing the same entities.
+
+## Lovelace dashboard (Apple style)
+
+A second, native dashboard sits in the HA sidebar as **Camper** (icon: van). It uses only built-in cards (sections layout, tile cards with feature controls) plus the **Camper** theme (light and dark, rounded cards, iOS blue/green). Views: Home, Lights, Power, Water, Climate, Trips. No token needed, it works in the HA app and in the browser; on an iPad use the HA app or Safari > Add to Home Screen.
+
+- The light scenes (Welcome, Cosy, Reading, Movie, Good night, All off) are scripts `script.camper_scene_*` from `ha/config/packages/camper.yaml`.
+- The old pages are still there: **Camper (basic)** in the sidebar and the standalone page at `/local/camper.html`.
+- Files owned by the image and refreshed on every container start: `configuration.yaml`, `dashboards/`, `themes/`, `packages/`, `www/`. Your automations, secrets and anything made in the UI are not touched. To customise a dashboard, copy it to a new file and register it in `configuration.yaml` (otherwise your edit is overwritten on restart).
+- Entity ids follow HA's naming from the entity name, e.g. `light.camper_lounge_main_light`. The dashboard files were checked against the simulator's entity list.
