@@ -39,7 +39,7 @@ const SCENES = {
 const LKEY = { kitchen: 'light_kitchen', loungeMain: 'light_lounge_main', loungeRead: 'light_lounge_read', wardrobe: 'light_wardrobe', wc: 'light_wc', bedA: 'light_bed_a', bedB: 'light_bed_b', outside: 'light_outside' };
 const SKEY = { door: 'door_main', cabL: 'door_cab_l', cabR: 'door_cab_r', wKitchen: 'win_kitchen', wLoungeL: 'win_lounge_l', wLoungeR: 'win_lounge_r', fanLid: 'fan_lid' };
 const LIVE = () => ha.status === 'live';
-const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null, fresh: 68, grey: 34, gas: 52, fuel: 64, range: 520, odo: 48213, startV: 12.6, tint: 21.4, text: 17, tfridge: 4.8, tcab: 23, pitch: 1.4, roll: -0.8 };
+const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null, fresh: 68, grey: 34, gas: 52, fuel: 64, range: 520, odo: 48213, startV: 12.6, tint: 21.4, text: 17, tfridge: 4.8, tcab: 23, pitch: 1.4, roll: -0.8, wcN: 23, wcLiner: Date.now() - 9 * 864e5, wcBatt: Date.now() - 4 * 864e5 };
 const sw = (key, on) => ha.call(key, 'switch', on ? 'turn_on' : 'turn_off');
 const lightCall = id => { if (!LIVE()) return; const l = S.lights[id]; l.on ? ha.call(LKEY[id], 'light', 'turn_on', { brightness: Math.max(1, Math.round(l.level * 2.55)) }) : ha.call(LKEY[id], 'light', 'turn_off'); };
 let busy = 0; const lt = {}, throttle = (k, fn) => { busy = Date.now(); clearTimeout(lt[k]); lt[k] = setTimeout(fn, 160); };
@@ -50,6 +50,7 @@ const tiltAdvice = () => { const c = tiltCm(), p = [];
   if (Math.abs(V.pitch) > 0.5) p.push((c.rear > 0 ? 'Raise rear wheels ' : 'Raise front wheels ') + Math.round(Math.abs(c.rear)) + ' cm');
   if (Math.abs(V.roll) > 0.5) p.push((c.left > 0 ? 'raise left wheels ' : 'raise right wheels ') + Math.round(Math.abs(c.left)) + ' cm');
   return p.length ? p.join(' · ').replace(/^./, ch => ch.toUpperCase()) : 'Level, nothing to do'; };
+const ago = t => { const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return (d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago') + ' · ' + new Date(t).toLocaleDateString('en', { day: 'numeric', month: 'short' }); };
 const allLocked = () => S.lockCab && S.lockBack;
 const fanOn = () => S.fanMode !== 'off';
 const openCount = kind => SENSORS.filter(x => (kind === 'door' ? x.kind === 'door' : x.kind !== 'door') && S.sens[x.id]).length;
@@ -70,6 +71,7 @@ const fmt = {
   tiltTxt: () => Math.abs(V.pitch).toFixed(1) + '° / ' + Math.abs(V.roll).toFixed(1) + '°', tiltShort: () => tiltLevel() === 'ok' ? 'Level' : tiltAdvice(),
   tiltPitch: () => (V.pitch >= 0 ? 'Nose up ' : 'Nose down ') + Math.abs(V.pitch).toFixed(1) + '°', tiltRoll: () => (V.roll >= 0 ? 'Right up ' : 'Left up ') + Math.abs(V.roll).toFixed(1) + '°',
   tiltAdvice: () => tiltAdvice(), tiltState: () => ({ ok: 'level', warn: 'slightly off', bad: 'uneven' })[tiltLevel()],
+  wcLiner: () => ago(V.wcLiner), wcSeal: () => Math.round(V.wcN) + (Math.round(V.wcN) === 1 ? ' sealing' : ' sealings'), wcBatt: () => ago(V.wcBatt),
   fullIn: () => { const n = chargeNow() - usageNow(); if (n <= 5) return '—'; const h = (100 - V.soc) / 100 * 1200 / n; return Math.floor(h) + ' h ' + String(Math.round(h % 1 * 60)).padStart(2, '0'); },
   shoreRow: () => S.shore ? '41 W (float)' : 'not connected',
   secDoors: () => openCount('door') ? openCount('door') + ' open' : 'all closed', secWindows: () => openCount('win') ? openCount('win') + ' open' : 'all closed',
@@ -135,6 +137,7 @@ function liveBits() {
   $('#chip-lights').innerHTML = `<b>${nl}</b> ${nl === 1 ? 'light' : 'lights'} on`;
   $('#chip-open').innerHTML = no ? `<b>${no}</b> open` : 'All closed';
   $('#chip-heat').innerHTML = S.heater ? `Heating <b>${S.heatMode === 'vent' ? 'vent' : S.heatSet + ' °C'}</b>` : `Inside <b>${V.tint.toFixed(1)} °C</b>`;
+  api.setVal('wc', `Liner changed: ${ago(V.wcLiner)}<br>${Math.round(V.wcN)} sealings since<br>Battery charged: ${ago(V.wcBatt)}`);
   // level bubbles
   const lv = tiltLevel(), R = 26, bx = Math.max(-1, Math.min(1, V.pitch / 3)) * R, by = Math.max(-1, Math.min(1, V.roll / 3)) * R;
   $$('.bubdot').forEach(d => { d.style.transform = `translate(${bx}px, ${by}px)`; d.setAttribute('class', 'bubdot ' + (lv === 'ok' ? '' : lv)); });
@@ -162,6 +165,16 @@ function setScene(name) {
 }
 $$('[data-scene]').forEach(b => b.onclick = () => setScene(b.dataset.scene));
 $('#alloff').onclick = () => setScene('off');
+const wcDlg = $('#wcdlg');
+api.on('wc', () => wcDlg.classList.add('show'));
+$('#wc-close').onclick = () => wcDlg.classList.remove('show');
+wcDlg.onclick = e => { if (e.target === wcDlg) wcDlg.classList.remove('show'); };
+const wcAct = {
+  seal: () => { V.wcN = Math.round(V.wcN) + 1; ha.call('toilet_add_sealing', 'button', 'press'); toast('Sealing added (' + V.wcN + ')'); },
+  liner: () => { V.wcN = 0; V.wcLiner = Date.now(); ha.call('toilet_liner_new', 'button', 'press'); toast('New liner logged, counter reset'); },
+  batt: () => { V.wcBatt = Date.now(); ha.call('toilet_battery_done', 'button', 'press'); toast('Battery charge logged'); },
+};
+$$('[data-wc]').forEach(b => b.onclick = () => { wcAct[b.dataset.wc](); apply(); });
 const fanDlg = $('#fandlg');
 api.on('fan', () => fanDlg.classList.add('show'));
 $('#fan-close').onclick = () => fanDlg.classList.remove('show');
@@ -294,8 +307,9 @@ function syncFromHA() {
   const fan = ha.ent('superfan');
   if (fan && fan.state !== 'unavailable') { if (fan.state === 'on') { S.fanMode = { intake: 'in', exhaust: 'out', auto: 'auto' }[fan.attributes.preset_mode] || 'out'; if (fan.attributes.percentage != null) S.fanSpeed = Math.max(1, Math.min(10, Math.round(fan.attributes.percentage / 10))); } else S.fanMode = 'off'; }
   const t = ha.num('heater_target'); if (t != null) S.heatSet = t; v = ha.val('heater_mode'); if (v) S.heatMode = v;
-  Object.entries({ soc: 'battery_soc', volt: 'battery_voltage', cur: 'battery_current', solar: 'solar_power', usage: 'usage_power', charge: 'charge_power', fresh: 'fresh_water', grey: 'grey_water', gas: 'gas_level', fuel: 'fuel_level', range: 'fuel_range', odo: 'odometer', startV: 'starter_voltage', tint: 'interior_temperature', text: 'exterior_temperature', tfridge: 'fridge_temperature', pitch: 'tilt_pitch', roll: 'tilt_roll' })
+  Object.entries({ soc: 'battery_soc', volt: 'battery_voltage', cur: 'battery_current', solar: 'solar_power', usage: 'usage_power', charge: 'charge_power', fresh: 'fresh_water', grey: 'grey_water', gas: 'gas_level', fuel: 'fuel_level', range: 'fuel_range', odo: 'odometer', startV: 'starter_voltage', tint: 'interior_temperature', text: 'exterior_temperature', tfridge: 'fridge_temperature', pitch: 'tilt_pitch', roll: 'tilt_roll', wcN: 'toilet_sealings' })
     .forEach(([k, key]) => { const n = ha.num(key); if (n != null) V[k] = n; });
+  [['wcLiner', 'toilet_liner_changed'], ['wcBatt', 'toilet_battery_charged']].forEach(([k, key]) => { const t = Date.parse(ha.val(key)); if (Number.isFinite(t)) V[k] = t; });
   V.tcab = V.tint + 1.5;
   if (!LIGHTS.some(l => S.lights[l.id].on)) S.scene = 'off'; else if (S.scene === 'off') S.scene = '';
   apply();

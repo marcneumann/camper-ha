@@ -5,6 +5,7 @@ door/window sensors, shore power, a Webasto-style heater (switch + target + mode
 superfan, bed/table position, water valves, gas/fuel levels and power consumption.
 """
 import json
+from datetime import datetime, timedelta, timezone
 import math
 import os
 import random
@@ -78,6 +79,12 @@ def entities():
         ("sensor", "fuel_level", "Fuel level", sensor("%", None, "mdi:gas-station")),
         ("sensor", "fuel_range", "Fuel range", sensor("km", "distance")),
         ("sensor", "odometer", "Odometer", {"unit_of_measurement": "km", "device_class": "distance", "state_class": "total_increasing"}),
+        ("sensor", "toilet_sealings", "Toilet sealings", {"icon": "mdi:counter", "state_class": "measurement"}),
+        ("sensor", "toilet_liner_changed", "Toilet liner changed", {"device_class": "timestamp", "icon": "mdi:calendar-refresh"}),
+        ("sensor", "toilet_battery_charged", "Toilet battery charged", {"device_class": "timestamp", "icon": "mdi:battery-charging"}),
+        ("button", "toilet_add_sealing", "Toilet add sealing", {"command_topic": f"{BASE}/toilet_add_sealing/set", "payload_press": "PRESS", "icon": "mdi:plus-circle"}),
+        ("button", "toilet_liner_new", "Toilet liner changed", {"command_topic": f"{BASE}/toilet_liner_new/set", "payload_press": "PRESS", "icon": "mdi:autorenew"}),
+        ("button", "toilet_battery_done", "Toilet battery charged", {"command_topic": f"{BASE}/toilet_battery_done/set", "payload_press": "PRESS", "icon": "mdi:battery-check"}),
         ("sensor", "tilt_pitch", "Tilt pitch", sensor("°", None, "mdi:angle-acute")),
         ("sensor", "tilt_roll", "Tilt roll", sensor("°", None, "mdi:angle-obtuse")),
         ("sensor", "starter_voltage", "Starter battery voltage", sensor("V", "voltage")),
@@ -131,6 +138,8 @@ class Camper:
         self.fan_on, self.fan_speed, self.fan_mode = False, 4, "exhaust"
         self.heater_target, self.heater_mode = 21, "heat"
         self.interior, self.fridge = 20.0, 5.0
+        now = datetime.now(timezone.utc)
+        self.sealings, self.liner_at, self.charged_at = 23, now - timedelta(days=9), now - timedelta(days=4)
         self.pitch, self.roll = 1.4, -0.8  # degrees: + = nose up / right side up (parked on a slight slope)
         self.sim_seconds = 12 * 3600.0  # start at noon (sim clock)
         self.lat, self.lon = 45.56, 5.79
@@ -191,6 +200,9 @@ class Camper:
             "fuel_range": round(self.fuel * 8.1),
             "odometer": round(self.odometer),
             "starter_voltage": 12.6,
+            "toilet_sealings": self.sealings,
+            "toilet_liner_changed": self.liner_at.isoformat(timespec="seconds"),
+            "toilet_battery_charged": self.charged_at.isoformat(timespec="seconds"),
             "tilt_pitch": round(self.pitch + random.uniform(-0.03, 0.03), 1),
             "tilt_roll": round(self.roll + random.uniform(-0.03, 0.03), 1),
             "interior_temperature": round(self.interior, 1),
@@ -230,6 +242,12 @@ class Camper:
                 self.light[key] = (on, b)
         elif key in self.open:
             self.open[key] = on
+        elif key == "toilet_add_sealing":
+            self.sealings += 1
+        elif key == "toilet_liner_new":
+            self.sealings, self.liner_at = 0, datetime.now(timezone.utc)
+        elif key == "toilet_battery_done":
+            self.charged_at = datetime.now(timezone.utc)
         elif key in self.locks:
             self.locks[key] = val.upper() == "LOCK"
         elif key == "superfan":
@@ -252,7 +270,8 @@ def discovery(client):
     for comp, key, name, extra in entities():
         cfg = {"name": name, "unique_id": f"camper_sim_{key}", "has_entity_name": True, "device": DEVICE,
                "availability_topic": f"{BASE}/availability", **extra}
-        cfg["state_topic"] = f"{BASE}/{key}/state"
+        if comp != "button":
+            cfg["state_topic"] = f"{BASE}/{key}/state"
         if comp == "device_tracker":
             cfg.update(source_type="gps", payload_home="home", payload_not_home="not_home")
         client.publish(f"homeassistant/{comp}/camper_sim/{key}/config", json.dumps(cfg), retain=True)
