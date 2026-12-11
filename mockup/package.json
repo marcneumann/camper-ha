@@ -1,0 +1,11 @@
+{
+  "name": "camper-dashboard-mockup",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "leaflet": "^1.9.4"
+  }
+}

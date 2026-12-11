@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Camper">
+<meta name="theme-color" content="#0e141b">
+<meta name="format-detection" content="telephone=no">
+<title>Camper dashboard – mockup</title>
+<style>
+  :root{--bg:#0e141b;--panel:#16202b;--panel2:#1c2937;--line:#2a3a4b;--text:#e6edf3;--mut:#8ea3b8;--accent:#3fb6a8;--warn:#f2b84b;--bad:#ef6a5b;
+    --water:#4aa8ff;--grey:#9aa5b1;--gas:#ff9f43;--bat:#6ddf8a;--sun:#ffd166}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2a3a,var(--bg));color:var(--text);font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden;min-width:1100px}
+  header{display:flex;align-items:center;gap:10px;padding:8px 20px;border-bottom:1px solid var(--line);flex:none}
+  header h1{font-size:17px;margin:0;font-weight:600;white-space:nowrap}
+  .sub{color:var(--mut);white-space:nowrap} .spacer{flex:1}
+  .pill{padding:3px 11px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);font:inherit;font-size:12px;white-space:nowrap}
+  button.pill{cursor:pointer} button.pill:hover{border-color:var(--accent)}
+  .pill.ok{color:var(--bat);border-color:#2b5b3b} .pill.bad{color:var(--bad);border-color:#6b2f29} .pill.warn{color:var(--warn);border-color:#6b5320}
+  nav.tabs{display:flex;gap:2px;padding:0 20px;border-bottom:1px solid var(--line);flex:none}
+  nav.tabs button{background:none;border:0;color:var(--mut);font:inherit;padding:9px 16px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+  nav.tabs button:hover{color:var(--text)} nav.tabs button.on{color:var(--text);border-color:var(--accent);font-weight:600}
+  .tab{display:none;padding:12px 20px;flex:1;overflow:auto;min-height:0} .tab.on{display:block}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .card h2{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .grid{display:grid;gap:12px} .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .col{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .ov{display:grid;grid-template-columns:215px minmax(0,1fr) 245px;gap:12px;align-items:start}
+  .lvl{margin-bottom:10px} .lvl .row{display:flex;justify-content:space-between;align-items:baseline}
+  .lvl .name{display:flex;gap:8px;align-items:center} .lvl b{font-size:19px} .lvl small{color:var(--mut)}
+  .bar{height:9px;border-radius:6px;background:#0c131a;border:1px solid var(--line);overflow:hidden;margin-top:5px} .bar i{display:block;height:100%;border-radius:6px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:5px 10px} .kv span:nth-child(odd){color:var(--mut)}
+  .big{font-size:28px;font-weight:600} .gauge{display:flex;gap:12px;align-items:center}
+  .wx{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center;margin-top:8px;font-size:11px;color:var(--mut)}
+  .wx div{background:var(--panel2);border-radius:8px;padding:5px 1px} .wx b{display:block;color:var(--text);font-size:13px} .wx .rain{outline:1px solid var(--water)}
+  #hero{position:relative;padding:6px}
+  #plan{position:relative;border-radius:10px;background:radial-gradient(900px 400px at 50% 40%,#16222f,#0e1822);padding:4px 4px 44px}
+  #plan svg{width:100%;display:block}
+  #tip{position:absolute;pointer-events:none;background:#0b1118ee;border:1px solid var(--accent);padding:8px 10px;border-radius:8px;font-size:12px;opacity:0;transition:opacity .15s;max-width:220px;z-index:5}
+  .toolbar{position:absolute;left:10px;right:10px;bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .toolbar .grp{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px}
+  .zone{cursor:pointer} .zone:hover{filter:brightness(1.25)}
+  .spin{animation:spin 2s linear infinite;animation-play-state:paused;transform-box:fill-box;transform-origin:center}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pulse rect:nth-child(2){animation:pulse 1s ease-in-out infinite} @keyframes pulse{50%{opacity:.45}}
+  .wseg{fill:#3fb6a8;opacity:.85} .wdot{fill:#0b1118;stroke:#3fb6a8;stroke-width:2} .wring{fill:none;stroke:#3fb6a8}
+  [data-sensor].open .wseg{fill:#f2b84b} [data-sensor].open .wdot{fill:#f2b84b;stroke:#f2b84b} [data-sensor].open .wring{stroke:#f2b84b}
+  .lring{fill:#0b1118;stroke:#3a4d60;stroke-width:1.5;transition:fill .3s}
+  .lockring{fill:#0b1118;stroke:#3fb6a8;stroke-width:1.5} .lockring.unlocked{stroke:#ef6a5b;fill:#3a1613}
+  button.btn,.seg button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit}
+  button.btn:hover,.seg button:hover{border-color:var(--accent)}
+  button.btn.on,.seg button.on{background:var(--accent);color:#04201c;border-color:var(--accent);font-weight:600}
+  .seg{display:inline-flex;gap:3px;flex-wrap:wrap} .seg button{padding:4px 10px;font-size:12px}
+  .tgl{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left}
+  .tgl .sw{width:34px;height:18px;border-radius:99px;background:#0c131a;border:1px solid var(--line);position:relative;flex:none}
+  .tgl .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--mut);transition:.2s}
+  .tgl.on{background:#143a37;border-color:var(--accent);font-weight:500} .tgl.on .sw{background:var(--accent);border-color:var(--accent)} .tgl.on .sw::after{left:18px;background:#04201c}
+  .stack{display:flex;flex-direction:column;gap:7px}
+  .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .scene{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;font-size:11.5px}
+  .scene i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 12px var(--c);background:var(--c)}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  input[type=text]{width:100%;background:#0c131a;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px 10px;font:inherit}
+  .muted{color:var(--mut)} .small{font-size:12px}
+  .tile{background:var(--panel2);border-radius:10px;padding:8px 11px} .tile b{display:block;font-size:20px;margin-top:1px} .tile span{color:var(--mut);font-size:12px}
+  .pos{color:var(--bat)} .neg{color:var(--bad)}
+  .chart{position:relative} .chart svg{width:100%;display:block}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:6px} .legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  .ctip{position:absolute;pointer-events:none;background:#0b1118f0;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;opacity:0;white-space:nowrap;z-index:4}
+  .ctip div{display:flex;justify-content:space-between;gap:14px}
+  .rng{display:inline-flex;gap:4px} .rng button{padding:2px 9px;font-size:11px}
+  .tank{display:flex;gap:12px;align-items:flex-end}
+  .tankbox{width:72px;height:120px;border:2px solid var(--line);border-radius:12px;position:relative;overflow:hidden;background:#0c131a;flex:none}
+  .tankbox i{position:absolute;left:0;right:0;bottom:0}
+  .valve{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)} .valve:last-child{border:0}
+  .st{font-size:12px;padding:2px 8px;border-radius:99px;background:#0c131a;border:1px solid var(--line)} .st.open,.st.ok{color:var(--bat);border-color:#2b5b3b} .st.warn{color:var(--warn);border-color:#6b5320}
+  .stepper{display:flex;align-items:center;gap:12px;justify-content:center} .stepper .big{min-width:110px;text-align:center;font-size:40px}
+  .stepper button{width:40px;height:40px;border-radius:50%;font-size:20px;padding:0}
+  table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)} th{color:var(--mut);font-weight:500;font-size:12px}
+  .cons{display:grid;grid-template-columns:100px 1fr 50px;gap:8px;align-items:center;margin:6px 0;font-size:13px} .cons .bar{margin:0}
+  .lrow{display:grid;grid-template-columns:150px 58px 1fr 40px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)} .lrow:last-child{border:0}
+  .srow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);cursor:pointer} .srow:last-child{border:0}
+  .callout{padding:9px 11px;border-radius:8px;background:#2b2412;border:1px solid #6b5320;color:#f2d28c;font-size:12.5px}
+  #map{height:440px;border-radius:10px;border:1px solid var(--line);background:#0f1a24}
+  .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.88) contrast(.9) saturate(.7)}
+  .leaflet-container{font:inherit} .leaflet-control-attribution{background:#0b1118cc!important;color:#8ea3b8!important} .leaflet-control-attribution a{color:#8fb4e6!important}
+  .mk{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 4px #3fb6a855}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#0b1118f5;border:1px solid var(--accent);padding:9px 16px;border-radius:10px;opacity:0;transition:.25s;z-index:2000;pointer-events:none}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== tablet / touch (iPad) ===== */
+  body{min-width:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  input[type=text]{-webkit-user-select:text;user-select:text;font-size:16px;min-height:46px;border-radius:12px}
+  header{padding:10px 22px;gap:10px;flex-wrap:wrap}
+  .pill{padding:6px 14px;font-size:13px}
+  nav.tabs{padding:0 14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  nav.tabs button{padding:14px 18px;font-size:15px;min-height:50px}
+  .tab{padding:14px 20px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .card{border-radius:20px;padding:16px}
+  .card h2{font-size:12px;margin-bottom:10px}
+  button.btn,.seg button{min-height:46px;border-radius:12px;padding:10px 16px;font-size:15px}
+  .seg button{min-height:42px;padding:8px 14px}
+  .rng button{min-height:36px;padding:6px 14px;font-size:13px}
+  .tgl{min-height:56px;font-size:15px}
+  .tgl .sw{width:51px;height:31px}
+  .tgl .sw::after{width:27px;height:27px;top:1px;left:1px}
+  .tgl.on{background:#18382d;border-color:#30d158} .tgl.on .sw{background:#30d158;border-color:#30d158} .tgl.on .sw::after{left:21px;background:#fff}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:36px;background:transparent;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line);border-radius:3px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;margin-top:-12px;box-shadow:0 2px 8px #0009}
+  input[type=range]::-moz-range-track{height:6px;background:var(--line);border-radius:3px}
+  input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}
+  .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:12px}
+  .ltile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;position:relative}
+  .ltile .dot{position:absolute;right:14px;top:14px}
+  .ltile div:first-of-type span{display:block;color:var(--mut);font-size:12px} .ltile b{font-size:26px;line-height:1.15} .ltile small{color:var(--mut);font-size:12px;display:block;margin-top:5px}
+  #hero{padding:8px;margin-bottom:12px} #plan{padding:4px 4px 62px}
+  .toolbar{left:12px;right:12px;bottom:10px;gap:14px}
+  .toolbar .grp{font-size:13px}
+  #tip{max-width:240px;font-size:13px;padding:10px 12px}
+  .ovgrid{grid-template-columns:repeat(4,1fr)}
+  .scenes .scene{min-height:76px;font-size:13px;gap:6px} .scene i{width:22px;height:22px}
+  .lrow{grid-template-columns:150px 86px 1fr 46px;min-height:56px}
+  .srow,.valve{min-height:54px}
+  .stepper button{width:54px;height:54px}
+  .tile b{font-size:22px}
+  #map{height:56vh;min-height:360px}
+  .leaflet-bar a{width:40px!important;height:40px!important;line-height:40px!important;font-size:20px!important}
+  .chart .hit{touch-action:pan-y}
+  @media (max-width:1180px){.strip{grid-template-columns:repeat(5,1fr)} .strip .ltile small{display:none} .ovgrid{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(2,1fr)} .hint{display:none}}
+  @media (max-width:1000px){.ovgrid3,.g3{grid-template-columns:1fr 1fr} .tab .grid[style*="1.7fr"],.tab .grid[style*="1.5fr"],.tab .grid[style*="2fr"],.tab .grid[style*="1.1fr"]{grid-template-columns:1fr!important} .sub,#pill-pi{display:none}}
+  @media (max-width:760px){.strip{grid-template-columns:repeat(2,1fr)} .ovgrid,.ovgrid3,.g2,.g3,.g4{grid-template-columns:1fr}}
+  @media (hover:none){.zone:hover,button.btn:hover,.seg button:hover{filter:none;border-color:var(--line)} button.btn.on:hover,.seg button.on:hover{border-color:var(--accent)}}
+
+  /* ===== landscape ===== */
+  .ovside{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px} .ovbottom{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  #rotate{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#0b1118f5;border:1px solid var(--accent);border-radius:14px;padding:12px 16px;align-items:center;gap:12px}
+  @media (orientation:portrait) and (max-width:900px){#rotate.show{display:flex}}
+  @media (orientation:landscape) and (min-width:900px){
+    #tab-overview.on{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto auto 1fr;gap:12px;align-content:start;padding-top:12px}
+    #tab-overview .strip{grid-column:1;grid-row:1;margin:0;gap:10px}
+    #tab-overview .strip .ltile{padding:9px 12px;border-radius:16px} #tab-overview .strip small{display:none} #tab-overview .ltile b{font-size:22px} #tab-overview .ltile .bar{margin-top:6px}
+    #tab-overview #hero{grid-column:1;grid-row:2;margin:0}
+    #tab-overview .ovside{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:12px;margin:0}
+    #tab-overview .ovside .scene{min-height:62px}
+    #tab-overview .ovbottom{grid-column:1 / span 2;grid-row:3}
+    #plan{padding-bottom:58px}
+  }
+
+  /* ===== one-screen landscape overview ===== */
+  .mini{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px;min-width:0}
+  .mini h3{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;white-space:nowrap}
+  .mini .mrow{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut)} .mini .mrow b{color:var(--fg);font-size:16px;margin-left:3px}
+  .mini .msub{font-size:12px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .rainc{color:#6cb6ff}
+  @media (orientation:landscape) and (min-width:900px){
+    #tab-overview.on{height:100%;overflow:hidden;grid-template-rows:auto minmax(0,1fr) auto;padding:12px 20px}
+    #tab-overview #hero{min-height:0;display:flex} #tab-overview #plan{flex:1;display:flex;flex-direction:column;min-height:0;width:100%;padding:0 0 56px}
+    #tab-overview #planSvg{flex:1;min-height:0;width:100%;height:100%}
+    #tab-overview .ovside{grid-row:1 / span 2;overflow:hidden;min-height:0} #tab-overview .ovside .card{padding:12px 14px} #tab-overview .ovside .scene{min-height:46px;font-size:12px;flex-direction:row;gap:6px;padding:4px 6px} #tab-overview .ovside .scenes{gap:6px} #tab-overview .ovside h2{margin-bottom:6px}
+    #tab-overview .ovside .tgl{min-height:46px} #tab-overview .ovside .stack{gap:6px} #tab-overview .ovside{gap:10px}
+    #tab-overview .ovbottom{grid-column:1 / span 2;grid-row:3;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    #tab-overview .strip .ltile{padding:8px 12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚐 Challenger 260</h1><span class="sub">Ford Transit · <b>MOCKUP</b> (fake data)</span>
+  <span class="spacer"></span>
+  <button class="pill ok" id="pill-lock">🔒 Cabin locked</button>
+  <button class="pill ok" id="pill-shore">🔌 Shore power · 230 V</button>
+  <span class="pill ok">● Parked · Camping Lac Bleu</span>
+  <span class="pill" id="pill-pi">Pi 4 · 2 CPU / 2 GB</span>
+  <span class="pill" id="clock">--:--</span>
+</header>
+<nav class="tabs">
+  <button data-tab="overview" class="on">🏠 Overview</button><button data-tab="cabin">🛋 Cabin</button><button data-tab="power">⚡ Power</button><button data-tab="water">💧 Water</button>
+  <button data-tab="climate">🌡 Climate</button><button data-tab="trips">🧭 Trips</button><button data-tab="settings">⚙ Settings</button>
+</nav>
+
+<section class="tab on" id="tab-overview">
+<div class="strip">
+  <div class="ltile"><i class="dot" style="background:var(--water)"></i><div><span>Fresh water</span><b>68%</b></div><div class="bar"><i style="width:68%;background:var(--water)"></i></div><small>≈ 95 L · 2.5 days</small></div>
+  <div class="ltile"><i class="dot" style="background:var(--grey)"></i><div><span>Grey water</span><b>34%</b></div><div class="bar"><i style="width:34%;background:var(--grey)"></i></div><small>full in ~3 days</small></div>
+  <div class="ltile"><i class="dot" style="background:var(--gas)"></i><div><span>Gas 1 × 11 kg</span><b>52%</b></div><div class="bar"><i style="width:52%;background:var(--gas)"></i></div><small>≈ 5.7 kg · ~6 days</small></div>
+  <div class="ltile"><i class="dot" style="background:var(--bat)"></i><div><span>House battery</span><b>87%</b></div><div class="bar"><i style="width:87%;background:var(--bat)"></i></div><small>13.1 V · +6.2 A</small></div>
+  <div class="ltile"><i class="dot" style="background:var(--sun)"></i><div><span>Solar</span><b>312 W</b></div><div class="bar"><i style="width:78%;background:var(--sun)"></i></div><small>2.1 kWh today</small></div>
+</div>
+<section class="card" id="hero">
+  <div id="plan"><svg id="planSvg" viewBox="0 0 1000 470" role="img" aria-label="Challenger 260 floor plan"></svg>
+    <div class="toolbar">
+      <div class="grp">Bed <div class="seg" data-seg="bed"><button class="btn" data-v="up">▲ Up</button><button class="btn" data-v="down">▼ Down</button></div></div>
+      <div class="grp">Table <div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Up</button><button class="btn" data-v="down">▼ Down</button></div></div>
+      <span class="small muted hint">Front ▶ · tap lights, locks and rooms</span>
+    </div></div>
+  <div id="tip"></div>
+</section>
+<div class="ovside">
+<section class="card"><h2>Light scenes</h2>
+    <div class="scenes">
+      <button class="btn scene" data-scene="welcome" style="--c:#ffd9a0"><i></i>Welcome</button><button class="btn scene" data-scene="cosy" style="--c:#ff9a4a"><i></i>Cosy</button>
+      <button class="btn scene" data-scene="reading" style="--c:#fff1d8"><i></i>Reading</button><button class="btn scene" data-scene="movie" style="--c:#7b8cff"><i></i>Movie</button>
+      <button class="btn scene" data-scene="goodnight" style="--c:#ff5a3a"><i></i>Good night</button><button class="btn scene on" data-scene="off" style="--c:#445"><i></i>All off</button>
+    </div></section>
+<section class="card"><h2>Quick controls</h2>
+    <div class="stack">
+      <button class="btn tgl" data-tgl="heater">🔥 Heating <span class="muted small" data-bind="heatLabel"></span><span class="sw"></span></button>
+      <button class="btn tgl" data-tgl="fan">🌀 Superfan <span class="muted small" data-bind="fanLabel"></span><span class="sw"></span></button>
+      <button class="btn tgl" data-tgl="pump">🚰 Water pump <span class="sw"></span></button>
+      <button class="btn tgl" data-tgl="locked">🔒 Lock cabin <span class="muted small" data-bind="lockLabel"></span><span class="sw"></span></button>
+    </div></section>
+</div>
+<div class="ovbottom">
+  <div class="mini"><h3>Security</h3><div class="mrow"><span>Doors <b data-bind="secDoors"></b></span><span>Windows <b data-bind="secWindows"></b></span></div><div class="msub">Shore: <span data-bind="shoreRow"></span></div></div>
+  <a class="mini" href="#power"><h3>Power</h3><div class="mrow"><span>Solar <b class="pos">312 W</b></span><span>Use <b data-bind="usageW"></b></span><span>Net <b class="pos" data-bind="netW"></b></span></div><div id="spark" hidden></div></a>
+  <div class="mini"><h3>Vehicle</h3><div class="mrow"><span>Diesel <b>64%</b></span><span>Range <b>520 km</b></span></div><div class="msub">12.6 V starter · service in 1 800 km</div></div>
+  <div class="mini"><h3>Weather · Lac Bleu</h3><div class="mrow"><span><b>17°</b> cloudy</span><span class="rainc">🌧 Showers 15:00</span></div><div class="msub">Wind 18 km/h SW · tomorrow ☀ 21°</div></div>
+  <a class="mini" href="#trips"><h3>Next stop</h3><div class="mrow"><span><b>Annecy</b></span><span>164 km · 2 h 10</span></div><div class="msub rainc">☔ Rain in ~35 min · dry spot 1 h 40 SE</div></a>
+</div>
+</section>
+
+<section class="tab" id="tab-cabin">
+  <div class="grid" style="grid-template-columns:1.5fr 1fr">
+    <section class="card"><h2>Lights <span><button class="btn" id="alloff">All off</button></span></h2>
+      <div class="scenes" style="grid-template-columns:repeat(6,1fr);margin-bottom:10px">
+        <button class="btn scene" data-scene="welcome" style="--c:#ffd9a0"><i></i>Welcome</button><button class="btn scene" data-scene="cosy" style="--c:#ff9a4a"><i></i>Cosy</button><button class="btn scene" data-scene="reading" style="--c:#fff1d8"><i></i>Reading</button>
+        <button class="btn scene" data-scene="movie" style="--c:#7b8cff"><i></i>Movie</button><button class="btn scene" data-scene="goodnight" style="--c:#ff5a3a"><i></i>Good night</button><button class="btn scene on" data-scene="off" style="--c:#445"><i></i>All off</button></div>
+      <div id="lightlist"></div>
+    </section>
+    <div class="col">
+      <section class="card"><h2>Furniture</h2>
+        <div class="kv" style="align-items:center;gap:10px"><span>Hideaway bed</span><div class="seg" data-seg="bed"><button class="btn" data-v="up">▲ Raise</button><button class="btn" data-v="down">▼ Lower</button></div>
+          <span>Table</span><div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Raise</button><button class="btn" data-v="down">▼ Lower</button></div></div>
+        <div class="small muted" style="margin-top:8px">Lowering the table turns the lounge into a 130 × 195 cm bed. The hideaway bed (160 × 190 cm) lowers across the van, head at the left wall.</div></section>
+      <section class="card"><h2>Security <span><button class="btn" data-tgl="locked">Lock / unlock all</button></span></h2>
+        <div id="seclist"></div>
+        <div id="secwarn" class="callout" style="display:none;margin-top:8px"></div>
+        <div class="small muted" style="margin-top:8px">Click a sensor to simulate it opening or closing.</div></section>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-power">
+  <div class="grid g4" style="margin-bottom:12px">
+    <div class="tile"><span>Battery</span><b>87% <small class="muted">13.1 V</small></b></div>
+    <div class="tile"><span>Charging now</span><b class="pos" data-bind="chargeW"></b></div>
+    <div class="tile"><span>Consumption now</span><b class="neg" data-bind="usageNeg"></b></div>
+    <div class="tile"><span>Full in</span><b>1 h 40</b></div>
+  </div>
+  <div class="grid" style="grid-template-columns:2fr 1fr">
+    <section class="card"><h2>Power over time <span class="rng" data-range="power"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2>
+      <div class="legend" id="lg-power"></div><div class="chart" id="ch-power"></div></section>
+    <section class="card"><h2>Charging sources</h2>
+      <div class="kv"><span>☀ Solar MPPT (3 × 100 W)</span><span class="pos">312 W</span><span>🚗 Alternator (B2B 30 A)</span><span class="muted">idle</span><span>🔌 Shore charger</span><span data-bind="shoreRow"></span></div>
+      <h2 style="margin-top:12px">Who uses the power</h2>
+      <div class="cons"><span>Fridge</span><div class="bar"><i style="width:42%;background:#3fb6a8"></i></div><span>48 W</span></div>
+      <div class="cons"><span>Pi + router</span><div class="bar"><i style="width:24%;background:#5aa0ff"></i></div><span>16 W</span></div>
+      <div class="cons"><span>Lights</span><div class="bar"><i id="pw-lights" style="width:0%;background:#ffd166"></i></div><span id="pw-lights-w">0 W</span></div>
+      <div class="cons"><span>Webasto</span><div class="bar"><i id="pw-heat" style="width:0%;background:#ff9f43"></i></div><span id="pw-heat-w">0 W</span></div>
+      <div class="cons"><span>Superfan</span><div class="bar"><i id="pw-fan" style="width:0%;background:#8fb4e6"></i></div><span id="pw-fan-w">0 W</span></div>
+      <div class="cons"><span>Water pump</span><div class="bar"><i id="pw-pump" style="width:0%;background:#4aa8ff"></i></div><span id="pw-pump-w">0 W</span></div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:12px"><h2>Battery state of charge <span class="rng" data-range="soc"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2><div class="chart" id="ch-soc"></div></section>
+</section>
+
+<section class="tab" id="tab-water">
+  <div class="grid" style="grid-template-columns:1.1fr 1fr">
+    <section class="card"><h2>Tanks</h2>
+      <div class="grid g3">
+        <div class="tank"><div class="tankbox"><i style="height:68%;background:var(--water)"></i></div><div><b style="font-size:22px">68%</b><div class="muted small">Fresh<br>95 L / 140 L<br>~2.5 days</div></div></div>
+        <div class="tank"><div class="tankbox"><i style="height:34%;background:var(--grey)"></i></div><div><b style="font-size:22px">34%</b><div class="muted small">Grey<br>48 L / 140 L<br>~3 days left</div></div></div>
+        <div class="tank"><div class="tankbox"><i style="height:52%;background:var(--gas)"></i></div><div><b style="font-size:22px">52%</b><div class="muted small">Gas<br>5.7 kg / 11 kg<br>~6 days</div></div></div>
+      </div>
+      <div class="small muted" style="margin-top:10px">No toilet cassette level: this camper has no cassette sensor.</div></section>
+    <section class="card"><h2>Pump &amp; valves</h2>
+      <div class="stack"><button class="btn tgl" data-tgl="pump">🚰 Water pump <span class="sw"></span></button></div>
+      <div class="valve"><span>Fresh water inlet</span><span><span class="st" data-valvest="valve_in"></span> <button class="btn" data-valve="valve_in">Toggle</button></span></div>
+      <div class="valve"><span>Fresh tank drain</span><span><span class="st" data-valvest="valve_fresh"></span> <button class="btn" data-valve="valve_fresh" data-danger="1">Toggle</button></span></div>
+      <div class="valve"><span>Grey water outlet</span><span><span class="st" data-valvest="valve_grey"></span> <button class="btn" data-valve="valve_grey" data-danger="1">Toggle</button></span></div>
+      <div class="valve"><span>Low-point drain (frost)</span><span><span class="st" data-valvest="valve_low"></span> <button class="btn" data-valve="valve_low" data-danger="1">Toggle</button></span></div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:12px"><h2>Tank levels over time <span class="rng" data-range="water"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2><div class="legend" id="lg-water"></div><div class="chart" id="ch-water"></div></section>
+</section>
+
+<section class="tab" id="tab-climate">
+  <div class="grid g3">
+    <section class="card"><h2>Webasto heater <span class="muted" data-bind="heatLabel"></span></h2>
+      <div class="stepper"><button class="btn" id="heat-minus">−</button><div class="big" data-bind="heatSet"></div><button class="btn" id="heat-plus">+</button></div>
+      <div class="muted small" style="text-align:center;margin:2px 0 10px">Target temperature · now 21.4 °C</div>
+      <div class="seg" data-seg="heatMode" style="margin-bottom:8px"><button class="btn on" data-v="heat">Heat</button><button class="btn" data-v="vent">Ventilate</button></div>
+      <button class="btn tgl" data-tgl="heater">🔥 Heater <span class="sw"></span></button>
+      <div class="small muted" style="margin-top:8px" data-bind="webState"></div></section>
+    <section class="card"><h2>Superfan (WC room) <span class="muted" data-bind="fanLabel"></span></h2>
+      <div class="seg" data-seg="fanMode"><button class="btn on" data-v="off">Off</button><button class="btn" data-v="in">Intake</button><button class="btn" data-v="out">Exhaust</button><button class="btn" data-v="auto">Auto</button></div>
+      <div class="small muted" style="margin-top:12px">Speed <b data-bind="fanSpeed"></b></div><input type="range" id="fanSpeed" min="1" max="10" value="4">
+      <div class="small muted" style="margin-top:8px">Auto: exhaust when interior &gt; 26 °C; lid closes on rain.</div></section>
+    <section class="card"><h2>Now</h2>
+      <div class="kv"><span>Interior</span><b>21.4 °C</b><span>Exterior</span><b>17.2 °C</b><span>Fridge</span><b>4.8 °C</b><span>Humidity</span><b>58%</b></div></section>
+  </div>
+  <section class="card" style="margin-top:12px"><h2>Webasto over W-Bus: what Home Assistant could read and write</h2>
+    <div class="grid g2">
+      <div><b>Read (poll every few seconds)</b><ul class="small muted" style="margin:6px 0 0 16px;padding:0;line-height:1.7"><li>Operating state (off, start-up, heating, cool-down, ventilation, lock-out)</li><li>Heater temperature sensor and supply voltage</li><li>Blower, fuel pump and glow plug status, current power level</li><li>Operating hours, number of starts, fuel used</li><li>Fault codes (and reset)</li></ul></div>
+      <div><b>Write</b><ul class="small muted" style="margin:6px 0 0 16px;padding:0;line-height:1.7"><li>Start heating (with a run time) and stop</li><li>Set target temperature (reported working on the Air Top Evo)</li><li>Ventilation mode (fan only)</li><li>Keep-alive: the bus needs a command roughly every 10 s while running</li></ul></div></div>
+    <div class="callout" style="margin-top:10px">Based on community reverse-engineering (W-Bus, 2400 baud 8E1, via a K-line adapter or ESP32). It is not an official Webasto spec, so frame details differ per model and must be verified on your own heater. Which exact model do you have?</div>
+  </section>
+  <section class="card" style="margin-top:12px"><h2>Temperatures <span class="rng" data-range="climate"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2><div class="legend" id="lg-climate"></div><div class="chart" id="ch-climate"></div></section>
+</section>
+
+<section class="tab" id="tab-trips">
+  <div class="grid" style="grid-template-columns:1.7fr 1fr">
+    <section class="card"><h2>Map <span class="muted" style="text-transform:none;letter-spacing:0" id="mapnote">OpenStreetMap · live rain radar</span></h2>
+      <div class="seg" style="margin-bottom:8px" id="mapmodes"><button class="btn on" data-m="past">Past routes</button><button class="btn" data-m="next">Next destination</button><button class="btn" data-m="rain">Dodge rain</button>
+        <button class="btn on" data-m="radar" style="margin-left:10px">🌧 Radar</button></div>
+      <div id="map"></div></section>
+    <div class="col">
+      <section class="card"><h2>Plan next stop</h2><input type="text" id="dest" value="Annecy">
+        <div class="kv" style="margin:8px 0" id="routekv"><span>Distance</span><span>—</span><span>Drive time</span><span>—</span><span>Diesel needed?</span><span>No (range 520 km)</span></div>
+        <button class="btn on" id="setdest">Search &amp; route</button></section>
+      <section class="card"><h2>Run from the rain</h2><div class="muted small">Finds the nearest dry spot within your drive time (uses the radar).</div>
+        <label class="small muted">Max drive: <b id="dv" style="color:var(--text)">2 h</b></label><input type="range" id="drive" min="1" max="5" step="0.5" value="2">
+        <button class="btn" id="runbtn" style="background:#16324d;border-color:var(--water)">☔ Find dry spot</button></section>
+      <section class="card"><h2>Past trips</h2><table><tr><th>Date</th><th>Route</th><th>km</th></tr>
+        <tr><td>Today</td><td>Lyon → Lac Bleu</td><td>312</td></tr><tr><td>Wed</td><td>Valence → Lyon</td><td>104</td></tr><tr><td>Mon</td><td>Montélimar → Valence</td><td>86</td></tr></table></section>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-settings">
+  <div class="grid g3">
+    <section class="card"><h2>Alerts</h2>
+      <div class="small muted">Low battery below <b data-set-out="s_bat"></b></div><input type="range" data-set="s_bat" min="5" max="50" value="20" data-unit="%">
+      <div class="small muted" style="margin-top:10px">Fresh water low below <b data-set-out="s_water"></b></div><input type="range" data-set="s_water" min="5" max="50" value="10" data-unit="%">
+      <div class="small muted" style="margin-top:10px">Freeze warning below <b data-set-out="s_frost"></b></div><input type="range" data-set="s_frost" min="-5" max="8" value="1" data-unit=" °C">
+      <div class="small muted" style="margin-top:10px">Gas low below <b data-set-out="s_gas"></b></div><input type="range" data-set="s_gas" min="5" max="40" value="15" data-unit="%"></section>
+    <section class="card"><h2>Automation</h2><div class="stack">
+      <button class="btn tgl on" data-local="1">Heater off at low battery <span class="sw"></span></button>
+      <button class="btn tgl on" data-local="1">Pump off at low fresh water <span class="sw"></span></button>
+      <button class="btn tgl on" data-local="1">Welcome light when door opens <span class="sw"></span></button>
+      <button class="btn tgl on" data-local="1">Warn if a window is open when locking <span class="sw"></span></button>
+      <button class="btn tgl" data-local="1">Lock cabin when I walk away (phone) <span class="sw"></span></button></div></section>
+    <section class="card"><h2>System</h2>
+      <div class="kv"><span>Host</span><span>Raspberry Pi 4 (simulated)</span><span>CPU / RAM</span><span>2 cores / 2 GB</span><span>MQTT broker</span><span class="pos">connected</span><span>W-Bus adapter</span><span class="muted">not connected</span></div>
+      <div class="small muted" style="margin:10px 0 4px">Units</div><div class="seg"><button class="btn on">Metric</button><button class="btn">Imperial</button></div></section>
+  </div>
+</section>
+
+<div id="rotate"><span style="flex:1">📱↻ Rotate the tablet to landscape for the full dashboard.</span><button class="btn" onclick="this.parentNode.classList.remove('show')">OK</button></div>
+<div id="toast"></div>
+<script>if(matchMedia("(orientation:portrait) and (max-width:900px)").matches)document.getElementById("rotate").classList.add("show")</script>
+<!--BUNDLE-->
+</body>
+</html>
