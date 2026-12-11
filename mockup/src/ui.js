@@ -62,7 +62,7 @@ const solarNow = () => Math.round(V.solar);
 const fmt = {
   heatSet: () => S.heatSet + ' °C', heatLabel: () => S.heater ? (S.heatMode === 'vent' ? 'ventilating' : '→ ' + S.heatSet + ' °C') : 'off',
   webState: () => S.heater ? (S.heatMode === 'vent' ? 'State: ventilation · blower level 3' : 'State: heating · power level 2/4 · exhaust 96 °C · 12.8 V') : 'State: off · last run 06:40–07:35 (0.4 L)',
-  fanLabel: () => fanOn() ? ({ in: 'intake', out: 'exhaust', auto: 'auto' }[S.fanMode] + ' · ' + S.fanSpeed) : 'off', fanSpeed: () => S.fanSpeed + ' / 10',
+  fanLabel: () => fanOn() ? ({ in: 'in', out: 'out', auto: 'auto' }[S.fanMode] + ' · ' + S.fanSpeed * 10 + ' %') : 'off', fanSpeed: () => S.fanSpeed * 10 + ' %',
   usageW: () => usageNow() + ' W', netW: () => { const n = chargeNow() - usageNow(); return (n >= 0 ? '+' : '') + n + ' W'; },
   chargeW: () => '+' + chargeNow() + ' W', usageNeg: () => '−' + usageNow() + ' W', solarW: () => solarNow() + ' W',
   battPct: () => Math.round(V.soc) + '%', battV: () => V.volt.toFixed(1) + ' V', fuelPct: () => Math.round(V.fuel) + '%', fuelRange: () => Math.round(V.range) + ' km',
@@ -96,7 +96,7 @@ function apply() {
   $$('[data-seg=heatMode] button').forEach(b => b.classList.toggle('on', b.dataset.v === S.heatMode));
   $$('[data-seg=bed] button').forEach(b => b.classList.toggle('on', b.dataset.v === S.bed));
   $$('[data-seg=table] button').forEach(b => b.classList.toggle('on', b.dataset.v === S.table));
-  $('#fanSpeed').value = S.fanSpeed;
+  $('#fanSpeed').value = S.fanSpeed; $('#fanPct').value = S.fanSpeed * 10; $('#fanPctTxt').textContent = fanOn() ? S.fanSpeed * 10 + ' %' : 'Off';
   LIGHTS.forEach(l => { const s = S.lights[l.id]; const t = $(`[data-lt="${l.id}"]`); if (t) { t.classList.toggle('on', s.on); } const v = $(`[data-lv="${l.id}"]`); if (v) v.textContent = s.on ? s.level + '%' : 'off'; const r = $(`[data-ll="${l.id}"]`); if (r) r.value = s.level; });
   SENSORS.forEach(x => { const row = $(`[data-sn="${x.id}"] .st`); if (row) { row.textContent = sensorText(x); row.className = 'st ' + (S.sens[x.id] ? 'warn' : 'ok'); } });
   [['lights', 36], ['heat', 38], ['fan', 32], ['pump', 85]].forEach(([k, max]) => { $('#pw-' + k).style.width = Math.min(100, w[k] / max * 100) + '%'; $('#pw-' + k + '-w').textContent = w[k] + ' W'; });
@@ -162,6 +162,14 @@ function setScene(name) {
 }
 $$('[data-scene]').forEach(b => b.onclick = () => setScene(b.dataset.scene));
 $('#alloff').onclick = () => setScene('off');
+const fanDlg = $('#fandlg');
+api.on('fan', () => fanDlg.classList.add('show'));
+$('#fan-close').onclick = () => fanDlg.classList.remove('show');
+fanDlg.onclick = e => { if (e.target === fanDlg) fanDlg.classList.remove('show'); };
+$('#fanPct').oninput = e => {
+  S.fanSpeed = Math.round(+e.target.value / 10); const wasOff = S.fanMode === 'off'; if (wasOff) S.fanMode = 'out';
+  throttle('fan', () => { if (!LIVE()) return; if (wasOff) ha.call('superfan', 'fan', 'turn_on', { preset_mode: 'exhaust' }); ha.call('superfan', 'fan', 'set_percentage', { percentage: S.fanSpeed * 10 }); }); apply();
+};
 $('#fanSpeed').oninput = e => { S.fanSpeed = +e.target.value; throttle('fan', () => LIVE() && ha.call('superfan', 'fan', 'set_percentage', { percentage: S.fanSpeed * 10 })); apply(); };
 $$('[data-seg=fanMode] button').forEach(b => b.onclick = () => { S.fanMode = b.dataset.v; if (LIVE()) S.fanMode === 'off' ? ha.call('superfan', 'fan', 'turn_off') : ha.call('superfan', 'fan', 'turn_on', { preset_mode: { in: 'intake', out: 'exhaust', auto: 'auto' }[S.fanMode] }); apply(); });
 $$('[data-seg=heatMode] button').forEach(b => b.onclick = () => { S.heatMode = b.dataset.v; ha.call('heater_mode', 'select', 'select_option', { option: S.heatMode }); apply(); });

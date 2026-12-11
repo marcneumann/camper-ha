@@ -40,7 +40,7 @@ o += Z('<b>Dressing room / wardrobe</b><br>Full-width rear area', R(0.07, 0.07, 
 o += Z('<b>Shower</b>', R(0.95, 0.07, 0.85, 0.93, 4, `${W}.1)`) + R(1.03, 0.15, 0.3, 0.3, 8, `${W}.55)`) + lab(1.37, 0.82, 'Shower'));
 o += Z('<b>Toilet &amp; basin</b><br>No cassette sensor', R(0.95, 1.0, 0.85, 0.98, 4, `${W}.08)`) + `<ellipse cx="${X(1.3)}" cy="${Y(1.73)}" rx="${L(0.17)}" ry="${L(0.13)}" fill="${W}.85)"/>` + R(1.03, 1.6, 0.2, 0.26, 8, `${W}.85)`) + R(1.52, 1.62, 0.24, 0.3, 8, `${W}.6)`) + lab(1.37, 1.15, 'WC'));
 // superfan in the WC room
-o += Z('<b>Roof superfan (WC room)</b><br>{{fan}}', `<g transform="translate(${X(1.25)} ${Y(1.2)})"><circle r="${L(0.17)}" fill="rgba(10,8,30,.55)" stroke="${W}.3)"/><g id="fan" class="spin" style="opacity:.45">${[0, 72, 144, 216, 288].map(a => `<path d="M0 0 q${L(0.06)} ${L(-0.07)} ${L(0.14)} ${L(-0.04)} q${L(-0.06)} ${L(0.09)} ${L(-0.14)} ${L(0.04)}Z" fill="#9ec5ff" transform="rotate(${a})"/>`).join('')}</g></g>`);
+o += Z('<b>Roof superfan (WC room)</b><br>{{fan}}<br><i>tap to set speed and direction</i>', `<circle cx="${X(1.25)}" cy="${Y(1.2)}" r="34" fill="transparent"/><g transform="translate(${X(1.25)} ${Y(1.2)})"><circle r="${L(0.17)}" fill="rgba(10,8,30,.55)" stroke="${W}.3)"/><g id="fan" class="spin" style="opacity:.45">${[0, 72, 144, 216, 288].map(a => `<path d="M0 0 q${L(0.06)} ${L(-0.07)} ${L(0.14)} ${L(-0.04)} q${L(-0.06)} ${L(0.09)} ${L(-0.14)} ${L(0.04)}Z" fill="#9ec5ff" transform="rotate(${a})"/>`).join('')}</g></g>`, 'data-act="fan"');
 
 // ---- kitchen (hob, sink) + fridge
 o += Z('<b>Kitchen</b><br>Hob off · water pump <b>{{pump}}</b>', R(1.9, 0.07, 1.47, 0.55, 6, `${W}.22)`)
@@ -144,7 +144,7 @@ export const api = {
       if (on) tint(l, st.color);
     });
   },
-  setFan(speed) { const f = $('#fan'); f.style.opacity = speed ? 1 : 0.45; f.style.animationDuration = speed ? (2.2 - speed * 0.19).toFixed(2) + 's' : '0s'; f.style.animationPlayState = speed ? 'running' : 'paused'; $('#chipFan').style.display = speed ? '' : 'none'; vals.fan = speed ? 'Running · level ' + speed : 'Off'; },
+  setFan(speed) { const f = $('#fan'); f.style.opacity = speed ? 1 : 0.45; f.style.animationDuration = speed ? (2.2 - speed * 0.19).toFixed(2) + 's' : '0s'; f.style.animationPlayState = speed ? 'running' : 'paused'; $('#chipFan').style.display = speed ? '' : 'none'; vals.fan = speed ? 'Running · ' + speed * 10 + ' %' : 'Off'; },
   setHeater(on, label) { $('#hglow').style.opacity = on ? 0.5 : 0; $('#flame').setAttribute('opacity', on ? 1 : 0.25); $('#chipHeat').style.display = on ? '' : 'none'; vals.web = label; },
   setPump(on) { $('#capFresh').classList.toggle('pulse', on); vals.pump = on ? 'on' : 'off'; },
   setSensors(m) { // id -> {open, text}
