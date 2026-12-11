@@ -4,7 +4,7 @@ export const LIGHTS = [
   { id: 'loungeMain', name: 'Sitzgruppe Decke', x: 4.45, y: 1.05, r: 1.6, w: 14 },
   { id: 'loungeRead', name: 'Sitzgruppe Leselicht', x: 3.75, y: 0.34, r: 0.9, w: 4 },
   { id: 'wardrobe', name: 'Kleiderschrank', x: 0.62, y: 1.0, r: 0.9, w: 5 },
-  { id: 'garage', name: 'Garage (unter Schrank)', x: 0.55, y: 0.42, r: 0.9, w: 6 },
+  { id: 'garage', name: 'Garage (unter Schrank)', x: 0.55, y: 1.63, r: 0.9, w: 6 },
   { id: 'wc', name: 'WC-Raum', x: 1.55, y: 1.2, r: 0.8, w: 5 },
   { id: 'bedA', name: 'Nachttischlampe (hinten)', x: 3.5, y: 0.2, r: 0.7, w: 3 },
   { id: 'bedB', name: 'Nachttischlampe (vorne)', x: 5.3, y: 0.2, r: 0.7, w: 3 },
