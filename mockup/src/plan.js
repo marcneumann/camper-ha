@@ -78,10 +78,11 @@ o += LIGHTS.map(l => `<g class="zone lightico" data-light="${l.id}" data-tip="<b
 // ---- cab/door locks (padlock glyph) + shore power
 const padlock = (x, y) => `<g class="lockg" transform="translate(${X(x)} ${Y(y)})" style="pointer-events:none"><rect x="-6" y="-2" width="12" height="9" rx="2.5" class="lockbody"/><path class="shackle" d="M-3.6 -2 V-4.5 a3.6 3.6 0 0 1 7.2 0 V-2" fill="none" stroke-width="1.8" stroke-linecap="round"/></g>`;
 o += [['back', 3.09, 1.78, 'Hecktür'], ['cab', 5.95, 0.22, 'Fahrerhaustüren'], ['cab', 5.95, 1.83, 'Fahrerhaustüren']].map(([id, x, y, nm]) => `<g class="zone" data-act="lock" data-id="${id}" data-lk="${id}" data-tip="<b>${nm}</b><br>{{lock_${id}}}<br><i>Tippen: ver-/entriegeln</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/>${padlock(x, y)}</g>`).join('');
-o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Außentemperatur</b><br><i>Tippen: Klima</i>">${pill(-0.65, 0.7, 'Außen 17 °C', '#9ec5ff', 'chipExt')}</g>`;
+o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Außentemperatur</b><br><i>Tippen: Klima</i>">${pill(-0.77, 0.7, 'Außen 17 °C', '#9ec5ff', 'chipExt')}</g>`;
 o += `<g id="shore" class="zone" data-act="shore" data-tip="<b>Landstrom</b><br>{{shore}}<br><i>Tippen: Stecker simulieren</i>"><g id="shorePlug"><rect x="${X(0.62) - 90}" y="${Y(-0.22) - 24}" width="180" height="48" fill="transparent"/>${pill(0.62, -0.22, 'Landstrom 230 V', '#46e0a0')}</g></g>`;
 o += `<g id="chipHeat" class="zone" data-act="goto" data-id="climate" data-tip="<b>Webasto-Heizung</b><br>{{web}}<br><i>Tippen: Klima</i>" style="display:none">${pill(4.11, 1.35, 'Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, 'Lüfter an', '#9ec5ff')}</g>`;
-o += `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Innentemperatur</b><br><i>Tippen: Klima</i>">${pill(-0.65, 1.15, 'Innen 21,4 °C', '#46e0a0', 'pillLounge')}</g>`;
+o += `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Innentemperatur</b><br><i>Tippen: Klima</i>">${pill(-0.77, 1.15, 'Innen 21,4 °C', '#46e0a0', 'pillLounge')}</g>`
+  + `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Kühlschrank</b><br>Kompressor 12/230 V<br><i>Tippen: Klima</i>">${pill(-0.77, 1.6, 'Kühlschrank 4,8 °C', '#5eead4', 'chipFridge')}</g>`;
 
 // ---- under-floor strip
 function cap(x0, x1, pct, col, label, tip, id) {

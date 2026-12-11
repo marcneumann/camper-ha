@@ -125,7 +125,7 @@ function liveBits() {
   tank('fresh', V.fresh, 'Frisch', Math.round(V.fresh * 1.4) + ' L / 140 L'); tank('grey', V.grey, 'Grau', Math.round(V.grey * 1.4) + ' L / 140 L'); tank('gas', V.gas, 'Gas', (V.gas * 0.11).toFixed(1) + ' kg / 11 kg');
   api.setLevels({ fresh: { pct: V.fresh, label: 'Frisch', tip: `<b>Frischwasser</b><br>${Math.round(V.fresh * 1.4)} L von 140 L (${Math.round(V.fresh)}%)` }, grey: { pct: V.grey, label: 'Grau', tip: `<b>Grauwasser</b><br>${Math.round(V.grey * 1.4)} L von 140 L (${Math.round(V.grey)}%)` },
     gas: { pct: V.gas, label: 'Gas', tip: `<b>Gasflasche</b><br>11 kg · ${Math.round(V.gas)}% · ca. ${(V.gas * 0.11).toFixed(1)} kg` }, batt: { pct: V.soc, label: 'Akku', tip: `<b>Aufbaubatterie</b><br>${Math.round(V.soc)}% · ${V.volt.toFixed(1)} V · ${(V.cur >= 0 ? '+' : '') + V.cur.toFixed(1)} A` } });
-  api.setInfo({ solar: `Solar ${solarNow()} W`, ext: `Außen ${Math.round(V.text)} °C`, fridge: V.tfridge.toFixed(1) + ' °C', cab: Math.round(V.tcab) + ' °C', lounge: 'Innen ' + V.tint.toFixed(1) + ' °C', heat: `Webasto → ${S.heatSet} °C` });
+  api.setInfo({ solar: `Solar ${solarNow()} W`, ext: `Außen ${Math.round(V.text)} °C`, fridge: 'Kühlschrank ' + V.tfridge.toFixed(1) + ' °C', cab: Math.round(V.tcab) + ' °C', lounge: 'Innen ' + V.tint.toFixed(1) + ' °C', heat: `Webasto → ${S.heatSet} °C` });
   // header connection pill
   const hp = $('#pill-ha'), st = ha.status;
   hp.innerHTML = '<small>Home Assistant</small><b>' + (st === 'live' ? 'Verbunden' : st === 'connecting' ? 'Verbinde…' : st === 'error' ? 'Fehler' : 'Demodaten') + '</b>';
