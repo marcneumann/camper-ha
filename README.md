@@ -1,58 +1,58 @@
 # Camper-HA
 
-Real Home Assistant Core running under Raspberry Pi-like CPU/RAM limits, with a simulated camper
-(battery, solar, water, temperatures, GPS, pump/heater switches) feeding it over MQTT.
+Echtes Home Assistant Core mit Raspberry-Pi-ähnlichen CPU-/RAM-Limits und einem simulierten Camper
+(Batterie, Solar, Wasser, Temperaturen, GPS, Pumpe/Heizung schalten), der über MQTT Daten liefert.
 
-Three images, built by GitHub Actions and pulled by your Docker server:
+Drei Images, gebaut von GitHub Actions und vom eigenen Docker-Server gezogen:
 
-| Image | What |
+| Image | Inhalt |
 |---|---|
-| `ha` | Home Assistant + camper config (seeded into `/config` on first start, never overwritten) |
-| `mqtt` | Mosquitto broker |
-| `simulator` | Python telemetry generator with MQTT discovery |
+| `ha` | Home Assistant + Camper-Konfiguration (beim ersten Start nach `/config` kopiert, nie überschrieben) |
+| `mqtt` | Mosquitto-Broker |
+| `simulator` | Python-Telemetriegenerator mit MQTT-Discovery |
 
-## Deploy
+## Deployment
 
-1. Push to `main`. The workflow builds and pushes the images to `ghcr.io/marcneumann/camper-ha/{ha,mqtt,simulator}`.
-2. On the server:
+1. Auf `main` pushen. Der Workflow baut die Images und lädt sie nach `ghcr.io/marcneumann/camper-ha/{ha,mqtt,simulator}`.
+2. Auf dem Server:
    ```sh
-   docker login ghcr.io                  # user + GitHub PAT with read:packages (skip if packages are public)
-   cp .env.example .env                  # REGISTRY_IMAGE is preset; pick Pi profile
+   docker login ghcr.io                  # Benutzer + GitHub-PAT mit read:packages (entfällt bei öffentlichen Paketen)
+   cp .env.example .env                  # REGISTRY_IMAGE ist vorbelegt; Pi-Profil wählen
    docker compose pull && docker compose up -d
    ```
-3. Open `http://<server>:8333`, finish onboarding.
-4. **Add the MQTT integration once**: Settings > Devices & services > Add integration > MQTT, broker `mqtt`, port `1883`. The *Camper* device and all entities then appear automatically; a *Camper* dashboard is in the sidebar.
+3. `http://<server>:8333` öffnen und das Onboarding abschließen.
+4. **MQTT-Integration einmal hinzufügen**: Einstellungen > Geräte & Dienste > Integration hinzufügen > MQTT, Broker `mqtt`, Port `1883`. Danach erscheinen das Gerät *Camper* und alle Entitäten automatisch; ein Dashboard *Camper* steht in der Seitenleiste.
 
-## Try it
+## Ausprobieren
 
-- `SCENARIO=low_battery` in `.env`, then `docker compose up -d` — battery drains, alert + heater-off automations fire.
-- `SCENARIO=freeze` — exterior temp drops below 1 °C, freeze warning fires.
-- `TIME_SPEEDUP=60` — fast-forward the day/night solar cycle.
-- `docker stats` — confirm the CPU/RAM caps of the chosen Pi profile.
+- `SCENARIO=low_battery` in `.env`, dann `docker compose up -d`: Die Batterie entlädt sich, Warnung und Heizung-aus-Automation lösen aus.
+- `SCENARIO=freeze`: Die Außentemperatur fällt unter 1 °C, die Frostwarnung löst aus.
+- `TIME_SPEEDUP=60`: Spult den Tag-/Nacht-Solarzyklus vor.
+- `docker stats`: Prüft die CPU-/RAM-Limits des gewählten Pi-Profils.
 
-Change `HA_PORT` in `.env` to use another host port.
+Mit `HA_PORT` in `.env` lässt sich ein anderer Host-Port setzen.
 
-Note: HA's MQTT broker setup can't be seeded by YAML in current HA versions, hence step 4.
+Hinweis: Das MQTT-Broker-Setup von HA lässt sich in aktuellen HA-Versionen nicht per YAML vorbelegen, daher Schritt 4.
 
-## Tablet dashboard (live)
+## Tablet-Dashboard (live)
 
-The Challenger 260 dashboard (`mockup/`, source in `mockup/src`) ships inside the HA image and is served by HA itself:
+Das Challenger-260-Dashboard (`mockup/`, Quellen in `mockup/src`) steckt im HA-Image und wird von HA selbst ausgeliefert:
 
 `http://<server>:8333/local/camper.html`
 
-1. In HA: profile (bottom left) > Security > **Long-lived access tokens** > create one.
-2. Open the page, tap the grey **Demo data** pill in the header, enter the HA URL (pre-filled) and the token. The token stays in that browser only (localStorage). The pill turns green and every control now drives HA: 8 lights, cabin lock, Webasto heater (switch + target + heat/vent), superfan, pump, valves, bed/table, shore power; levels, power and temperatures come from the sensors, charts from HA history.
-3. iPad: Safari > Share > Add to Home Screen for a full-screen app.
+1. In HA: Profil (unten links) > Sicherheit > **Langlebige Zugriffstoken** > eines erstellen.
+2. Seite öffnen, oben auf die graue **Demodaten**-Anzeige tippen, die HA-URL (vorausgefüllt) und das Token eingeben. Das Token bleibt nur in diesem Browser (localStorage). Die Anzeige wird grün und alle Bedienelemente steuern jetzt HA: 8 Lichter, Kabinenschloss, Webasto-Heizung (Schalter + Zieltemperatur + Heizen/Lüften), Dachlüfter, Pumpe, Ventile, Bett/Tisch, Landstrom, Toilettenprotokoll; Füllstände, Leistung und Temperaturen kommen aus den Sensoren, die Diagramme aus der HA-Historie.
+3. iPad: Safari > Teilen > Zum Home-Bildschirm für eine Vollbild-App.
 
-Entities are found by their MQTT unique id (`camper_sim_*`), so renaming entities in HA does not break the page. Doors/windows are read-only in the dashboard (change them in the simulator via `mosquitto_pub -t camper/win_kitchen/set -m ON`).
-Rebuild the page after editing `mockup/src`: `cd mockup && npm install && node build.mjs` (also refreshes `ha/config/www/camper.html`).
-Not wired yet: map position (still the fixed sample spot), trips history and the settings sliders. With a real Webasto the simulator is replaced by a W-Bus bridge exposing the same entities.
+Entitäten werden über ihre MQTT-Unique-ID (`camper_sim_*`) gefunden, Umbenennen in HA bricht die Seite also nicht. Türen/Fenster sind im Dashboard nur lesbar (im Simulator ändern mit `mosquitto_pub -t camper/win_kitchen/set -m ON`).
+Seite nach Änderungen an `mockup/src` neu bauen: `cd mockup && npm install && node build.mjs` (aktualisiert auch `ha/config/www/camper.html`).
+Noch nicht angebunden: Kartenposition (feste Beispielposition), Fahrtenverlauf und Einstellungs-Regler. Mit einer echten Webasto ersetzt eine W-Bus-Brücke den Simulator und stellt dieselben Entitäten bereit.
 
-## Lovelace dashboard (Apple style)
+## Lovelace-Dashboard (Apple-Stil)
 
-A second, native dashboard sits in the HA sidebar as **Camper** (icon: van). It uses only built-in cards (sections layout, tile cards with feature controls) plus the **Camper** theme (light and dark, rounded cards, iOS blue/green). Views: Home, Lights, Power, Water, Climate, Trips. No token needed, it works in the HA app and in the browser; on an iPad use the HA app or Safari > Add to Home Screen.
+Ein zweites, natives Dashboard steht als **Camper** (Symbol: Van) in der HA-Seitenleiste. Es nutzt nur eingebaute Karten (Sections-Layout, Tile-Karten mit Bedienfunktionen) und das Theme **Camper** (hell und dunkel, runde Karten, iOS-Blau/Grün). Ansichten: Home, Lichter, Strom, Wasser, Klima, Reisen. Kein Token nötig, funktioniert in der HA-App und im Browser; auf dem iPad die HA-App oder Safari > Zum Home-Bildschirm nutzen.
 
-- The light scenes (Welcome, Cosy, Reading, Movie, Good night, All off) are scripts `script.camper_scene_*` from `ha/config/packages/camper.yaml`.
-- The old pages are still there: **Camper (basic)** in the sidebar and the standalone page at `/local/camper.html`.
-- Files owned by the image and refreshed on every container start: `configuration.yaml`, `dashboards/`, `themes/`, `packages/`, `www/`. Your automations, secrets and anything made in the UI are not touched. To customise a dashboard, copy it to a new file and register it in `configuration.yaml` (otherwise your edit is overwritten on restart).
-- Entity ids follow HA's naming from the entity name, e.g. `light.camper_lounge_main_light`. The dashboard files were checked against the simulator's entity list.
+- Die Lichtszenen (Welcome, Cosy, Reading, Movie, Good night, All off) sind die Skripte `script.camper_scene_*` aus `ha/config/packages/camper.yaml`.
+- Die älteren Seiten gibt es weiterhin: **Camper (basic)** in der Seitenleiste und die eigenständige Seite unter `/local/camper.html`.
+- Dem Image gehören und bei jedem Containerstart aufgefrischt werden: `configuration.yaml`, `dashboards/`, `themes/`, `packages/`, `www/`. Eigene Automationen, Secrets und alles, was in der Oberfläche erstellt wurde, bleibt unberührt. Zum Anpassen eines Dashboards eine Kopie unter neuem Namen anlegen und in `configuration.yaml` registrieren (sonst wird die Änderung beim Neustart überschrieben).
+- Entity-IDs folgen der HA-Benennung aus dem Entitätsnamen, z. B. `light.camper_lounge_main_light`. Die Dashboard-Dateien wurden gegen die Entitätsliste des Simulators geprüft.
