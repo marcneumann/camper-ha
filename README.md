@@ -3,7 +3,7 @@
 Real Home Assistant Core running under Raspberry Pi-like CPU/RAM limits, with a simulated camper
 (battery, solar, water, temperatures, GPS, pump/heater switches) feeding it over MQTT.
 
-Three images, built by GitLab CI and pulled by your Docker server:
+Three images, built by GitHub Actions and pulled by your Docker server:
 
 | Image | What |
 |---|---|
@@ -13,11 +13,11 @@ Three images, built by GitLab CI and pulled by your Docker server:
 
 ## Deploy
 
-1. Push this repo to GitLab (default branch). The pipeline builds and pushes the images to the project's Container Registry.
+1. Push to `main`. The workflow builds and pushes the images to `ghcr.io/marcneumann/camper-ha/{ha,mqtt,simulator}`.
 2. On the server:
    ```sh
-   docker login registry.gitlab.com      # deploy token with read_registry
-   cp .env.example .env                  # set REGISTRY_IMAGE, pick Pi profile
+   docker login ghcr.io                  # user + GitHub PAT with read:packages (skip if packages are public)
+   cp .env.example .env                  # REGISTRY_IMAGE is preset; pick Pi profile
    docker compose pull && docker compose up -d
    ```
 3. Open `http://<server>:8333`, finish onboarding.
