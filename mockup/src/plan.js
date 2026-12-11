@@ -47,7 +47,7 @@ o += Z('<b>Küche</b><br>Kochfeld aus · Wasserpumpe <b>{{pump}}</b>', R(1.9, 0.
   + C(2.2, 0.35, 0.09, 'rgba(10,8,30,.7)', `stroke="${W}.5)"`) + C(2.5, 0.35, 0.09, 'rgba(10,8,30,.7)', `stroke="${W}.5)"`) + R(2.8, 0.17, 0.4, 0.36, 9, `${W}.45)`) + lab(2.62, 0.58, 'Küche'));
 o += Z('<b>Kühlschrank</b><br>Kompressor 12/230 V · 4,8 °C<br>Tür zu', R(2.1, 1.55, 0.46, 0.43, 7, 'rgba(94,234,212,.22)', 'rgba(94,234,212,.7)') + lab(2.33, 1.8, 'Kühlschr.'));
 // Webasto (assumed under the lounge bench)
-o += Z('<b>Webasto-Heizung</b><br>{{web}}<br><i>Einbauort angenommen</i>', R(3.9, 1.52, 0.42, 0.42, 7, `${W}.06)`, `${W}.35)`, 'stroke-dasharray="3 3"') + `<path id="flame" d="M${X(4.11)} ${Y(1.62)} q${L(0.07)} ${L(0.1)} 0 ${L(0.2)} q${L(-0.07)} ${L(-0.1)} 0 ${L(-0.2)}Z" fill="#ff9f43" opacity=".35"/>`);
+o += Z('<b>Webasto-Heizung</b><br>{{web}}<br><i>Tippen: Klima</i>', R(3.9, 1.52, 0.42, 0.42, 7, `${W}.06)`, `${W}.35)`, 'stroke-dasharray="3 3"') + `<path id="flame" d="M${X(4.11)} ${Y(1.62)} q${L(0.07)} ${L(0.1)} 0 ${L(0.2)} q${L(-0.07)} ${L(-0.1)} 0 ${L(-0.2)}Z" fill="#ff9f43" opacity=".35"/>`, 'data-act="goto" data-id="climate"');
 // door
 o += Z('<b>Aufbautür</b>', `<rect x="${X(2.86)}" y="${Y(1.99)}" width="${L(0.46)}" height="${L(0.09)}" fill="rgba(10,8,30,.9)"/><path d="M${X(2.86)} ${Y(2.04)} A${L(0.46)} ${L(0.46)} 0 0 1 ${X(3.32)} ${Y(2.5)}" stroke="${W}.3)" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>`);
 
@@ -80,7 +80,7 @@ const padlock = (x, y) => `<g class="lockg" transform="translate(${X(x)} ${Y(y)}
 o += [['back', 3.09, 1.78, 'Hecktür'], ['cab', 5.95, 0.22, 'Fahrerhaustüren'], ['cab', 5.95, 1.83, 'Fahrerhaustüren']].map(([id, x, y, nm]) => `<g class="zone" data-act="lock" data-id="${id}" data-lk="${id}" data-tip="<b>${nm}</b><br>{{lock_${id}}}<br><i>Tippen: ver-/entriegeln</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/>${padlock(x, y)}</g>`).join('');
 o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Außentemperatur</b><br><i>Tippen: Klima</i>">${pill(-0.65, 0.7, 'Außen 17 °C', '#9ec5ff', 'chipExt')}</g>`;
 o += `<g id="shore" class="zone" data-act="shore" data-tip="<b>Landstrom</b><br>{{shore}}<br><i>Tippen: Stecker simulieren</i>"><g id="shorePlug"><rect x="${X(0.62) - 90}" y="${Y(-0.22) - 24}" width="180" height="48" fill="transparent"/>${pill(0.62, -0.22, 'Landstrom 230 V', '#46e0a0')}</g></g>`;
-o += `<g id="chipHeat" style="display:none">${pill(4.11, 1.35, 'Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, 'Lüfter an', '#9ec5ff')}</g>`;
+o += `<g id="chipHeat" class="zone" data-act="goto" data-id="climate" data-tip="<b>Webasto-Heizung</b><br>{{web}}<br><i>Tippen: Klima</i>" style="display:none">${pill(4.11, 1.35, 'Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, 'Lüfter an', '#9ec5ff')}</g>`;
 o += `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Innentemperatur</b><br><i>Tippen: Klima</i>">${pill(-0.65, 1.15, 'Innen 21,4 °C', '#46e0a0', 'pillLounge')}</g>`;
 
 // ---- under-floor strip
