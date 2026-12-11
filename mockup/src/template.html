@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Camper">
 <meta name="theme-color" content="#090a22">
 <meta name="format-detection" content="telephone=no">
-<title>Camper dashboard – mockup</title>
+<title>Camper-Dashboard</title>
 <style>
   :root{--bg:#0e141b;--panel:#16202b;--panel2:#1c2937;--line:#2a3a4b;--text:#e6edf3;--mut:#8ea3b8;--accent:#3fb6a8;--warn:#f2b84b;--bad:#ef6a5b;
     --water:#4aa8ff;--grey:#9aa5b1;--gas:#ff9f43;--bat:#6ddf8a;--sun:#ffd166}
@@ -242,86 +242,86 @@
 <body>
 <header>
   <div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V8a2 2 0 0 1 2-2h10l5 4 3 2v4h-2"/><path d="M2 16h3M9 16h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
-  <div class="hgreet"><div class="greet" id="greet">Hello</div><div class="sub"><span id="datesub"></span> · <span id="hastat">Demo data</span></div></div>
+  <div class="hgreet"><div class="greet" id="greet">Hallo</div><div class="sub"><span id="datesub"></span> · <span id="hastat">Demodaten</span></div></div>
   <div class="chips"><span class="chip" id="chip-lights"></span><span class="chip" id="chip-open"></span><span class="chip" id="chip-heat"></span></div>
   <span class="spacer"></span>
-  <button class="pill" id="pill-ext"><small>Outside</small><b>17 °C</b></button>
-  <button class="pill ok" id="pill-lock"><small>Security</small><b>Locked</b></button>
-  <button class="pill ok" id="pill-shore"><small>Power</small><b>Shore 230 V</b></button>
-  <button class="pill" id="pill-ha" title="Home Assistant connection"><small>Home Assistant</small><b>Demo data</b></button><span class="pill" id="pill-pi" style="display:none"></span>
+  <button class="pill" id="pill-ext"><small>Außen</small><b>17 °C</b></button>
+  <button class="pill ok" id="pill-lock"><small>Sicherheit</small><b>Verriegelt</b></button>
+  <button class="pill ok" id="pill-shore"><small>Strom</small><b>Landstrom 230 V</b></button>
+  <button class="pill" id="pill-ha" title="Home-Assistant-Verbindung"><small>Home Assistant</small><b>Demodaten</b></button><span class="pill" id="pill-pi" style="display:none"></span>
   <span class="clock" id="clock">--:--</span>
 </header>
 <nav class="tabs">
-  <button data-tab="overview" class="on">🏠 Overview</button><button data-tab="cabin">🛋 Cabin</button><button data-tab="power">⚡ Power</button><button data-tab="water">💧 Water</button>
-  <button data-tab="climate">🌡 Climate</button><button data-tab="trips">🧭 Trips</button><button data-tab="settings">⚙ Settings</button>
+  <button data-tab="overview" class="on">🏠 Übersicht</button><button data-tab="cabin">🛋 Kabine</button><button data-tab="power">⚡ Strom</button><button data-tab="water">💧 Wasser</button>
+  <button data-tab="climate">🌡 Klima</button><button data-tab="trips">🧭 Reisen</button><button data-tab="settings">⚙ Einstellungen</button>
 </nav>
 
 <section class="tab on" id="tab-overview">
 <div class="strip">
-  <div class="ltile" data-live="fresh"><i class="dot" style="background:var(--water)"></i><div><span>Fresh water</span><b>68%</b></div><div class="bar"><i style="width:68%;background:var(--water)"></i></div><small>≈ 95 L · 2.5 days</small></div>
-  <div class="ltile" data-live="grey"><i class="dot" style="background:var(--grey)"></i><div><span>Grey water</span><b>34%</b></div><div class="bar"><i style="width:34%;background:var(--grey)"></i></div><small>full in ~3 days</small></div>
-  <div class="ltile" data-live="gas"><i class="dot" style="background:var(--gas)"></i><div><span>Gas 1 × 11 kg</span><b>52%</b></div><div class="bar"><i style="width:52%;background:var(--gas)"></i></div><small>≈ 5.7 kg · ~6 days</small></div>
-  <div class="ltile" data-live="batt"><i class="dot" style="background:var(--bat)"></i><div><span>House battery</span><b>87%</b></div><div class="bar"><i style="width:87%;background:var(--bat)"></i></div><small>13.1 V · +6.2 A</small></div>
-  <div class="ltile" data-live="solar"><i class="dot" style="background:var(--sun)"></i><div><span>Solar</span><b>312 W</b></div><div class="bar"><i style="width:78%;background:var(--sun)"></i></div><small>2.1 kWh today</small></div>
+  <div class="ltile" data-live="fresh"><i class="dot" style="background:var(--water)"></i><div><span>Frischwasser</span><b>68%</b></div><div class="bar"><i style="width:68%;background:var(--water)"></i></div><small>≈ 95 L · 2,5 Tage</small></div>
+  <div class="ltile" data-live="grey"><i class="dot" style="background:var(--grey)"></i><div><span>Grauwasser</span><b>34%</b></div><div class="bar"><i style="width:34%;background:var(--grey)"></i></div><small>voll in ca. 3 Tagen</small></div>
+  <div class="ltile" data-live="gas"><i class="dot" style="background:var(--gas)"></i><div><span>Gas 1 × 11 kg</span><b>52%</b></div><div class="bar"><i style="width:52%;background:var(--gas)"></i></div><small>≈ 5,7 kg · ca. 6 Tage</small></div>
+  <div class="ltile" data-live="batt"><i class="dot" style="background:var(--bat)"></i><div><span>Aufbaubatterie</span><b>87%</b></div><div class="bar"><i style="width:87%;background:var(--bat)"></i></div><small>13,1 V · +6,2 A</small></div>
+  <div class="ltile" data-live="solar"><i class="dot" style="background:var(--sun)"></i><div><span>Solar</span><b>312 W</b></div><div class="bar"><i style="width:78%;background:var(--sun)"></i></div><small>2,1 kWh heute</small></div>
 </div>
 <section class="card" id="hero">
-  <div id="plan"><svg id="planSvg" viewBox="0 0 1000 470" role="img" aria-label="Challenger 260 floor plan"></svg>
+  <div id="plan"><svg id="planSvg" viewBox="0 0 1000 470" role="img" aria-label="Challenger 260 Grundriss"></svg>
     <div class="toolbar">
-      <div class="grp">Bed <div class="seg" data-seg="bed"><button class="btn" data-v="up">▲ Up</button><button class="btn" data-v="down">▼ Down</button></div></div>
-      <div class="grp">Table <div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Up</button><button class="btn" data-v="down">▼ Down</button></div></div>
-      <span class="small muted hint">Front ▶ · tap lights, locks and rooms</span>
+      <div class="grp">Bett <div class="seg" data-seg="bed"><button class="btn" data-v="up">▲ Hoch</button><button class="btn" data-v="down">▼ Runter</button></div></div>
+      <div class="grp">Tisch <div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Hoch</button><button class="btn" data-v="down">▼ Runter</button></div></div>
+      <span class="small muted hint">Front ▶ · Lichter, Schlösser und Räume antippen</span>
     </div>
-    <div id="levelchip" title="Van level (tilt)"><div class="bub"><svg class="bubsvg" viewBox="-50 -50 100 100"><circle r="46" class="bubring"/><circle r="30" class="bubring thin"/><circle r="14" class="bubring thin"/><line x1="-46" x2="46" class="bubcross"/><line y1="-46" y2="46" class="bubcross"/><circle class="bubdot" r="9"/></svg></div><div><small>LEVEL</small><b data-bind="tiltTxt"></b><span data-bind="tiltShort"></span></div></div>
+    <div id="levelchip" title="Fahrzeug-Neigung"><div class="bub"><svg class="bubsvg" viewBox="-50 -50 100 100"><circle r="46" class="bubring"/><circle r="30" class="bubring thin"/><circle r="14" class="bubring thin"/><line x1="-46" x2="46" class="bubcross"/><line y1="-46" y2="46" class="bubcross"/><circle class="bubdot" r="9"/></svg></div><div><small>WAAGE</small><b data-bind="tiltTxt"></b><span data-bind="tiltShort"></span></div></div>
     </div>
   <div id="tip"></div>
 </section>
 <div class="ovside">
-<section class="card"><h2>Light scenes</h2>
+<section class="card"><h2>Lichtszenen</h2>
     <div class="scenes">
-      <button class="btn scene" data-scene="welcome" style="--c:#ffd9a0"><i></i>Welcome</button><button class="btn scene" data-scene="cosy" style="--c:#ff9a4a"><i></i>Cosy</button>
-      <button class="btn scene" data-scene="reading" style="--c:#fff1d8"><i></i>Reading</button><button class="btn scene" data-scene="movie" style="--c:#7b8cff"><i></i>Movie</button>
-      <button class="btn scene" data-scene="goodnight" style="--c:#ff5a3a"><i></i>Good night</button><button class="btn scene on" data-scene="off" style="--c:#445"><i></i>All off</button>
+      <button class="btn scene" data-scene="welcome" style="--c:#ffd9a0"><i></i>Willkommen</button><button class="btn scene" data-scene="cosy" style="--c:#ff9a4a"><i></i>Gemütlich</button>
+      <button class="btn scene" data-scene="reading" style="--c:#fff1d8"><i></i>Lesen</button><button class="btn scene" data-scene="movie" style="--c:#7b8cff"><i></i>Film</button>
+      <button class="btn scene" data-scene="goodnight" style="--c:#ff5a3a"><i></i>Gute Nacht</button><button class="btn scene on" data-scene="off" style="--c:#445"><i></i>Alles aus</button>
     </div></section>
-<section class="card"><h2>Quick controls</h2>
+<section class="card"><h2>Schnellzugriff</h2>
     <div class="stack">
-      <button class="btn tgl" data-tgl="heater">🔥 Heating <span class="muted small" data-bind="heatLabel"></span><span class="sw"></span></button>
-      <button class="btn tgl" data-tgl="fan">🌀 Superfan <span class="muted small" data-bind="fanLabel"></span><span class="sw"></span></button>
-      <button class="btn tgl" data-tgl="pump">🚰 Water pump <span class="sw"></span></button>
-      <div class="two"><button class="btn tgl" data-tgl="lockBack">🚪 Back door<span class="sw"></span></button><button class="btn tgl" data-tgl="lockCab">🚘 Cab<span class="sw"></span></button></div>
+      <button class="btn tgl" data-tgl="heater">🔥 Heizung <span class="muted small" data-bind="heatLabel"></span><span class="sw"></span></button>
+      <button class="btn tgl" data-tgl="fan">🌀 Dachlüfter <span class="muted small" data-bind="fanLabel"></span><span class="sw"></span></button>
+      <button class="btn tgl" data-tgl="pump">🚰 Wasserpumpe <span class="sw"></span></button>
+      <div class="two"><button class="btn tgl" data-tgl="lockBack">🚪 Hecktür<span class="sw"></span></button><button class="btn tgl" data-tgl="lockCab">🚘 Fahrerhaus<span class="sw"></span></button></div>
     </div></section>
 </div>
 <div class="ovbottom">
-  <div class="mini"><h3>Security</h3><div class="mrow"><span>Doors <b data-bind="secDoors"></b></span><span>Windows <b data-bind="secWindows"></b></span></div><div class="msub">Shore: <span data-bind="shoreRow"></span></div></div>
-  <a class="mini" href="#power"><h3>Power</h3><div class="mrow"><span>Solar <b class="pos" data-bind="solarW"></b></span><span>Use <b data-bind="usageW"></b></span><span>Net <b class="pos" data-bind="netW"></b></span></div><div id="spark" hidden></div></a>
-  <div class="mini"><h3>Vehicle</h3><div class="mrow"><span>Diesel <b data-bind="fuelPct"></b></span><span>Range <b data-bind="fuelRange"></b></span></div><div class="msub"><span data-bind="odoTxt"></span> · starter <span data-bind="startV"></span></div></div>
-  <div class="mini"><h3>Weather · Lac Bleu</h3><div class="mrow"><span><b>17°</b> cloudy</span><span class="rainc">🌧 Showers 15:00</span></div><div class="msub">Wind 18 km/h SW · tomorrow ☀ 21°</div></div>
-  <a class="mini" href="#trips"><h3>Next stop</h3><div class="mrow"><span><b>Annecy</b></span><span>164 km · 2 h 10</span></div><div class="msub rainc">☔ Rain in ~35 min · dry spot 1 h 40 SE</div></a>
+  <div class="mini"><h3>Sicherheit</h3><div class="mrow"><span>Türen <b data-bind="secDoors"></b></span><span>Fenster <b data-bind="secWindows"></b></span></div><div class="msub">Landstrom: <span data-bind="shoreRow"></span></div></div>
+  <a class="mini" href="#power"><h3>Strom</h3><div class="mrow"><span>Solar <b class="pos" data-bind="solarW"></b></span><span>Verbrauch <b data-bind="usageW"></b></span><span>Saldo <b class="pos" data-bind="netW"></b></span></div><div id="spark" hidden></div></a>
+  <div class="mini"><h3>Fahrzeug</h3><div class="mrow"><span>Diesel <b data-bind="fuelPct"></b></span><span>Reichweite <b data-bind="fuelRange"></b></span></div><div class="msub"><span data-bind="odoTxt"></span> · Starter <span data-bind="startV"></span></div></div>
+  <div class="mini"><h3>Wetter · Lac Bleu</h3><div class="mrow"><span><b>17°</b> bewölkt</span><span class="rainc">🌧 Schauer 15:00</span></div><div class="msub">Wind 18 km/h SW · morgen ☀ 21°</div></div>
+  <a class="mini" href="#trips"><h3>Nächstes Ziel</h3><div class="mrow"><span><b>Annecy</b></span><span>164 km · 2 Std 10</span></div><div class="msub rainc">☔ Regen in ca. 35 Min · trocken in 1 Std 40 SO</div></a>
 </div>
 </section>
 
 <section class="tab" id="tab-cabin">
   <div class="grid" style="grid-template-columns:1.5fr 1fr">
-    <section class="card"><h2>Lights <span><button class="btn" id="alloff">All off</button></span></h2>
+    <section class="card"><h2>Lichter <span><button class="btn" id="alloff">Alles aus</button></span></h2>
       <div class="scenes" style="grid-template-columns:repeat(6,1fr);margin-bottom:10px">
-        <button class="btn scene" data-scene="welcome" style="--c:#ffd9a0"><i></i>Welcome</button><button class="btn scene" data-scene="cosy" style="--c:#ff9a4a"><i></i>Cosy</button><button class="btn scene" data-scene="reading" style="--c:#fff1d8"><i></i>Reading</button>
-        <button class="btn scene" data-scene="movie" style="--c:#7b8cff"><i></i>Movie</button><button class="btn scene" data-scene="goodnight" style="--c:#ff5a3a"><i></i>Good night</button><button class="btn scene on" data-scene="off" style="--c:#445"><i></i>All off</button></div>
+        <button class="btn scene" data-scene="welcome" style="--c:#ffd9a0"><i></i>Willkommen</button><button class="btn scene" data-scene="cosy" style="--c:#ff9a4a"><i></i>Gemütlich</button><button class="btn scene" data-scene="reading" style="--c:#fff1d8"><i></i>Lesen</button>
+        <button class="btn scene" data-scene="movie" style="--c:#7b8cff"><i></i>Film</button><button class="btn scene" data-scene="goodnight" style="--c:#ff5a3a"><i></i>Gute Nacht</button><button class="btn scene on" data-scene="off" style="--c:#445"><i></i>Alles aus</button></div>
       <div id="lightlist"></div>
     </section>
     <div class="col">
-      <section class="card"><h2>Furniture</h2>
-        <div class="kv" style="align-items:center;gap:10px"><span>Hideaway bed</span><div class="seg" data-seg="bed"><button class="btn" data-v="up">▲ Raise</button><button class="btn" data-v="down">▼ Lower</button></div>
-          <span>Table</span><div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Raise</button><button class="btn" data-v="down">▼ Lower</button></div></div>
-        <div class="small muted" style="margin-top:8px">Lowering the table turns the lounge into a 130 × 195 cm bed. The hideaway bed (160 × 190 cm) lowers across the van, head at the left wall.</div></section>
-      <section class="card"><h2>Security <span><button class="btn" data-tgl="locked">Lock / unlock all</button></span></h2>
-        <div class="two" style="margin-bottom:10px"><button class="btn tgl" data-tgl="lockBack">🚪 Back door lock<span class="sw"></span></button><button class="btn tgl" data-tgl="lockCab">🚘 Cab doors lock<span class="sw"></span></button></div>
+      <section class="card"><h2>Möbel</h2>
+        <div class="kv" style="align-items:center;gap:10px"><span>Hubbett</span><div class="seg" data-seg="bed"><button class="btn" data-v="up">▲ Heben</button><button class="btn" data-v="down">▼ Senken</button></div>
+          <span>Tisch</span><div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Heben</button><button class="btn" data-v="down">▼ Senken</button></div></div>
+        <div class="small muted" style="margin-top:8px">Wird der Tisch abgesenkt, wird die Sitzgruppe zum Bett (130 × 195 cm). Das Hubbett (160 × 190 cm) senkt sich quer im Fahrzeug ab, Kopfende an der linken Wand.</div></section>
+      <section class="card"><h2>Sicherheit <span><button class="btn" data-tgl="locked">Alle ver-/entriegeln</button></span></h2>
+        <div class="two" style="margin-bottom:10px"><button class="btn tgl" data-tgl="lockBack">🚪 Hecktür-Schloss<span class="sw"></span></button><button class="btn tgl" data-tgl="lockCab">🚘 Fahrerhaus-Schloss<span class="sw"></span></button></div>
         <div id="seclist"></div>
         <div id="secwarn" class="callout" style="display:none;margin-top:8px"></div>
-        <div class="small muted" style="margin-top:8px">Click a sensor to simulate it opening or closing.</div></section>
-      <section class="card"><h2>Levelling <span class="muted" data-bind="tiltState"></span></h2>
+        <div class="small muted" style="margin-top:8px">Sensor antippen, um Öffnen/Schließen zu simulieren.</div></section>
+      <section class="card"><h2>Ausrichtung <span class="muted" data-bind="tiltState"></span></h2>
         <div class="levelbig"><div class="bub big"><svg class="bubsvg" viewBox="-50 -50 100 100"><circle r="46" class="bubring"/><circle r="30" class="bubring thin"/><circle r="14" class="bubring thin"/><line x1="-46" x2="46" class="bubcross"/><line y1="-46" y2="46" class="bubcross"/><circle class="bubdot" r="9"/></svg></div>
-          <div><div class="kv"><span>Pitch (nose)</span><b data-bind="tiltPitch"></b><span>Roll (side)</span><b data-bind="tiltRoll"></b></div>
+          <div><div class="kv"><span>Nicken (Front)</span><b data-bind="tiltPitch"></b><span>Rollen (Seite)</span><b data-bind="tiltRoll"></b></div>
           <div class="callout lvladvice" data-bind="tiltAdvice" style="margin-top:10px"></div>
-          <div class="small muted" style="margin-top:8px">Sensor in the floor. Ramp heights assume 3.75 m wheelbase and 1.75 m track. Aim for under 1° for the fridge and drains.</div></div></div></section>
+          <div class="small muted" style="margin-top:8px">Sensor im Boden. Keilhöhen gehen von 3,75 m Radstand und 1,75 m Spurweite aus. Unter 1° anstreben, wegen Kühlschrank und Abläufen.</div></div></div></section>
       
     </div>
   </div>
@@ -329,138 +329,138 @@
 
 <section class="tab" id="tab-power">
   <div class="grid g4" style="margin-bottom:12px">
-    <div class="tile"><span>Battery</span><b><span data-bind="battPct"></span> <small class="muted" data-bind="battV"></small></b></div>
-    <div class="tile"><span>Charging now</span><b class="pos" data-bind="chargeW"></b></div>
-    <div class="tile"><span>Consumption now</span><b class="neg" data-bind="usageNeg"></b></div>
-    <div class="tile"><span>Full in</span><b data-bind="fullIn"></b></div>
+    <div class="tile"><span>Batterie</span><b><span data-bind="battPct"></span> <small class="muted" data-bind="battV"></small></b></div>
+    <div class="tile"><span>Ladeleistung</span><b class="pos" data-bind="chargeW"></b></div>
+    <div class="tile"><span>Verbrauch</span><b class="neg" data-bind="usageNeg"></b></div>
+    <div class="tile"><span>Voll in</span><b data-bind="fullIn"></b></div>
   </div>
   <div class="grid" style="grid-template-columns:2fr 1fr">
-    <section class="card"><h2>Power over time <span class="rng" data-range="power"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2>
+    <section class="card"><h2>Leistung im Zeitverlauf <span class="rng" data-range="power"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2>
       <div class="legend" id="lg-power"></div><div class="chart" id="ch-power"></div></section>
-    <section class="card"><h2>Charging sources</h2>
-      <div class="kv"><span>☀ Solar MPPT (3 × 100 W)</span><span class="pos" data-bind="solarW"></span><span>🚗 Alternator (B2B 30 A)</span><span class="muted">idle</span><span>🔌 Shore charger</span><span data-bind="shoreRow"></span></div>
-      <h2 style="margin-top:12px">Who uses the power</h2>
-      <div class="cons"><span>Fridge</span><div class="bar"><i style="width:42%;background:#3fb6a8"></i></div><span>48 W</span></div>
-      <div class="cons"><span>Pi + router</span><div class="bar"><i style="width:24%;background:#5aa0ff"></i></div><span>16 W</span></div>
-      <div class="cons"><span>Lights</span><div class="bar"><i id="pw-lights" style="width:0%;background:#ffd166"></i></div><span id="pw-lights-w">0 W</span></div>
+    <section class="card"><h2>Ladequellen</h2>
+      <div class="kv"><span>☀ Solar-MPPT (3 × 100 W)</span><span class="pos" data-bind="solarW"></span><span>🚗 Lichtmaschine (B2B 30 A)</span><span class="muted">Leerlauf</span><span>🔌 Landstrom-Lader</span><span data-bind="shoreRow"></span></div>
+      <h2 style="margin-top:12px">Wer braucht den Strom</h2>
+      <div class="cons"><span>Kühlschrank</span><div class="bar"><i style="width:42%;background:#3fb6a8"></i></div><span>48 W</span></div>
+      <div class="cons"><span>Pi + Router</span><div class="bar"><i style="width:24%;background:#5aa0ff"></i></div><span>16 W</span></div>
+      <div class="cons"><span>Lichter</span><div class="bar"><i id="pw-lights" style="width:0%;background:#ffd166"></i></div><span id="pw-lights-w">0 W</span></div>
       <div class="cons"><span>Webasto</span><div class="bar"><i id="pw-heat" style="width:0%;background:#ff9f43"></i></div><span id="pw-heat-w">0 W</span></div>
-      <div class="cons"><span>Superfan</span><div class="bar"><i id="pw-fan" style="width:0%;background:#8fb4e6"></i></div><span id="pw-fan-w">0 W</span></div>
-      <div class="cons"><span>Water pump</span><div class="bar"><i id="pw-pump" style="width:0%;background:#4aa8ff"></i></div><span id="pw-pump-w">0 W</span></div>
+      <div class="cons"><span>Dachlüfter</span><div class="bar"><i id="pw-fan" style="width:0%;background:#8fb4e6"></i></div><span id="pw-fan-w">0 W</span></div>
+      <div class="cons"><span>Wasserpumpe</span><div class="bar"><i id="pw-pump" style="width:0%;background:#4aa8ff"></i></div><span id="pw-pump-w">0 W</span></div>
     </section>
   </div>
-  <section class="card" style="margin-top:12px"><h2>Battery state of charge <span class="rng" data-range="soc"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2><div class="chart" id="ch-soc"></div></section>
+  <section class="card" style="margin-top:12px"><h2>Ladezustand der Batterie <span class="rng" data-range="soc"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2><div class="chart" id="ch-soc"></div></section>
 </section>
 
 <section class="tab" id="tab-water">
   <div class="grid" style="grid-template-columns:1.1fr 1fr">
     <section class="card"><h2>Tanks</h2>
       <div class="grid g3">
-        <div class="tank" data-tank="fresh"><div class="tankbox"><i style="height:68%;background:var(--water)"></i></div><div><b style="font-size:22px">68%</b><div class="muted small">Fresh<br>95 L / 140 L<br>~2.5 days</div></div></div>
-        <div class="tank" data-tank="grey"><div class="tankbox"><i style="height:34%;background:var(--grey)"></i></div><div><b style="font-size:22px">34%</b><div class="muted small">Grey<br>48 L / 140 L<br>~3 days left</div></div></div>
-        <div class="tank" data-tank="gas"><div class="tankbox"><i style="height:52%;background:var(--gas)"></i></div><div><b style="font-size:22px">52%</b><div class="muted small">Gas<br>5.7 kg / 11 kg<br>~6 days</div></div></div>
+        <div class="tank" data-tank="fresh"><div class="tankbox"><i style="height:68%;background:var(--water)"></i></div><div><b style="font-size:22px">68%</b><div class="muted small">Frisch<br>95 L / 140 L<br>ca. 2,5 Tage</div></div></div>
+        <div class="tank" data-tank="grey"><div class="tankbox"><i style="height:34%;background:var(--grey)"></i></div><div><b style="font-size:22px">34%</b><div class="muted small">Grau<br>48 L / 140 L<br>noch ca. 3 Tage</div></div></div>
+        <div class="tank" data-tank="gas"><div class="tankbox"><i style="height:52%;background:var(--gas)"></i></div><div><b style="font-size:22px">52%</b><div class="muted small">Gas<br>5,7 kg / 11 kg<br>ca. 6 Tage</div></div></div>
       </div>
 </section>
-    <section class="card"><h2>Toilet</h2>
+    <section class="card"><h2>Toilette</h2>
   <div class="wcrows">
-    <div class="wcrow"><div><small>LINER LAST CHANGED</small><b data-bind="wcLiner"></b></div><button class="btn" data-wc="liner">Changed today</button></div>
-    <div class="wcrow"><div><small>SEALINGS SINCE LINER CHANGE</small><b data-bind="wcSeal"></b></div><button class="btn on" data-wc="seal">+ 1 sealing</button></div>
-    <div class="wcrow"><div><small>BATTERY LAST CHARGED</small><b data-bind="wcBatt"></b></div><button class="btn" data-wc="batt">Charged today</button></div>
+    <div class="wcrow"><div><small>BEUTEL ZULETZT GEWECHSELT</small><b data-bind="wcLiner"></b></div><button class="btn" data-wc="liner">Heute gewechselt</button></div>
+    <div class="wcrow"><div><small>VERSIEGELUNGEN SEIT BEUTELWECHSEL</small><b data-bind="wcSeal"></b></div><button class="btn on" data-wc="seal">+ 1 Versiegelung</button></div>
+    <div class="wcrow"><div><small>AKKU ZULETZT GELADEN</small><b data-bind="wcBatt"></b></div><button class="btn" data-wc="batt">Heute geladen</button></div>
   </div></section>
-    <section class="card"><h2>Pump &amp; valves</h2>
-      <div class="stack"><button class="btn tgl" data-tgl="pump">🚰 Water pump <span class="sw"></span></button></div>
-      <div class="valve"><span>Fresh water inlet</span><span><span class="st" data-valvest="valve_in"></span> <button class="btn" data-valve="valve_in">Toggle</button></span></div>
-      <div class="valve"><span>Fresh tank drain</span><span><span class="st" data-valvest="valve_fresh"></span> <button class="btn" data-valve="valve_fresh" data-danger="1">Toggle</button></span></div>
-      <div class="valve"><span>Grey water outlet</span><span><span class="st" data-valvest="valve_grey"></span> <button class="btn" data-valve="valve_grey" data-danger="1">Toggle</button></span></div>
-      <div class="valve"><span>Low-point drain (frost)</span><span><span class="st" data-valvest="valve_low"></span> <button class="btn" data-valve="valve_low" data-danger="1">Toggle</button></span></div>
+    <section class="card"><h2>Pumpe &amp; Ventile</h2>
+      <div class="stack"><button class="btn tgl" data-tgl="pump">🚰 Wasserpumpe <span class="sw"></span></button></div>
+      <div class="valve"><span>Frischwasser-Einlass</span><span><span class="st" data-valvest="valve_in"></span> <button class="btn" data-valve="valve_in">Umschalten</button></span></div>
+      <div class="valve"><span>Frischwassertank ablassen</span><span><span class="st" data-valvest="valve_fresh"></span> <button class="btn" data-valve="valve_fresh" data-danger="1">Umschalten</button></span></div>
+      <div class="valve"><span>Grauwasser-Ablass</span><span><span class="st" data-valvest="valve_grey"></span> <button class="btn" data-valve="valve_grey" data-danger="1">Umschalten</button></span></div>
+      <div class="valve"><span>Tiefpunkt-Ablass (Frost)</span><span><span class="st" data-valvest="valve_low"></span> <button class="btn" data-valve="valve_low" data-danger="1">Umschalten</button></span></div>
     </section>
   </div>
-  <section class="card" style="margin-top:12px"><h2>Tank levels over time <span class="rng" data-range="water"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2><div class="legend" id="lg-water"></div><div class="chart" id="ch-water"></div></section>
+  <section class="card" style="margin-top:12px"><h2>Tankfüllstände im Zeitverlauf <span class="rng" data-range="water"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2><div class="legend" id="lg-water"></div><div class="chart" id="ch-water"></div></section>
 </section>
 
 <section class="tab" id="tab-climate">
   <div class="grid g3">
-    <section class="card"><h2>Webasto heater <span class="muted" data-bind="heatLabel"></span></h2>
+    <section class="card"><h2>Webasto-Heizung <span class="muted" data-bind="heatLabel"></span></h2>
       <div class="stepper"><button class="btn" id="heat-minus">−</button><div class="big" data-bind="heatSet"></div><button class="btn" id="heat-plus">+</button></div>
-      <div class="muted small" style="text-align:center;margin:2px 0 10px">Target temperature · now 21.4 °C</div>
-      <div class="seg" data-seg="heatMode" style="margin-bottom:8px"><button class="btn on" data-v="heat">Heat</button><button class="btn" data-v="vent">Ventilate</button></div>
-      <button class="btn tgl" data-tgl="heater">🔥 Heater <span class="sw"></span></button>
+      <div class="muted small" style="text-align:center;margin:2px 0 10px">Zieltemperatur · jetzt 21,4 °C</div>
+      <div class="seg" data-seg="heatMode" style="margin-bottom:8px"><button class="btn on" data-v="heat">Heizen</button><button class="btn" data-v="vent">Lüften</button></div>
+      <button class="btn tgl" data-tgl="heater">🔥 Heizung <span class="sw"></span></button>
       <div class="small muted" style="margin-top:8px" data-bind="webState"></div></section>
-    <section class="card"><h2>Superfan (WC room) <span class="muted" data-bind="fanLabel"></span></h2>
-      <div class="seg" data-seg="fanMode"><button class="btn on" data-v="off">Off</button><button class="btn" data-v="in">Intake</button><button class="btn" data-v="out">Exhaust</button><button class="btn" data-v="auto">Auto</button></div>
-      <div class="small muted" style="margin-top:12px">Speed <b data-bind="fanSpeed"></b></div><input type="range" id="fanSpeed" min="1" max="10" value="4">
-      <div class="small muted" style="margin-top:8px">Auto: exhaust when interior &gt; 26 °C; lid closes on rain.</div></section>
-    <section class="card"><h2>Now</h2>
-      <div class="kv"><span>Interior</span><b>21.4 °C</b><span>Exterior</span><b>17.2 °C</b><span>Fridge</span><b>4.8 °C</b><span>Humidity</span><b>58%</b></div></section>
+    <section class="card"><h2>Dachlüfter (WC-Raum) <span class="muted" data-bind="fanLabel"></span></h2>
+      <div class="seg" data-seg="fanMode"><button class="btn on" data-v="off">Aus</button><button class="btn" data-v="in">Zuluft</button><button class="btn" data-v="out">Abluft</button><button class="btn" data-v="auto">Auto</button></div>
+      <div class="small muted" style="margin-top:12px">Drehzahl <b data-bind="fanSpeed"></b></div><input type="range" id="fanSpeed" min="1" max="10" value="4">
+      <div class="small muted" style="margin-top:8px">Auto: Abluft bei Innentemperatur &gt; 26 °C; Klappe schließt bei Regen.</div></section>
+    <section class="card"><h2>Jetzt</h2>
+      <div class="kv"><span>Innen</span><b>21,4 °C</b><span>Außen</span><b>17,2 °C</b><span>Kühlschrank</span><b>4,8 °C</b><span>Luftfeuchte</span><b>58%</b></div></section>
   </div>
-  <section class="card" style="margin-top:12px"><h2>Webasto over W-Bus: what Home Assistant could read and write</h2>
+  <section class="card" style="margin-top:12px"><h2>Webasto über W-Bus: was Home Assistant lesen und schreiben könnte</h2>
     <div class="grid g2">
-      <div><b>Read (poll every few seconds)</b><ul class="small muted" style="margin:6px 0 0 16px;padding:0;line-height:1.7"><li>Operating state (off, start-up, heating, cool-down, ventilation, lock-out)</li><li>Heater temperature sensor and supply voltage</li><li>Blower, fuel pump and glow plug status, current power level</li><li>Operating hours, number of starts, fuel used</li><li>Fault codes (and reset)</li></ul></div>
-      <div><b>Write</b><ul class="small muted" style="margin:6px 0 0 16px;padding:0;line-height:1.7"><li>Start heating (with a run time) and stop</li><li>Set target temperature (reported working on the Air Top Evo)</li><li>Ventilation mode (fan only)</li><li>Keep-alive: the bus needs a command roughly every 10 s while running</li></ul></div></div>
-    <div class="callout" style="margin-top:10px">Based on community reverse-engineering (W-Bus, 2400 baud 8E1, via a K-line adapter or ESP32). It is not an official Webasto spec, so frame details differ per model and must be verified on your own heater. Which exact model do you have?</div>
+      <div><b>Lesen (alle paar Sekunden abfragen)</b><ul class="small muted" style="margin:6px 0 0 16px;padding:0;line-height:1.7"><li>Betriebszustand (aus, Start, Heizen, Nachlauf, Lüften, Störsperre)</li><li>Heizungs-Temperatursensor und Versorgungsspannung</li><li>Status von Gebläse, Dosierpumpe und Glühstift, aktuelle Leistungsstufe</li><li>Betriebsstunden, Anzahl Starts, Kraftstoffverbrauch</li><li>Fehlercodes (und Zurücksetzen)</li></ul></div>
+      <div><b>Schreiben</b><ul class="small muted" style="margin:6px 0 0 16px;padding:0;line-height:1.7"><li>Heizung starten (mit Laufzeit) und stoppen</li><li>Zieltemperatur setzen (beim Air Top Evo als funktionierend gemeldet)</li><li>Lüftungsmodus (nur Gebläse)</li><li>Keep-alive: Der Bus braucht im Betrieb etwa alle 10 s einen Befehl</li></ul></div></div>
+    <div class="callout" style="margin-top:10px">Basiert auf Reverse-Engineering der Community (W-Bus, 2400 Baud 8E1, über K-Line-Adapter oder ESP32). Keine offizielle Webasto-Spezifikation, die Telegramme unterscheiden sich je nach Modell und müssen an der eigenen Heizung geprüft werden. Welches Modell hast du genau?</div>
   </section>
-  <section class="card" style="margin-top:12px"><h2>Temperatures <span class="rng" data-range="climate"><button class="btn on" data-r="24h">24 h</button><button class="btn" data-r="7d">7 days</button></span></h2><div class="legend" id="lg-climate"></div><div class="chart" id="ch-climate"></div></section>
+  <section class="card" style="margin-top:12px"><h2>Temperaturen <span class="rng" data-range="climate"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2><div class="legend" id="lg-climate"></div><div class="chart" id="ch-climate"></div></section>
 </section>
 
 <section class="tab" id="tab-trips">
   <div class="grid" style="grid-template-columns:1.7fr 1fr">
-    <section class="card"><h2>Map <span class="muted" style="text-transform:none;letter-spacing:0" id="mapnote">OpenStreetMap · live rain radar</span></h2>
-      <div class="seg" style="margin-bottom:8px" id="mapmodes"><button class="btn on" data-m="past">Past routes</button><button class="btn" data-m="next">Next destination</button><button class="btn" data-m="rain">Dodge rain</button>
+    <section class="card"><h2>Karte <span class="muted" style="text-transform:none;letter-spacing:0" id="mapnote">OpenStreetMap · Live-Regenradar</span></h2>
+      <div class="seg" style="margin-bottom:8px" id="mapmodes"><button class="btn on" data-m="past">Frühere Routen</button><button class="btn" data-m="next">Nächstes Ziel</button><button class="btn" data-m="rain">Regen ausweichen</button>
         <button class="btn on" data-m="radar" style="margin-left:10px">🌧 Radar</button></div>
       <div id="map"></div></section>
     <div class="col">
-      <section class="card"><h2>Plan next stop</h2><input type="text" id="dest" value="Annecy">
-        <div class="kv" style="margin:8px 0" id="routekv"><span>Distance</span><span>—</span><span>Drive time</span><span>—</span><span>Diesel needed?</span><span>No (range 520 km)</span></div>
-        <button class="btn on" id="setdest">Search &amp; route</button></section>
-      <section class="card"><h2>Run from the rain</h2><div class="muted small">Finds the nearest dry spot within your drive time (uses the radar).</div>
-        <label class="small muted">Max drive: <b id="dv" style="color:var(--text)">2 h</b></label><input type="range" id="drive" min="1" max="5" step="0.5" value="2">
-        <button class="btn" id="runbtn" style="background:#16324d;border-color:var(--water)">☔ Find dry spot</button></section>
-      <section class="card"><h2>Past trips</h2><table><tr><th>Date</th><th>Route</th><th>km</th></tr>
-        <tr><td>Today</td><td>Lyon → Lac Bleu</td><td>312</td></tr><tr><td>Wed</td><td>Valence → Lyon</td><td>104</td></tr><tr><td>Mon</td><td>Montélimar → Valence</td><td>86</td></tr></table></section>
+      <section class="card"><h2>Nächstes Ziel planen</h2><input type="text" id="dest" value="Annecy">
+        <div class="kv" style="margin:8px 0" id="routekv"><span>Entfernung</span><span>—</span><span>Fahrzeit</span><span>—</span><span>Diesel nötig?</span><span>Nein (Reichweite 520 km)</span></div>
+        <button class="btn on" id="setdest">Suchen &amp; Route</button></section>
+      <section class="card"><h2>Dem Regen davonfahren</h2><div class="muted small">Findet den nächsten trockenen Ort innerhalb deiner Fahrzeit (nutzt das Radar).</div>
+        <label class="small muted">Max. Fahrt: <b id="dv" style="color:var(--text)">2 Std</b></label><input type="range" id="drive" min="1" max="5" step="0.5" value="2">
+        <button class="btn" id="runbtn" style="background:#16324d;border-color:var(--water)">☔ Trockenen Ort finden</button></section>
+      <section class="card"><h2>Frühere Fahrten</h2><table><tr><th>Datum</th><th>Route</th><th>km</th></tr>
+        <tr><td>Heute</td><td>Lyon → Lac Bleu</td><td>312</td></tr><tr><td>Mi</td><td>Valence → Lyon</td><td>104</td></tr><tr><td>Mo</td><td>Montélimar → Valence</td><td>86</td></tr></table></section>
     </div>
   </div>
 </section>
 
 <section class="tab" id="tab-settings">
   <div class="grid g3">
-    <section class="card"><h2>Alerts</h2>
-      <div class="small muted">Low battery below <b data-set-out="s_bat"></b></div><input type="range" data-set="s_bat" min="5" max="50" value="20" data-unit="%">
-      <div class="small muted" style="margin-top:10px">Fresh water low below <b data-set-out="s_water"></b></div><input type="range" data-set="s_water" min="5" max="50" value="10" data-unit="%">
-      <div class="small muted" style="margin-top:10px">Freeze warning below <b data-set-out="s_frost"></b></div><input type="range" data-set="s_frost" min="-5" max="8" value="1" data-unit=" °C">
-      <div class="small muted" style="margin-top:10px">Gas low below <b data-set-out="s_gas"></b></div><input type="range" data-set="s_gas" min="5" max="40" value="15" data-unit="%"></section>
-    <section class="card"><h2>Automation</h2><div class="stack">
-      <button class="btn tgl on" data-local="1">Heater off at low battery <span class="sw"></span></button>
-      <button class="btn tgl on" data-local="1">Pump off at low fresh water <span class="sw"></span></button>
-      <button class="btn tgl on" data-local="1">Welcome light when door opens <span class="sw"></span></button>
-      <button class="btn tgl on" data-local="1">Warn if a window is open when locking <span class="sw"></span></button>
-      <button class="btn tgl" data-local="1">Lock cabin when I walk away (phone) <span class="sw"></span></button></div></section>
+    <section class="card"><h2>Warnungen</h2>
+      <div class="small muted">Batterie niedrig unter <b data-set-out="s_bat"></b></div><input type="range" data-set="s_bat" min="5" max="50" value="20" data-unit="%">
+      <div class="small muted" style="margin-top:10px">Frischwasser niedrig unter <b data-set-out="s_water"></b></div><input type="range" data-set="s_water" min="5" max="50" value="10" data-unit="%">
+      <div class="small muted" style="margin-top:10px">Frostwarnung unter <b data-set-out="s_frost"></b></div><input type="range" data-set="s_frost" min="-5" max="8" value="1" data-unit=" °C">
+      <div class="small muted" style="margin-top:10px">Gas niedrig unter <b data-set-out="s_gas"></b></div><input type="range" data-set="s_gas" min="5" max="40" value="15" data-unit="%"></section>
+    <section class="card"><h2>Automatisierung</h2><div class="stack">
+      <button class="btn tgl on" data-local="1">Heizung aus bei schwacher Batterie <span class="sw"></span></button>
+      <button class="btn tgl on" data-local="1">Pumpe aus bei wenig Frischwasser <span class="sw"></span></button>
+      <button class="btn tgl on" data-local="1">Willkommenslicht beim Türöffnen <span class="sw"></span></button>
+      <button class="btn tgl on" data-local="1">Warnen, wenn beim Verriegeln ein Fenster offen ist <span class="sw"></span></button>
+      <button class="btn tgl" data-local="1">Kabine verriegeln, wenn ich weggehe (Handy) <span class="sw"></span></button></div></section>
     <section class="card"><h2>System</h2>
-      <div class="kv"><span>Host</span><span>Raspberry Pi 4 (simulated)</span><span>CPU / RAM</span><span>2 cores / 2 GB</span><span>MQTT broker</span><span class="pos">connected</span><span>W-Bus adapter</span><span class="muted">not connected</span></div>
-      <div class="small muted" style="margin:10px 0 4px">Units</div><div class="seg"><button class="btn on">Metric</button><button class="btn">Imperial</button></div></section>
+      <div class="kv"><span>Host</span><span>Raspberry Pi 4 (simuliert)</span><span>CPU / RAM</span><span>2 Kerne / 2 GB</span><span>MQTT-Broker</span><span class="pos">verbunden</span><span>W-Bus-Adapter</span><span class="muted">nicht verbunden</span></div>
+      <div class="small muted" style="margin:10px 0 4px">Einheiten</div><div class="seg"><button class="btn on">Metrisch</button><button class="btn">Imperial</button></div></section>
   </div>
 </section>
 
-<div id="rotate"><span style="flex:1">📱↻ Rotate the tablet to landscape for the full dashboard.</span><button class="btn" onclick="this.parentNode.classList.remove('show')">OK</button></div>
-<div id="hadlg" style="display:none"><div class="hacard"><h2>Connect to Home Assistant</h2>
-  <p class="small muted">Create a <b>long-lived access token</b> in HA (profile → Security → Long-lived access tokens). It is stored only in this browser.</p>
-  <label class="small muted">Home Assistant URL</label><input type="text" id="ha-url" placeholder="http://192.168.1.10:8333">
-  <label class="small muted" style="margin-top:10px">Access token</label><input type="text" id="ha-token" placeholder="eyJhbGciOi…">
+<div id="rotate"><span style="flex:1">📱↻ Tablet für das volle Dashboard ins Querformat drehen.</span><button class="btn" onclick="this.parentNode.classList.remove('show')">OK</button></div>
+<div id="hadlg" style="display:none"><div class="hacard"><h2>Mit Home Assistant verbinden</h2>
+  <p class="small muted">Erstelle in HA ein <b>langlebiges Zugriffstoken</b> (Profil → Sicherheit → Langlebige Zugriffstoken). Es wird nur in diesem Browser gespeichert.</p>
+  <label class="small muted">Home-Assistant-URL</label><input type="text" id="ha-url" placeholder="http://192.168.1.10:8333">
+  <label class="small muted" style="margin-top:10px">Zugriffstoken</label><input type="text" id="ha-token" placeholder="eyJhbGciOi…">
   <div id="ha-msg" class="small" style="margin:10px 0;min-height:18px"></div>
-  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="ha-demo">Use demo data</button><button class="btn on" id="ha-go">Connect</button></div></div></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="ha-demo">Demodaten nutzen</button><button class="btn on" id="ha-go">Verbinden</button></div></div></div>
 <div id="wcdlg" class="sheetwrap"><div class="sheet">
-  <div class="sheethead"><div><small>WC ROOM</small><b>Toilet</b></div><button class="btn" id="wc-close">Done</button></div>
+  <div class="sheethead"><div><small>WC-RAUM</small><b>Toilette</b></div><button class="btn" id="wc-close">Fertig</button></div>
   <div class="wcrows">
-    <div class="wcrow"><div><small>LINER LAST CHANGED</small><b data-bind="wcLiner"></b></div><button class="btn" data-wc="liner">Changed today</button></div>
-    <div class="wcrow"><div><small>SEALINGS SINCE LINER CHANGE</small><b data-bind="wcSeal"></b></div><button class="btn on" data-wc="seal">+ 1 sealing</button></div>
-    <div class="wcrow"><div><small>BATTERY LAST CHARGED</small><b data-bind="wcBatt"></b></div><button class="btn" data-wc="batt">Charged today</button></div>
+    <div class="wcrow"><div><small>BEUTEL ZULETZT GEWECHSELT</small><b data-bind="wcLiner"></b></div><button class="btn" data-wc="liner">Heute gewechselt</button></div>
+    <div class="wcrow"><div><small>VERSIEGELUNGEN SEIT BEUTELWECHSEL</small><b data-bind="wcSeal"></b></div><button class="btn on" data-wc="seal">+ 1 Versiegelung</button></div>
+    <div class="wcrow"><div><small>AKKU ZULETZT GELADEN</small><b data-bind="wcBatt"></b></div><button class="btn" data-wc="batt">Heute geladen</button></div>
   </div>
 </div></div>
 <div id="fandlg" class="sheetwrap"><div class="sheet">
-  <div class="sheethead"><div><small>WC ROOM</small><b>Superfan</b></div><button class="btn" id="fan-close">Done</button></div>
-  <div class="bigpct" id="fanPctTxt">Off</div>
+  <div class="sheethead"><div><small>WC-RAUM</small><b>Dachlüfter</b></div><button class="btn" id="fan-close">Fertig</button></div>
+  <div class="bigpct" id="fanPctTxt">Aus</div>
   <input type="range" id="fanPct" min="10" max="100" step="10" value="40">
-  <div class="rangelbl"><span>10 %</span><span>Speed</span><span>100 %</span></div>
-  <div class="seg wide" data-seg="fanMode"><button class="btn" data-v="off">Off</button><button class="btn" data-v="in">In</button><button class="btn" data-v="out">Out</button><button class="btn" data-v="auto">Auto</button></div>
-  <div class="small muted" style="margin-top:10px">In draws fresh air into the van, Out pushes stale air outside, Auto follows the temperature.</div>
+  <div class="rangelbl"><span>10 %</span><span>Drehzahl</span><span>100 %</span></div>
+  <div class="seg wide" data-seg="fanMode"><button class="btn" data-v="off">Aus</button><button class="btn" data-v="in">Zu</button><button class="btn" data-v="out">Ab</button><button class="btn" data-v="auto">Auto</button></div>
+  <div class="small muted" style="margin-top:10px">Zu saugt Frischluft ins Fahrzeug, Ab bläst verbrauchte Luft nach draußen, Auto folgt der Temperatur.</div>
 </div></div>
 <div id="toast"></div>
 <script>if(matchMedia("(orientation:portrait) and (max-width:900px)").matches)document.getElementById("rotate").classList.add("show")</script>

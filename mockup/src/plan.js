@@ -35,37 +35,37 @@ o += `<g id="glow-outside" style="opacity:0;pointer-events:none"><path d="M${X(o
 o += `<path d="${bodyPath}" fill="${W}.07)" stroke="${W}.4)" stroke-width="2.5"/><g clip-path="url(#clipBody)">`;
 
 // ---- rear: wardrobe / dressing room (warm tone like the manufacturer drawing)
-o += Z('<b>Dressing room / wardrobe</b><br>Full-width rear area', R(0.07, 0.07, 0.88, 1.91, 5, 'rgba(214,176,128,.34)', 'rgba(214,176,128,.55)') + R(0.12, 0.12, 0.26, 1.81, 6, 'rgba(214,176,128,.3)') + lab(0.68, 1.55, 'Wardrobe'));
+o += Z('<b>Ankleide / Kleiderschrank</b><br>Heckbereich über die ganze Breite', R(0.07, 0.07, 0.88, 1.91, 5, 'rgba(214,176,128,.34)', 'rgba(214,176,128,.55)') + R(0.12, 0.12, 0.26, 1.81, 6, 'rgba(214,176,128,.3)') + lab(0.68, 1.55, 'Schrank'));
 // shower + WC strip (white fixtures)
-o += Z('<b>Shower</b>', R(0.95, 0.07, 0.85, 0.93, 4, `${W}.1)`) + R(1.03, 0.15, 0.3, 0.3, 8, `${W}.55)`) + lab(1.37, 0.82, 'Shower'));
-o += Z('<b>Toilet</b><br>{{wc}}<br><i>tap to log liner, sealings, battery</i>', R(0.95, 1.0, 0.85, 0.98, 4, `${W}.08)`) + `<ellipse cx="${X(1.3)}" cy="${Y(1.73)}" rx="${L(0.17)}" ry="${L(0.13)}" fill="${W}.85)"/>` + R(1.03, 1.6, 0.2, 0.26, 8, `${W}.85)`) + R(1.52, 1.62, 0.24, 0.3, 8, `${W}.6)`) + lab(1.37, 1.15, 'WC'), 'data-act="wc"');
+o += Z('<b>Dusche</b>', R(0.95, 0.07, 0.85, 0.93, 4, `${W}.1)`) + R(1.03, 0.15, 0.3, 0.3, 8, `${W}.55)`) + lab(1.37, 0.82, 'Dusche'));
+o += Z('<b>Toilette</b><br>{{wc}}<br><i>Tippen: Beutel, Versiegelungen, Akku</i>', R(0.95, 1.0, 0.85, 0.98, 4, `${W}.08)`) + `<ellipse cx="${X(1.3)}" cy="${Y(1.73)}" rx="${L(0.17)}" ry="${L(0.13)}" fill="${W}.85)"/>` + R(1.03, 1.6, 0.2, 0.26, 8, `${W}.85)`) + R(1.52, 1.62, 0.24, 0.3, 8, `${W}.6)`) + lab(1.37, 1.15, 'WC'), 'data-act="wc"');
 // superfan in the WC room
-o += Z('<b>Roof superfan (WC room)</b><br>{{fan}}<br><i>tap to set speed and direction</i>', `<circle cx="${X(1.25)}" cy="${Y(1.2)}" r="34" fill="transparent"/><g transform="translate(${X(1.25)} ${Y(1.2)})"><circle r="${L(0.17)}" fill="rgba(10,8,30,.55)" stroke="${W}.3)"/><g id="fan" class="spin" style="opacity:.45">${[0, 72, 144, 216, 288].map(a => `<path d="M0 0 q${L(0.06)} ${L(-0.07)} ${L(0.14)} ${L(-0.04)} q${L(-0.06)} ${L(0.09)} ${L(-0.14)} ${L(0.04)}Z" fill="#9ec5ff" transform="rotate(${a})"/>`).join('')}</g></g>`, 'data-act="fan"');
+o += Z('<b>Dachlüfter (WC-Raum)</b><br>{{fan}}<br><i>Tippen: Drehzahl und Richtung</i>', `<circle cx="${X(1.25)}" cy="${Y(1.2)}" r="34" fill="transparent"/><g transform="translate(${X(1.25)} ${Y(1.2)})"><circle r="${L(0.17)}" fill="rgba(10,8,30,.55)" stroke="${W}.3)"/><g id="fan" class="spin" style="opacity:.45">${[0, 72, 144, 216, 288].map(a => `<path d="M0 0 q${L(0.06)} ${L(-0.07)} ${L(0.14)} ${L(-0.04)} q${L(-0.06)} ${L(0.09)} ${L(-0.14)} ${L(0.04)}Z" fill="#9ec5ff" transform="rotate(${a})"/>`).join('')}</g></g>`, 'data-act="fan"');
 
 // ---- kitchen (hob, sink) + fridge
-o += Z('<b>Kitchen</b><br>Hob off · water pump <b>{{pump}}</b>', R(1.9, 0.07, 1.47, 0.55, 6, `${W}.22)`)
-  + C(2.2, 0.35, 0.09, 'rgba(10,8,30,.7)', `stroke="${W}.5)"`) + C(2.5, 0.35, 0.09, 'rgba(10,8,30,.7)', `stroke="${W}.5)"`) + R(2.8, 0.17, 0.4, 0.36, 9, `${W}.45)`) + lab(2.62, 0.58, 'Kitchen'));
-o += Z('<b>Fridge</b><br>Compressor 12/230 V · 4.8 °C<br>Door closed', R(2.1, 1.55, 0.46, 0.43, 7, 'rgba(94,234,212,.22)', 'rgba(94,234,212,.7)') + lab(2.33, 1.8, 'Fridge'));
+o += Z('<b>Küche</b><br>Kochfeld aus · Wasserpumpe <b>{{pump}}</b>', R(1.9, 0.07, 1.47, 0.55, 6, `${W}.22)`)
+  + C(2.2, 0.35, 0.09, 'rgba(10,8,30,.7)', `stroke="${W}.5)"`) + C(2.5, 0.35, 0.09, 'rgba(10,8,30,.7)', `stroke="${W}.5)"`) + R(2.8, 0.17, 0.4, 0.36, 9, `${W}.45)`) + lab(2.62, 0.58, 'Küche'));
+o += Z('<b>Kühlschrank</b><br>Kompressor 12/230 V · 4,8 °C<br>Tür zu', R(2.1, 1.55, 0.46, 0.43, 7, 'rgba(94,234,212,.22)', 'rgba(94,234,212,.7)') + lab(2.33, 1.8, 'Kühlschr.'));
 // Webasto (assumed under the lounge bench)
-o += Z('<b>Webasto heater</b><br>{{web}}<br><i>location assumed</i>', R(3.9, 1.52, 0.42, 0.42, 7, `${W}.06)`, `${W}.35)`, 'stroke-dasharray="3 3"') + `<path id="flame" d="M${X(4.11)} ${Y(1.62)} q${L(0.07)} ${L(0.1)} 0 ${L(0.2)} q${L(-0.07)} ${L(-0.1)} 0 ${L(-0.2)}Z" fill="#ff9f43" opacity=".35"/>`);
+o += Z('<b>Webasto-Heizung</b><br>{{web}}<br><i>Einbauort angenommen</i>', R(3.9, 1.52, 0.42, 0.42, 7, `${W}.06)`, `${W}.35)`, 'stroke-dasharray="3 3"') + `<path id="flame" d="M${X(4.11)} ${Y(1.62)} q${L(0.07)} ${L(0.1)} 0 ${L(0.2)} q${L(-0.07)} ${L(-0.1)} 0 ${L(-0.2)}Z" fill="#ff9f43" opacity=".35"/>`);
 // door
-o += Z('<b>Habitation door</b>', `<rect x="${X(2.86)}" y="${Y(1.99)}" width="${L(0.46)}" height="${L(0.09)}" fill="rgba(10,8,30,.9)"/><path d="M${X(2.86)} ${Y(2.04)} A${L(0.46)} ${L(0.46)} 0 0 1 ${X(3.32)} ${Y(2.5)}" stroke="${W}.3)" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>`);
+o += Z('<b>Aufbautür</b>', `<rect x="${X(2.86)}" y="${Y(1.99)}" width="${L(0.46)}" height="${L(0.09)}" fill="rgba(10,8,30,.9)"/><path d="M${X(2.86)} ${Y(2.04)} A${L(0.46)} ${L(0.46)} 0 0 1 ${X(3.32)} ${Y(2.5)}" stroke="${W}.3)" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>`);
 
 // ---- lounge: benches + table (raisable) ; bed (hideaway, transverse)
-o += Z('<b>Lounge</b><br>Face-to-face dinette', R(3.43, 0.07, 2.07, 0.55, 12, `${W}.2)`) + R(3.78, 1.46, 1.72, 0.52, 12, `${W}.2)`) + lab(4.5, 0.4, 'Lounge'));
-o += `<g id="loungeBed" style="opacity:0;transition:opacity .4s">` + Z('<b>Lounge bed</b><br>Table lowered · 130 × 195 cm', R(3.8, 0.62, 1.65, 0.84, 10, 'rgba(120,140,255,.35)', 'rgba(150,170,255,.7)') + lab(4.62, 1.07, 'Lounge bed')) + `</g>`;
-o += `<g id="table" style="transition:transform .5s,opacity .5s;transform-box:fill-box;transform-origin:center">` + Z('<b>Table</b><br>{{table}}', R(4.45, 0.82, 1.0, 0.5, 12, `${W}.92)`) + C(5.05, 1.07, 0.05, '#c9733f')) + `</g>`;
-o += `<g id="bed" style="opacity:0;pointer-events:none;transition:opacity .5s">` + Z('<b>Hideaway bed</b><br>160 × 190 cm · across the van<br>Head at the left wall', R(3.6, 0.07, 1.6, 1.9, 16, 'rgba(120,140,255,.38)', 'rgba(150,170,255,.8)') + R(3.72, 0.13, 0.62, 0.38, 14, `${W}.92)`) + R(4.46, 0.13, 0.62, 0.38, 14, `${W}.92)`) + lab(4.4, 1.3, 'Bed 160 × 190')) + `</g>`;
+o += Z('<b>Sitzgruppe</b><br>Dinette, gegenüberliegende Bänke', R(3.43, 0.07, 2.07, 0.55, 12, `${W}.2)`) + R(3.78, 1.46, 1.72, 0.52, 12, `${W}.2)`) + lab(4.5, 0.4, 'Sitzgruppe'));
+o += `<g id="loungeBed" style="opacity:0;transition:opacity .4s">` + Z('<b>Sitzgruppen-Bett</b><br>Tisch abgesenkt · 130 × 195 cm', R(3.8, 0.62, 1.65, 0.84, 10, 'rgba(120,140,255,.35)', 'rgba(150,170,255,.7)') + lab(4.62, 1.07, 'Sitzbett')) + `</g>`;
+o += `<g id="table" style="transition:transform .5s,opacity .5s;transform-box:fill-box;transform-origin:center">` + Z('<b>Tisch</b><br>{{table}}', R(4.45, 0.82, 1.0, 0.5, 12, `${W}.92)`) + C(5.05, 1.07, 0.05, '#c9733f')) + `</g>`;
+o += `<g id="bed" style="opacity:0;pointer-events:none;transition:opacity .5s">` + Z('<b>Hubbett</b><br>160 × 190 cm · quer im Fahrzeug<br>Kopfende an der linken Wand', R(3.6, 0.07, 1.6, 1.9, 16, 'rgba(120,140,255,.38)', 'rgba(150,170,255,.8)') + R(3.72, 0.13, 0.62, 0.38, 14, `${W}.92)`) + R(4.46, 0.13, 0.62, 0.38, 14, `${W}.92)`) + lab(4.4, 1.3, 'Bett 160 × 190')) + `</g>`;
 
 // ---- cab
-o += Z('<b>Cab</b><br>Ford Transit · ignition off', `<path d="M${X(6.5)} ${Y(0.2)} Q${X(6.9)} ${Y(1.05)} ${X(6.5)} ${Y(1.9)}" stroke="${W}.22)" stroke-width="2.5" fill="none"/>`
+o += Z('<b>Fahrerhaus</b><br>Ford Transit · Zündung aus', `<path d="M${X(6.5)} ${Y(0.2)} Q${X(6.9)} ${Y(1.05)} ${X(6.5)} ${Y(1.9)}" stroke="${W}.22)" stroke-width="2.5" fill="none"/>`
   + R(5.62, 0.3, 0.42, 0.55, 14, 'rgba(10,8,30,.55)', `${W}.35)`) + R(5.62, 1.2, 0.42, 0.55, 14, 'rgba(10,8,30,.55)', `${W}.35)`) + C(6.38, 0.57, 0.16, 'none', `stroke="${W}.7)" stroke-width="2.5"`) + C(6.38, 0.57, 0.03, `${W}.7)`));
 
 // ---- window / door sensors (segments in the walls)
 const win = (id, x, w, y, label) => Z(`<b>${label}</b><br>{{s_${id}}}`, `<g data-sensor="${id}"><rect x="${X(x)}" y="${Y(y) - 14}" width="${L(w)}" height="28" fill="transparent"/><rect x="${X(x)}" y="${Y(y) - (y ? 2 : 0)}" width="${L(w)}" height="5" rx="2.5" class="wseg"/><circle cx="${X(x + w / 2)}" cy="${Y(y) + (y ? 0 : 2)}" r="6" class="wdot"/><path class="wflap" d="M${X(x + 0.05)} ${Y(y)} l${L(w * 0.4)} ${y ? 12 : -12}" stroke="#ffb84d" stroke-width="2.5" stroke-linecap="round" opacity="0"/></g>`);
-o += win('wKitchen', 2.2, 0.95, 0, 'Kitchen window') + win('wLoungeL', 3.7, 1.5, 0, 'Lounge window (left)') + win('wLoungeR', 4.2, 1.2, 2.05, 'Lounge window (right)');
-o += win('cabL', 5.65, 0.55, 0, 'Cab door (driver)') + win('cabR', 5.65, 0.55, 2.05, 'Cab door (passenger)') + win('door', 2.86, 0.46, 2.05, 'Habitation door sensor');
-o += Z('<b>WC roof fan lid</b><br>{{s_fanLid}}', `<g data-sensor="fanLid"><circle cx="${X(1.25)}" cy="${Y(1.2)}" r="${L(0.2)}" class="wring" stroke-width="2"/></g>`);
+o += win('wKitchen', 2.2, 0.95, 0, 'Küchenfenster') + win('wLoungeL', 3.7, 1.5, 0, 'Sitzgruppe Fenster (links)') + win('wLoungeR', 4.2, 1.2, 2.05, 'Sitzgruppe Fenster (rechts)');
+o += win('cabL', 5.65, 0.55, 0, 'Fahrertür') + win('cabR', 5.65, 0.55, 2.05, 'Beifahrertür') + win('door', 2.86, 0.46, 2.05, 'Aufbautür-Sensor');
+o += Z('<b>WC-Dachlüfter Klappe</b><br>{{s_fanLid}}', `<g data-sensor="fanLid"><circle cx="${X(1.25)}" cy="${Y(1.2)}" r="${L(0.2)}" class="wring" stroke-width="2"/></g>`);
 
 // ---- light glows + icons (per light)
 o += `<g style="mix-blend-mode:screen;pointer-events:none">` + LIGHTS.filter(l => !l.outside).map(l => `<circle data-glow="${l.id}" cx="${X(l.x)}" cy="${Y(l.y)}" r="${L(l.r)}" fill="url(#gl)" class="glowfill" style="opacity:0;transition:opacity .35s"/>`).join('') + `</g>`;
@@ -73,15 +73,15 @@ o += `<circle id="hglow" cx="${X(4.11)}" cy="${Y(1.73)}" r="${L(1.2)}" fill="url
 o += `</g>`; // clip end
 
 // light nodes (clickable): ring + dot, like the reference design
-o += LIGHTS.map(l => `<g class="zone lightico" data-light="${l.id}" data-tip="<b>${l.name}</b><br>{{l_${l.id}}}<br><i>tap to toggle</i>"><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="24" fill="transparent"/><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="11" class="lring"/><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="3.5" class="ldot" style="pointer-events:none"/></g>`).join('');
+o += LIGHTS.map(l => `<g class="zone lightico" data-light="${l.id}" data-tip="<b>${l.name}</b><br>{{l_${l.id}}}<br><i>Tippen zum Schalten</i>"><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="24" fill="transparent"/><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="11" class="lring"/><circle cx="${X(l.x)}" cy="${Y(l.y)}" r="3.5" class="ldot" style="pointer-events:none"/></g>`).join('');
 
 // ---- cab/door locks (padlock glyph) + shore power
 const padlock = (x, y) => `<g class="lockg" transform="translate(${X(x)} ${Y(y)})" style="pointer-events:none"><rect x="-6" y="-2" width="12" height="9" rx="2.5" class="lockbody"/><path class="shackle" d="M-3.6 -2 V-4.5 a3.6 3.6 0 0 1 7.2 0 V-2" fill="none" stroke-width="1.8" stroke-linecap="round"/></g>`;
-o += [['back', 3.09, 1.78, 'Back door'], ['cab', 5.95, 0.22, 'Cab doors'], ['cab', 5.95, 1.83, 'Cab doors']].map(([id, x, y, nm]) => `<g class="zone" data-act="lock" data-id="${id}" data-lk="${id}" data-tip="<b>${nm}</b><br>{{lock_${id}}}<br><i>tap to lock / unlock</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/>${padlock(x, y)}</g>`).join('');
-o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + pill(6.1, -0.22, 'Outside 17 °C', '#9ec5ff', 'chipExt');
-o += `<g id="shore" class="zone" data-act="shore" data-tip="<b>Shore power</b><br>{{shore}}<br><i>tap to simulate plug / unplug</i>"><g id="shorePlug"><rect x="${X(0.62) - 90}" y="${Y(-0.22) - 24}" width="180" height="48" fill="transparent"/>${pill(0.62, -0.22, 'Shore 230 V', '#46e0a0')}</g></g>`;
-o += `<g id="chipHeat" style="display:none">${pill(4.11, 1.35, 'Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, 'Fan on', '#9ec5ff')}</g>`;
-o += pill(2.33, 1.38, '4.8 °C', '#46e0a0', 'chipFridge') + pill(6.1, 1.05, '23 °C', '#46e0a0', 'chipCab') + `<g id="chipLounge">${pill(4.8, 1.17, '21.4 °C', '#46e0a0', 'pillLounge')}</g>`;
+o += [['back', 3.09, 1.78, 'Hecktür'], ['cab', 5.95, 0.22, 'Fahrerhaustüren'], ['cab', 5.95, 1.83, 'Fahrerhaustüren']].map(([id, x, y, nm]) => `<g class="zone" data-act="lock" data-id="${id}" data-lk="${id}" data-tip="<b>${nm}</b><br>{{lock_${id}}}<br><i>Tippen: ver-/entriegeln</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/>${padlock(x, y)}</g>`).join('');
+o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + pill(6.1, -0.22, 'Außen 17 °C', '#9ec5ff', 'chipExt');
+o += `<g id="shore" class="zone" data-act="shore" data-tip="<b>Landstrom</b><br>{{shore}}<br><i>Tippen: Stecker simulieren</i>"><g id="shorePlug"><rect x="${X(0.62) - 90}" y="${Y(-0.22) - 24}" width="180" height="48" fill="transparent"/>${pill(0.62, -0.22, 'Landstrom 230 V', '#46e0a0')}</g></g>`;
+o += `<g id="chipHeat" style="display:none">${pill(4.11, 1.35, 'Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, 'Lüfter an', '#9ec5ff')}</g>`;
+o += pill(2.33, 1.38, '4,8 °C', '#46e0a0', 'chipFridge') + pill(6.1, 1.05, '23 °C', '#46e0a0', 'chipCab') + `<g id="chipLounge">${pill(4.8, 1.17, '21,4 °C', '#46e0a0', 'pillLounge')}</g>`;
 
 // ---- under-floor strip
 function cap(x0, x1, pct, col, label, tip, id) {
@@ -89,9 +89,9 @@ function cap(x0, x1, pct, col, label, tip, id) {
   return Z(tip, `<rect x="${px}" y="${py}" width="${w}" height="${h}" rx="14" fill="${W}.06)" stroke="${W}.16)"/><rect x="${px + 2}" y="${py + 2}" width="${Math.max(6, (w - 4) * pct / 100)}" height="${h - 4}" rx="12" fill="${col}" opacity=".8"/>`
     + `<text x="${px + w / 2}" y="${py + 19}" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">${label} ${pct}%</text>`, id ? `id="${id}"` : '');
 }
-o += T(0.07, 2.4, 'UNDER FLOOR', 10.5, 'rgba(255,255,255,.4)', 'start', 'letter-spacing="2" font-weight="600"');
-o += cap(1.9, 3.05, 68, '#3d8bff', 'Fresh', '<b>Fresh water</b><br>95 L of 140 L (68%)', 'capFresh') + cap(3.15, 4.3, 34, '#8b8fa8', 'Grey', '<b>Grey water</b><br>48 L of 140 L (34%)', 'capGrey')
-  + cap(4.4, 5.05, 52, '#ff9f43', 'Gas', '<b>Gas bottle</b><br>11 kg · 52% · ~5.7 kg', 'capGas') + cap(5.15, 5.95, 87, '#34d399', 'Batt', '<b>House battery</b><br>87% · 13.1 V · +6.2 A', 'capBatt');
+o += T(0.07, 2.4, 'UNTERFLUR', 10.5, 'rgba(255,255,255,.4)', 'start', 'letter-spacing="2" font-weight="600"');
+o += cap(1.9, 3.05, 68, '#3d8bff', 'Frisch', '<b>Frischwasser</b><br>95 L von 140 L (68%)', 'capFresh') + cap(3.15, 4.3, 34, '#8b8fa8', 'Grau', '<b>Grauwasser</b><br>48 L von 140 L (34%)', 'capGrey')
+  + cap(4.4, 5.05, 52, '#ff9f43', 'Gas', '<b>Gasflasche</b><br>11 kg · 52% · ca. 5,7 kg', 'capGas') + cap(5.15, 5.95, 87, '#34d399', 'Akku', '<b>Aufbaubatterie</b><br>87% · 13,1 V · +6,2 A', 'capBatt');
 svg.innerHTML = o;
 
 /* ---------- hover tips + clicks ---------- */
@@ -112,7 +112,7 @@ svg.addEventListener('pointerup', e => {   // touch / pen: tap shows the tip bri
   if (!z) { tipEl.style.opacity = 0; return; }
   setTimeout(() => showTip(z, e), 30); tipT = setTimeout(() => tipEl.style.opacity = 0, 2600);
 });
-const handlers = {}; const vals = { wc: '', fan: 'Off', web: 'Off', pump: 'off', table: 'Raised', lock_back: 'Locked', lock_cab: 'Locked', shore: 'Connected · 230 V · 3.1 A' };
+const handlers = {}; const vals = { wc: '', fan: 'Aus', web: 'Aus', pump: 'aus', table: 'Oben', lock_back: 'Verriegelt', lock_cab: 'Verriegelt', shore: 'Verbunden · 230 V · 3,1 A' };
 svg.addEventListener('click', e => {
   const l = e.target.closest('[data-light]'); if (l) return handlers.light?.(l.dataset.light);
   const a = e.target.closest('[data-act]'); if (a) return handlers[a.dataset.act]?.(a.dataset.id);
@@ -141,23 +141,23 @@ export const api = {
       else { g.style.opacity = a; }
       // tint via filter-free approach: swap gradient per light
       const ring = $(`[data-light="${l.id}"] .lring`); const dot = ring.nextElementSibling; ring.style.fill = on ? st.color : ''; ring.style.stroke = on ? st.color : ''; ring.style.filter = on ? `drop-shadow(0 0 6px ${st.color})` : 'none'; dot.style.fill = on ? '#3a2a10' : '';
-      vals['l_' + l.id] = on ? `on · ${st.level}%` : 'off';
+      vals['l_' + l.id] = on ? `an · ${st.level}%` : 'aus';
       if (on) tint(l, st.color);
     });
   },
-  setFan(speed) { const f = $('#fan'); f.style.opacity = speed ? 1 : 0.45; f.style.animationDuration = speed ? (2.2 - speed * 0.19).toFixed(2) + 's' : '0s'; f.style.animationPlayState = speed ? 'running' : 'paused'; $('#chipFan').style.display = speed ? '' : 'none'; vals.fan = speed ? 'Running · ' + speed * 10 + ' %' : 'Off'; },
+  setFan(speed) { const f = $('#fan'); f.style.opacity = speed ? 1 : 0.45; f.style.animationDuration = speed ? (2.2 - speed * 0.19).toFixed(2) + 's' : '0s'; f.style.animationPlayState = speed ? 'running' : 'paused'; $('#chipFan').style.display = speed ? '' : 'none'; vals.fan = speed ? 'Läuft · ' + speed * 10 + ' %' : 'Aus'; },
   setHeater(on, label) { $('#hglow').style.opacity = on ? 0.5 : 0; $('#flame').setAttribute('opacity', on ? 1 : 0.25); $('#chipHeat').style.display = on ? '' : 'none'; vals.web = label; },
-  setPump(on) { $('#capFresh').classList.toggle('pulse', on); vals.pump = on ? 'on' : 'off'; },
+  setPump(on) { $('#capFresh').classList.toggle('pulse', on); vals.pump = on ? 'an' : 'aus'; },
   setSensors(m) { // id -> {open, text}
     Object.entries(m).forEach(([id, v]) => { $$(`[data-sensor="${id}"]`).forEach(g => g.classList.toggle('open', v.open)); vals['s_' + id] = v.text; const f = $(`[data-sensor="${id}"] .wflap`); if (f) f.style.opacity = v.open ? 1 : 0; });
   },
   setLocked(m) {   // {cab: bool, back: bool}
-    Object.entries(m).forEach(([id, on]) => { $$(`[data-lk="${id}"]`).forEach(g => { $('.shackle', g).setAttribute('d', on ? 'M-3.6 -2 V-4.5 a3.6 3.6 0 0 1 7.2 0 V-2' : 'M-3.6 -2 V-4.5 a3.6 3.6 0 0 1 7.2 0 V-5.5'); g.classList.toggle('unlocked', !on); }); vals['lock_' + id] = on ? 'Locked' : 'UNLOCKED'; });
+    Object.entries(m).forEach(([id, on]) => { $$(`[data-lk="${id}"]`).forEach(g => { $('.shackle', g).setAttribute('d', on ? 'M-3.6 -2 V-4.5 a3.6 3.6 0 0 1 7.2 0 V-2' : 'M-3.6 -2 V-4.5 a3.6 3.6 0 0 1 7.2 0 V-5.5'); g.classList.toggle('unlocked', !on); }); vals['lock_' + id] = on ? 'Verriegelt' : 'ENTRIEGELT'; });
   },
 
-  setShore(on) { $('#shorePlug').style.opacity = on ? 1 : 0.35; setPill($('#shorePlug .pill-svg'), on ? 'Shore 230 V' : 'Unplugged'); $('#shorePlug .pill-svg rect').setAttribute('stroke', on ? '#46e0a0' : '#8b8fa8'); vals.shore = on ? 'Connected · 230 V · 3.1 A' : 'Not connected'; },
+  setShore(on) { $('#shorePlug').style.opacity = on ? 1 : 0.35; setPill($('#shorePlug .pill-svg'), on ? 'Landstrom 230 V' : 'Getrennt'); $('#shorePlug .pill-svg rect').setAttribute('stroke', on ? '#46e0a0' : '#8b8fa8'); vals.shore = on ? 'Verbunden · 230 V · 3,1 A' : 'Nicht verbunden'; },
   setBed(down) { $('#bed').style.opacity = down ? 1 : 0; $('#chipLounge').style.opacity = down ? 0 : 1; },
-  setTable(down, bedDown) { $('#table').style.transform = down ? 'scale(.82)' : 'none'; $('#table').style.opacity = down || bedDown ? 0.25 : 1; vals.table = down ? 'Lowered (lounge bed)' : 'Raised'; $('#loungeBed').style.opacity = down && !bedDown ? 1 : 0; },
+  setTable(down, bedDown) { $('#table').style.transform = down ? 'scale(.82)' : 'none'; $('#table').style.opacity = down || bedDown ? 0.25 : 1; vals.table = down ? 'Abgesenkt (Sitzbett)' : 'Oben'; $('#loungeBed').style.opacity = down && !bedDown ? 1 : 0; },
 };
 // per-light colour: use a dedicated gradient per glow
 const gcache = {};

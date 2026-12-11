@@ -38,7 +38,7 @@ async function radar() {
     const f = j.radar.past[j.radar.past.length - 1];
     radarLayer = L.tileLayer(`${j.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`, { pane: 'radar', opacity: .7, maxNativeZoom: 7, maxZoom: 18, attribution: 'Radar: <a href="https://www.rainviewer.com">RainViewer</a>' });
     if (radarOn) radarLayer.addTo(map);
-  } catch (e) { note('OpenStreetMap · radar unavailable'); }
+  } catch (e) { note('OpenStreetMap · Radar nicht verfügbar'); }
 }
 async function route(name) {
   note('searching…');
@@ -51,9 +51,9 @@ async function route(name) {
   grp.next.clearLayers();
   L.polyline(r.line, { color: '#ffd166', weight: 5, dashArray: '10 8' }).addTo(grp.next);
   L.marker(dest, { icon: L.divIcon({ className: '', html: '<div class="mk" style="background:#ffd166"></div>', iconSize: [14, 14] }) }).bindTooltip(label).addTo(grp.next);
-  const kv = $('#routekv'); const km = r.km ? Math.round(r.km) + ' km' : 'n/a (offline)', t = r.min ? Math.floor(r.min / 60) + ' h ' + String(Math.round(r.min % 60)).padStart(2, '0') : 'n/a';
-  kv.innerHTML = `<span>Distance</span><span>${km}</span><span>Drive time</span><span>${t}</span><span>Diesel needed?</span><span>${r.km && r.km > 480 ? 'Yes, refuel on route' : 'No (range 520 km)'}</span>`;
-  setMode('next', true); map.fitBounds(L.latLngBounds(r.line).pad(0.15)); note('OpenStreetMap · live rain radar');
+  const kv = $('#routekv'); const km = r.km ? Math.round(r.km) + ' km' : 'k. A. (offline)', t = r.min ? Math.floor(r.min / 60) + ' Std ' + String(Math.round(r.min % 60)).padStart(2, '0') : 'k. A.';
+  kv.innerHTML = `<span>Entfernung</span><span>${km}</span><span>Fahrzeit</span><span>${t}</span><span>Diesel nötig?</span><span>${r.km && r.km > 480 ? 'Ja, unterwegs tanken' : 'Nein (Reichweite 520 km)'}</span>`;
+  setMode('next', true); map.fitBounds(L.latLngBounds(r.line).pad(0.15)); note('OpenStreetMap · Live-Regenradar');
 }
 async function dodge() {
   const h = +$('#drive').value, dry = [CAMPER[0] - 0.2 * h, CAMPER[1] + 0.28 * h];
@@ -61,7 +61,7 @@ async function dodge() {
   L.circle(CAMPER, { radius: h * 70000, color: '#4aa8ff', weight: 1, fillOpacity: .05, dashArray: '4 6' }).addTo(grp.rain);
   const r = await osrm([CAMPER, dry]);
   L.polyline(r.line, { color: '#6ddf8a', weight: 5, dashArray: '10 8' }).addTo(grp.rain);
-  L.marker(dry, { icon: L.divIcon({ className: '', html: '<div class="mk" style="background:#6ddf8a"></div>', iconSize: [14, 14] }) }).bindTooltip('Dry spot (sample position, radar analysis comes later)').addTo(grp.rain);
+  L.marker(dry, { icon: L.divIcon({ className: '', html: '<div class="mk" style="background:#6ddf8a"></div>', iconSize: [14, 14] }) }).bindTooltip('Trockener Ort (Beispielposition, Radar-Analyse folgt)').addTo(grp.rain);
   setMode('rain', true); map.fitBounds(L.latLngBounds([CAMPER, dry]).pad(0.5));
 }
 function setMode(m, only) {
@@ -87,6 +87,6 @@ export function initMap() {
   $('#setdest').onclick = () => route($('#dest').value);
   $('#dest').addEventListener('keydown', e => { if (e.key === 'Enter') route($('#dest').value); });
   $('#runbtn').onclick = dodge;
-  $('#drive').oninput = e => $('#dv').textContent = e.target.value + ' h';
+  $('#drive').oninput = e => $('#dv').textContent = e.target.value + ' Std';
   setTimeout(() => map.invalidateSize(), 100);
 }

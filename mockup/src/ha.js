@@ -29,14 +29,14 @@ export const ha = {
     return new Promise((resolve, reject) => {
       let ws, opened = false, settled = false;
       const fail = m => { if (!settled) { settled = true; reject(new Error(m)); } };
-      try { ws = new WebSocket(base.replace(/^http/, 'ws') + '/api/websocket'); } catch (e) { this._status('error', 'Bad URL'); return fail('Bad URL'); }
+      try { ws = new WebSocket(base.replace(/^http/, 'ws') + '/api/websocket'); } catch (e) { this._status('error', 'Ungültige URL'); return fail('Ungültige URL'); }
       this._ws = ws; this._conf = { url: base, token };
-      ws.onerror = () => { if (!opened) { this._status('error', 'Cannot reach ' + base); fail('Cannot reach ' + base + ' (URL, port, CORS or http/https mix?)'); } };
+      ws.onerror = () => { if (!opened) { this._status('error', 'Nicht erreichbar: ' + base); fail('Nicht erreichbar: ' + base + ' (URL, Port, CORS oder http/https-Mix?)'); } };
       ws.onclose = () => { if (!opened) return; this._status('connecting', 'reconnecting'); this._retry = setTimeout(() => this.connect(base, token).catch(() => { }), 5000); };
       ws.onmessage = async ev => {
         const m = JSON.parse(ev.data);
         if (m.type === 'auth_required') ws.send(JSON.stringify({ type: 'auth', access_token: token }));
-        else if (m.type === 'auth_invalid') { this._status('error', 'Token rejected'); fail('Token rejected by Home Assistant'); ws.onclose = null; ws.close(); }
+        else if (m.type === 'auth_invalid') { this._status('error', 'Token abgelehnt'); fail('Token wurde von Home Assistant abgelehnt'); ws.onclose = null; ws.close(); }
         else if (m.type === 'auth_ok') {
           opened = true;
           try { await this._init(); this.save({ url: base, token }); this._status('live'); if (!settled) { settled = true; resolve(); } this._notify(); }
