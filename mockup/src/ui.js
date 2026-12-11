@@ -285,15 +285,15 @@ function render() {
     { name: 'Solar', color: '#ffd166', xs: dp.xs, data: dp.solar, fill: true, u: ' W' }, { name: 'Lichtmaschine', color: '#6ddf8a', xs: dp.xs, data: dp.alt, fill: true, u: ' W' },
     { name: 'Verbrauch', color: '#ef6a5b', xs: dp.xs, data: neg, w: 2, u: ' W' }, { name: 'Solar-Prognose', color: '#ffd166', xs: dp.xs, data: dp.fcst, dash: true, u: ' W' },
   ];
-  legend($('#lg-power'), ps); chart($('#ch-power'), { series: ps, days: dp.days, unit: ' W', yMax: 500, height: 280 });
+  legend($('#lg-power'), ps); chart($('#ch-power'), { series: ps, days: dp.days, unit: ' W', yMax: 500, height: 230 });
   const dsc = get(ranges.soc);
-  chart($('#ch-soc'), { series: [{ name: 'Batterie', color: '#6ddf8a', xs: dsc.xs, data: dsc.soc, fill: true, u: ' %', dec: 0 }], days: dsc.days, unit: '%', yMax: 100, height: 200 });
+  chart($('#ch-soc'), { series: [{ name: 'Batterie', color: '#6ddf8a', xs: dsc.xs, data: dsc.soc, fill: true, u: ' %', dec: 0 }], days: dsc.days, unit: '%', yMax: 100, height: 130 });
   const dw = get(ranges.water), ws = [{ name: 'Frisch', color: '#4aa8ff', xs: dw.xs, data: dw.fresh, fill: true, u: ' %' }, { name: 'Grau', color: '#9aa5b1', xs: dw.xs, data: dw.grey, fill: true, u: ' %' }];
-  legend($('#lg-water'), ws); chart($('#ch-water'), { series: ws, days: dw.days, unit: '%', yMax: 100, height: 240 });
+  legend($('#lg-water'), ws); chart($('#ch-water'), { series: ws, days: dw.days, unit: '%', yMax: 100, height: 135 });
   const dc = get(ranges.climate), cs = [
     { name: 'Innen', color: '#3fb6a8', xs: dc.xs, data: dc.int, dec: 1, u: ' °C', fill: true }, { name: 'Außen', color: '#8fb4e6', xs: dc.xs, data: dc.ext, dec: 1, u: ' °C' },
     { name: 'Kühlschrank', color: '#c9a0ff', xs: dc.xs, data: dc.fridge, dec: 1, u: ' °C' }, { name: 'Heizung Ziel', color: '#ff9f43', xs: dc.xs, data: dc.set, dash: true, dec: 0, u: ' °C' }];
-  legend($('#lg-climate'), cs); chart($('#ch-climate'), { series: cs, days: dc.days, unit: '°', yMax: 30, yMin: 0, height: 240 });
+  legend($('#lg-climate'), cs); chart($('#ch-climate'), { series: cs, days: dc.days, unit: '°', yMax: 30, yMin: 0, height: 145 });
   const d1 = get('24h'); chart($('#spark'), { series: [{ name: 'Solar', color: '#ffd166', xs: d1.xs, data: d1.solar, fill: true, u: ' W' }, { name: 'Verbrauch', color: '#ef6a5b', xs: d1.xs, data: d1.cons, u: ' W' }], days: 1, unit: '', yMax: 400, height: 110 });
 }
 $$('.rng').forEach(g => $$('button', g).forEach(b => b.onclick = () => { ranges[g.dataset.range] = b.dataset.r; $$('button', g).forEach(x => x.classList.toggle('on', x === b)); render(); }));

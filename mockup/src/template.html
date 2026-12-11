@@ -237,6 +237,31 @@
   .bubdot{fill:#46e0a0;filter:drop-shadow(0 0 5px currentColor);transition:transform .5s,fill .3s} .bubdot.warn{fill:#ffb84d} .bubdot.bad{fill:#ff6b6b}
   .levelbig{display:flex;gap:20px;align-items:center} .levelbig .kv{font-size:15px} .lvladvice{background:rgba(255,255,255,.07);border-color:var(--line);color:var(--text);font-size:14px}
   .callout{background:rgba(255,184,77,.1);border-color:rgba(255,184,77,.5);color:#ffd9a0}
+
+  /* ===== kein Scrollen auf großen Tablets (Querformat) ===== */
+  @media (min-width:900px){
+    #tab-cabin.on,#tab-power.on,#tab-water.on,#tab-climate.on,#tab-trips.on,#tab-settings.on{height:100%;overflow:hidden;padding:10px 20px 12px;display:flex;flex-direction:column;gap:10px}
+    .tab.on > .card{margin-top:0!important}
+    .tab.on .card{padding:11px 14px;border-radius:18px} .tab.on .card h2{margin-bottom:6px}
+    .tab.on .lrow{min-height:36px;padding:2px 0} .tab.on .srow,.tab.on .valve{min-height:32px;padding:2px 0} .tab.on .tile{padding:7px 12px} .tab.on .tile b{font-size:20px}
+    #tab-cabin > .grid{flex:1;min-height:0;grid-template-columns:1.2fr 1fr .8fr!important}
+    #tab-cabin .scenes{margin-bottom:6px!important} #tab-cabin .scene{min-height:40px}
+    #seclist{display:grid;grid-template-columns:1fr 1fr;column-gap:14px} #seclist .srow{font-size:12.5px}
+    #tab-cabin .levelbig{flex-direction:column;align-items:flex-start;gap:10px} #tab-cabin .bub.big{width:130px;height:130px}
+    #tab-power .g4{grid-template-columns:repeat(4,1fr)!important;margin-bottom:0!important}
+    #tab-power > .grid:not(.g4){flex:1;min-height:0;grid-template-columns:2fr 1fr!important;align-items:start}
+    #tab-water > .grid{grid-template-columns:1fr 1fr 1fr!important;align-items:start}
+    #tab-water .tank{flex-direction:column;align-items:center;gap:6px;text-align:center} #tab-water .tankbox{width:46px;height:84px} #tab-water .tank b{font-size:18px!important}
+    #tab-water .wcrow{padding:8px 12px} #tab-water .wcrow b{font-size:16px}
+    #tab-climate .stepper button{width:46px;height:46px} #tab-climate .stepper .big{font-size:34px}
+    #tab-trips > .grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+    #tab-trips > .grid > .card{display:flex;flex-direction:column;min-height:0} #tab-trips #map{flex:1;height:auto;min-height:0}
+    #tab-trips .col{min-height:0} #tab-trips td,#tab-trips th{padding:4px 6px} #tab-trips .col .card{padding:10px 14px} #tab-trips input[type=text]{padding:8px 10px}
+    #tab-cabin .lrow{grid-template-columns:128px 62px 1fr 36px;gap:8px} #tab-cabin .lrow .btn{min-height:30px;padding:2px 8px} #tab-cabin .lrow span:first-child{font-size:13px;line-height:1.15}
+    #tab-cabin .seg button{min-height:36px;padding:5px 10px;white-space:nowrap;font-size:12.5px} #tab-cabin .two .btn.tgl{font-size:12px;padding:6px 10px;min-height:42px} #tab-cabin .card h2 .btn{padding:3px 10px;min-height:30px;font-size:12px;white-space:nowrap}
+    #tab-cabin .levelbig .kv{font-size:13px} #tab-cabin .lvladvice{font-size:12.5px;padding:8px 10px}
+    #tab-water .wcrow .btn,#tab-water .valve .btn{padding:4px 10px;min-height:34px;font-size:12px;white-space:nowrap} #tab-water .wcrow small{font-size:8.5px;letter-spacing:1px} #tab-water .valve{font-size:13px} #tab-water .stack .btn{min-height:40px}
+  }
 </style>
 </head>
 <body>
@@ -311,17 +336,19 @@
       <section class="card"><h2>Möbel</h2>
         <div class="kv" style="align-items:center;gap:10px"><span>Hubbett</span><div class="seg" data-seg="bed"><button class="btn" data-v="up">▲ Heben</button><button class="btn" data-v="down">▼ Senken</button></div>
           <span>Tisch</span><div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Heben</button><button class="btn" data-v="down">▼ Senken</button></div></div>
-        <div class="small muted" style="margin-top:8px">Wird der Tisch abgesenkt, wird die Sitzgruppe zum Bett (130 × 195 cm). Das Hubbett (160 × 190 cm) senkt sich quer im Fahrzeug ab, Kopfende an der linken Wand.</div></section>
+</section>
       <section class="card"><h2>Sicherheit <span><button class="btn" data-tgl="locked">Alle ver-/entriegeln</button></span></h2>
         <div class="two" style="margin-bottom:10px"><button class="btn tgl" data-tgl="lockBack">🚪 Hecktür-Schloss<span class="sw"></span></button><button class="btn tgl" data-tgl="lockCab">🚘 Fahrerhaus-Schloss<span class="sw"></span></button></div>
         <div id="seclist"></div>
         <div id="secwarn" class="callout" style="display:none;margin-top:8px"></div>
-        <div class="small muted" style="margin-top:8px">Sensor antippen, um Öffnen/Schließen zu simulieren.</div></section>
+</section>
+    </div>
+    <div class="col">
       <section class="card"><h2>Ausrichtung <span class="muted" data-bind="tiltState"></span></h2>
         <div class="levelbig"><div class="bub big"><svg class="bubsvg" viewBox="-50 -50 100 100"><circle r="46" class="bubring"/><circle r="30" class="bubring thin"/><circle r="14" class="bubring thin"/><line x1="-46" x2="46" class="bubcross"/><line y1="-46" y2="46" class="bubcross"/><circle class="bubdot" r="9"/></svg></div>
           <div><div class="kv"><span>Nicken (Front)</span><b data-bind="tiltPitch"></b><span>Rollen (Seite)</span><b data-bind="tiltRoll"></b></div>
           <div class="callout lvladvice" data-bind="tiltAdvice" style="margin-top:10px"></div>
-          <div class="small muted" style="margin-top:8px">Sensor im Boden. Keilhöhen gehen von 3,75 m Radstand und 1,75 m Spurweite aus. Unter 1° anstreben, wegen Kühlschrank und Abläufen.</div></div></div></section>
+</div></div></section>
       
     </div>
   </div>
@@ -335,8 +362,10 @@
     <div class="tile"><span>Voll in</span><b data-bind="fullIn"></b></div>
   </div>
   <div class="grid" style="grid-template-columns:2fr 1fr">
-    <section class="card"><h2>Leistung im Zeitverlauf <span class="rng" data-range="power"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2>
+    <div class="col"><section class="card"><h2>Leistung im Zeitverlauf <span class="rng" data-range="power"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2>
       <div class="legend" id="lg-power"></div><div class="chart" id="ch-power"></div></section>
+  <section class="card"><h2>Ladezustand der Batterie <span class="rng" data-range="soc"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2><div class="chart" id="ch-soc"></div></section>
+    </div>
     <section class="card"><h2>Ladequellen</h2>
       <div class="kv"><span>☀ Solar-MPPT (3 × 100 W)</span><span class="pos" data-bind="solarW"></span><span>🚗 Lichtmaschine (B2B 30 A)</span><span class="muted">Leerlauf</span><span>🔌 Landstrom-Lader</span><span data-bind="shoreRow"></span></div>
       <h2 style="margin-top:12px">Wer braucht den Strom</h2>
@@ -348,7 +377,6 @@
       <div class="cons"><span>Wasserpumpe</span><div class="bar"><i id="pw-pump" style="width:0%;background:#4aa8ff"></i></div><span id="pw-pump-w">0 W</span></div>
     </section>
   </div>
-  <section class="card" style="margin-top:12px"><h2>Ladezustand der Batterie <span class="rng" data-range="soc"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2><div class="chart" id="ch-soc"></div></section>
 </section>
 
 <section class="tab" id="tab-water">
@@ -392,12 +420,6 @@
     <section class="card"><h2>Jetzt</h2>
       <div class="kv"><span>Innen</span><b>21,4 °C</b><span>Außen</span><b>17,2 °C</b><span>Kühlschrank</span><b>4,8 °C</b><span>Luftfeuchte</span><b>58%</b></div></section>
   </div>
-  <section class="card" style="margin-top:12px"><h2>Webasto über W-Bus: was Home Assistant lesen und schreiben könnte</h2>
-    <div class="grid g2">
-      <div><b>Lesen (alle paar Sekunden abfragen)</b><ul class="small muted" style="margin:6px 0 0 16px;padding:0;line-height:1.7"><li>Betriebszustand (aus, Start, Heizen, Nachlauf, Lüften, Störsperre)</li><li>Heizungs-Temperatursensor und Versorgungsspannung</li><li>Status von Gebläse, Dosierpumpe und Glühstift, aktuelle Leistungsstufe</li><li>Betriebsstunden, Anzahl Starts, Kraftstoffverbrauch</li><li>Fehlercodes (und Zurücksetzen)</li></ul></div>
-      <div><b>Schreiben</b><ul class="small muted" style="margin:6px 0 0 16px;padding:0;line-height:1.7"><li>Heizung starten (mit Laufzeit) und stoppen</li><li>Zieltemperatur setzen (beim Air Top Evo als funktionierend gemeldet)</li><li>Lüftungsmodus (nur Gebläse)</li><li>Keep-alive: Der Bus braucht im Betrieb etwa alle 10 s einen Befehl</li></ul></div></div>
-    <div class="callout" style="margin-top:10px">Basiert auf Reverse-Engineering der Community (W-Bus, 2400 Baud 8E1, über K-Line-Adapter oder ESP32). Keine offizielle Webasto-Spezifikation, die Telegramme unterscheiden sich je nach Modell und müssen an der eigenen Heizung geprüft werden. Welches Modell hast du genau?</div>
-  </section>
   <section class="card" style="margin-top:12px"><h2>Temperaturen <span class="rng" data-range="climate"><button class="btn on" data-r="24h">24 Std</button><button class="btn" data-r="7d">7 Tage</button></span></h2><div class="legend" id="lg-climate"></div><div class="chart" id="ch-climate"></div></section>
 </section>
 
