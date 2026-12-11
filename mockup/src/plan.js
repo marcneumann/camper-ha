@@ -78,19 +78,19 @@ o += LIGHTS.map(l => `<g class="zone lightico" data-light="${l.id}" data-tip="<b
 // ---- cab/door locks (padlock glyph) + shore power
 const padlock = (x, y) => `<g class="lockg" transform="translate(${X(x)} ${Y(y)})" style="pointer-events:none"><rect x="-6" y="-2" width="12" height="9" rx="2.5" class="lockbody"/><path class="shackle" d="M-3.6 -2 V-4.5 a3.6 3.6 0 0 1 7.2 0 V-2" fill="none" stroke-width="1.8" stroke-linecap="round"/></g>`;
 o += [['back', 3.09, 1.78, 'Hecktür'], ['cab', 5.95, 0.22, 'Fahrerhaustüren'], ['cab', 5.95, 1.83, 'Fahrerhaustüren']].map(([id, x, y, nm]) => `<g class="zone" data-act="lock" data-id="${id}" data-lk="${id}" data-tip="<b>${nm}</b><br>{{lock_${id}}}<br><i>Tippen: ver-/entriegeln</i>"><circle cx="${X(x)}" cy="${Y(y)}" r="24" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="15" class="lockring"/>${padlock(x, y)}</g>`).join('');
-o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + pill(-0.65, 0.7, 'Außen 17 °C', '#9ec5ff', 'chipExt');
+o += pill(3.3, -0.22, 'Solar 312 W', '#ffd166', 'chipSolar') + `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Außentemperatur</b><br><i>Tippen: Klima</i>">${pill(-0.65, 0.7, 'Außen 17 °C', '#9ec5ff', 'chipExt')}</g>`;
 o += `<g id="shore" class="zone" data-act="shore" data-tip="<b>Landstrom</b><br>{{shore}}<br><i>Tippen: Stecker simulieren</i>"><g id="shorePlug"><rect x="${X(0.62) - 90}" y="${Y(-0.22) - 24}" width="180" height="48" fill="transparent"/>${pill(0.62, -0.22, 'Landstrom 230 V', '#46e0a0')}</g></g>`;
 o += `<g id="chipHeat" style="display:none">${pill(4.11, 1.35, 'Webasto → 21 °C', '#ff9f43', 'pillHeat')}</g><g id="chipFan" style="display:none">${pill(1.25, 0.95, 'Lüfter an', '#9ec5ff')}</g>`;
-o += pill(-0.65, 1.15, 'Innen 21,4 °C', '#46e0a0', 'pillLounge');
+o += `<g class="zone" data-act="goto" data-id="climate" data-tip="<b>Innentemperatur</b><br><i>Tippen: Klima</i>">${pill(-0.65, 1.15, 'Innen 21,4 °C', '#46e0a0', 'pillLounge')}</g>`;
 
 // ---- under-floor strip
 function cap(x0, x1, pct, col, label, tip, id) {
   const w = L(x1 - x0), px = X(x0), py = Y(2.48), h = 28;
   return Z(tip, `<rect x="${px}" y="${py}" width="${w}" height="${h}" rx="14" fill="${W}.06)" stroke="${W}.16)"/><rect x="${px + 2}" y="${py + 2}" width="${Math.max(6, (w - 4) * pct / 100)}" height="${h - 4}" rx="12" fill="${col}" opacity=".8"/>`
-    + `<text x="${px + w / 2}" y="${py + 19}" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">${label} ${pct}%</text>`, id ? `id="${id}"` : '');
+    + `<text x="${px + w / 2}" y="${py + 19}" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">${label} ${pct}%</text>`, `id="${id}" data-act="goto" data-id="${id === 'capBatt' ? 'power' : 'water'}"`);
 }
 o += T(0.07, 2.4, 'UNTERFLUR', 10.5, 'rgba(255,255,255,.4)', 'start', 'letter-spacing="2" font-weight="600"');
-o += cap(1.9, 3.05, 68, '#3d8bff', 'Frisch', '<b>Frischwasser</b><br>95 L von 140 L (68%)', 'capFresh') + cap(3.15, 4.3, 34, '#8b8fa8', 'Grau', '<b>Grauwasser</b><br>48 L von 140 L (34%)', 'capGrey')
+o += cap(1.9, 3.05, 68, '#3d8bff', 'Frisch', '<b>Frischwasser</b><br>95 L von 140 L (68%)<br><i>Tippen: Füllstände</i>', 'capFresh') + cap(3.15, 4.3, 34, '#8b8fa8', 'Grau', '<b>Grauwasser</b><br>48 L von 140 L (34%)', 'capGrey')
   + cap(4.4, 5.05, 52, '#ff9f43', 'Gas', '<b>Gasflasche</b><br>11 kg · 52% · ca. 5,7 kg', 'capGas') + cap(5.15, 5.95, 87, '#34d399', 'Akku', '<b>Aufbaubatterie</b><br>87% · 13,1 V · +6,2 A', 'capBatt');
 svg.innerHTML = o;
 

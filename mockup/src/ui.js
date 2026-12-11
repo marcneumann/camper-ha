@@ -154,10 +154,12 @@ function toggle(k) {
   else { S[k] = !S[k]; sw({ heater: 'heater', pump: 'water_pump' }[k], S[k]); toast({ heater: 'Webasto-Heizung', pump: 'Wasserpumpe' }[k] + (S[k] ? ' an' : ' aus') + (LIVE() ? '' : ' (simuliert)')); }
   apply();
 }
+const GOTO = { fresh: 'water', grey: 'water', gas: 'water', batt: 'power', solar: 'power' };
+$$('[data-live]').forEach(e => { e.style.cursor = 'pointer'; e.onclick = () => showTab(GOTO[e.dataset.live]); });
 $$('[data-tgl]').forEach(b => { if (!b.dataset.local) b.onclick = () => toggle(b.dataset.tgl); else b.onclick = () => b.classList.toggle('on'); });
 $('#pill-lock').onclick = () => toggle('locked');
 $('#pill-shore').onclick = () => { S.shore = !S.shore; sw('shore_power', S.shore); toast(S.shore ? 'Landstrom verbunden' : 'Landstrom getrennt'); apply(); };
-api.on('light', lightToggle); api.on('lock', id => toggle(id === 'cab' ? 'lockCab' : 'lockBack')); api.on('shore', () => { S.shore = !S.shore; sw('shore_power', S.shore); toast(S.shore ? 'Landstrom verbunden' : 'Landstrom getrennt'); apply(); });
+api.on('goto', showTab); api.on('light', lightToggle); api.on('lock', id => toggle(id === 'cab' ? 'lockCab' : 'lockBack')); api.on('shore', () => { S.shore = !S.shore; sw('shore_power', S.shore); toast(S.shore ? 'Landstrom verbunden' : 'Landstrom getrennt'); apply(); });
 function setScene(name) {
   const [color, m] = SCENES[name]; S.scene = name;
   LIGHTS.forEach(l => { const v = m[l.id]; S.lights[l.id] = { on: !!v, level: v || S.lights[l.id].level, color }; });
@@ -186,8 +188,8 @@ $('#fanPct').oninput = e => {
 $('#fanSpeed').oninput = e => { S.fanSpeed = +e.target.value; throttle('fan', () => LIVE() && ha.call('superfan', 'fan', 'set_percentage', { percentage: S.fanSpeed * 10 })); apply(); };
 $$('[data-seg=fanMode] button').forEach(b => b.onclick = () => { S.fanMode = b.dataset.v; if (LIVE()) S.fanMode === 'off' ? ha.call('superfan', 'fan', 'turn_off') : ha.call('superfan', 'fan', 'turn_on', { preset_mode: { in: 'intake', out: 'exhaust', auto: 'auto' }[S.fanMode] }); apply(); });
 $$('[data-seg=heatMode] button').forEach(b => b.onclick = () => { S.heatMode = b.dataset.v; ha.call('heater_mode', 'select', 'select_option', { option: S.heatMode }); apply(); });
-$$('[data-seg=bed] button').forEach(b => b.onclick = () => { S.bed = b.dataset.v; sw('bed_lowered', S.bed === 'down'); toast('Bett ' + (S.bed === 'down' ? 'senkt sich…' : 'hebt sich…') + (LIVE() ? '' : ' (simuliert)')); apply(); });
-$$('[data-seg=table] button').forEach(b => b.onclick = () => { S.table = b.dataset.v; sw('table_lowered', S.table === 'down'); toast('Tisch ' + (S.table === 'down' ? 'senkt sich…' : 'hebt sich…') + (LIVE() ? '' : ' (simuliert)')); apply(); });
+$$('[data-seg=bed] button').forEach(b => b.onclick = () => { if (b.dataset.v === 'down' && S.table !== 'down') { toast('Das Bett kann erst runter, wenn der Tisch unten ist'); return; } S.bed = b.dataset.v; sw('bed_lowered', S.bed === 'down'); toast('Bett ' + (S.bed === 'down' ? 'senkt sich…' : 'hebt sich…') + (LIVE() ? '' : ' (simuliert)')); apply(); });
+$$('[data-seg=table] button').forEach(b => b.onclick = () => { if (b.dataset.v === 'up' && S.bed === 'down') { toast('Der Tisch kann erst hoch, wenn das Bett oben ist'); return; } S.table = b.dataset.v; sw('table_lowered', S.table === 'down'); toast('Tisch ' + (S.table === 'down' ? 'senkt sich…' : 'hebt sich…') + (LIVE() ? '' : ' (simuliert)')); apply(); });
 $('#heat-minus').onclick = () => { S.heatSet = Math.max(5, S.heatSet - 1); throttle('heat', () => ha.call('heater_target', 'number', 'set_value', { value: S.heatSet })); apply(); };
 $('#heat-plus').onclick = () => { S.heatSet = Math.min(30, S.heatSet + 1); throttle('heat', () => ha.call('heater_target', 'number', 'set_value', { value: S.heatSet })); apply(); };
 let armed = null, armT;
