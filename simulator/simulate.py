@@ -78,6 +78,8 @@ def entities():
         ("sensor", "fuel_level", "Fuel level", sensor("%", None, "mdi:gas-station")),
         ("sensor", "fuel_range", "Fuel range", sensor("km", "distance")),
         ("sensor", "odometer", "Odometer", {"unit_of_measurement": "km", "device_class": "distance", "state_class": "total_increasing"}),
+        ("sensor", "tilt_pitch", "Tilt pitch", sensor("°", None, "mdi:angle-acute")),
+        ("sensor", "tilt_roll", "Tilt roll", sensor("°", None, "mdi:angle-obtuse")),
         ("sensor", "starter_voltage", "Starter battery voltage", sensor("V", "voltage")),
         ("sensor", "interior_temperature", "Interior temperature", sensor("°C", "temperature")),
         ("sensor", "exterior_temperature", "Exterior temperature", sensor("°C", "temperature")),
@@ -129,6 +131,7 @@ class Camper:
         self.fan_on, self.fan_speed, self.fan_mode = False, 4, "exhaust"
         self.heater_target, self.heater_mode = 21, "heat"
         self.interior, self.fridge = 20.0, 5.0
+        self.pitch, self.roll = 1.4, -0.8  # degrees: + = nose up / right side up (parked on a slight slope)
         self.sim_seconds = 12 * 3600.0  # start at noon (sim clock)
         self.lat, self.lon = 45.56, 5.79
         self.ext, self.solar, self.voltage, self.current, self.usage, self.charge = 15.0, 0.0, 13.0, 0.0, 0.0, 0.0
@@ -188,6 +191,8 @@ class Camper:
             "fuel_range": round(self.fuel * 8.1),
             "odometer": round(self.odometer),
             "starter_voltage": 12.6,
+            "tilt_pitch": round(self.pitch + random.uniform(-0.03, 0.03), 1),
+            "tilt_roll": round(self.roll + random.uniform(-0.03, 0.03), 1),
             "interior_temperature": round(self.interior, 1),
             "exterior_temperature": round(self.ext, 1),
             "fridge_temperature": round(self.fridge, 1),

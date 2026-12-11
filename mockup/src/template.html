@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Camper">
-<meta name="theme-color" content="#0e141b">
+<meta name="theme-color" content="#090a22">
 <meta name="format-detection" content="telephone=no">
 <title>Camper dashboard – mockup</title>
 <style>
@@ -173,17 +173,73 @@
   .hacard h2{font-size:18px;text-transform:none;letter-spacing:0;margin:0 0 8px}
   #pill-ha{cursor:pointer;font:inherit;color:inherit} #pill-ha.ok{border-color:#30d158;color:#6ddf8a} #pill-ha.bad{border-color:#ff453a;color:#ff8a80}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:6px} .two .tgl{gap:6px;padding-left:10px;padding-right:10px}
+
+  /* ===== glass / aurora theme ===== */
+  :root{--bg:#090a22;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.085);--line:rgba(255,255,255,.11);--text:#f5f5fc;--mut:#a0a2c6;--accent:#46e0a0;--warn:#ffb84d;--bad:#ff6b6b;
+    --water:#4da3ff;--grey:#a8abc8;--gas:#ff9f43;--bat:#46e0a0;--sun:#ffd166}
+  body{background:radial-gradient(900px 620px at 6% -8%,rgba(104,64,240,.55),transparent 62%),radial-gradient(820px 620px at 98% 108%,rgba(200,48,150,.42),transparent 60%),radial-gradient(700px 520px at 62% -12%,rgba(40,100,210,.28),transparent 65%),#090a22;background-attachment:fixed;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em}
+  header{border:0;padding:14px 24px 4px;gap:12px}
+  .logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#7a5cff,#4a3bd8);display:grid;place-items:center;box-shadow:0 6px 18px rgba(90,60,230,.45);flex:none}
+  .hgreet .greet{font-size:22px;font-weight:600;line-height:1.1} .hgreet .sub{font-size:12px}
+  .chips{display:flex;gap:8px;margin-left:10px} .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:var(--mut);white-space:nowrap;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .chip b{color:var(--text);font-weight:600} .chip:empty{display:none}
+  .pill{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:7px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:left;line-height:1.2}
+  .pill small{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut)} .pill b{font-weight:600;font-size:15px}
+  .pill.ok{color:var(--text);border-color:rgba(70,224,160,.45);background:rgba(70,224,160,.1)} .pill.ok b{color:#6af0b8}
+  .pill.warn{border-color:rgba(255,184,77,.55);background:rgba(255,184,77,.1)} .pill.warn b{color:var(--warn)}
+  .pill.bad{border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.1)} .pill.bad b{color:var(--bad)}
+  .clock{font-size:34px;font-weight:300;letter-spacing:.02em;margin-left:8px;font-variant-numeric:tabular-nums}
+  nav.tabs{border:0;padding:6px 24px 8px;gap:6px}
+  nav.tabs button{border:0;border-radius:99px;padding:9px 18px;min-height:0;font-size:14.5px;background:transparent;color:var(--mut)}
+  nav.tabs button.on{background:rgba(255,255,255,.13);color:#fff;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .card,.ltile,.mini{background:var(--panel);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);box-shadow:0 10px 34px rgba(0,0,0,.28)}
+  .card h2{font-size:10.5px;letter-spacing:2.4px;color:var(--mut)}
+  .tile,.wx div{background:var(--panel2);border-radius:14px}
+  #plan{background:none} #hero{padding:10px}
+  button.btn,.seg button{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:14px;color:var(--text)}
+  button.btn:hover,.seg button:hover{border-color:rgba(255,255,255,.35)}
+  button.btn.on,.seg button.on{background:rgba(255,255,255,.93);color:#17173d;border-color:transparent;font-weight:600}
+  button.btn.tgl.on{background:rgba(70,224,160,.16);border-color:rgba(70,224,160,.55);color:var(--text);font-weight:500}
+  .tgl.on{background:rgba(70,224,160,.16);border-color:rgba(70,224,160,.55);color:var(--text)} .tgl.on .sw{background:#34d399;border-color:#34d399} .tgl.on .sw::after{background:#fff}
+  .tgl .sw{background:rgba(255,255,255,.14);border-color:transparent}
+  .scene i{width:20px;height:20px}
+  .scene.on{background:rgba(255,255,255,.93);color:#17173d} .scene.on i{box-shadow:0 0 14px var(--c)}
+  .bar{background:rgba(255,255,255,.1);border:0;height:7px} .bar i{box-shadow:0 0 10px currentColor}
+  .ltile{padding:10px 14px} .ltile b{font-weight:600}
+  .mini h3{letter-spacing:2px} .mini .mrow b{font-weight:600}
+  #tip{background:rgba(18,14,50,.9);border:1px solid rgba(255,255,255,.2);border-radius:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .lring{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.5);stroke-width:1.6;transition:fill .3s,stroke .3s} .ldot{fill:rgba(255,255,255,.6)}
+  .lockring{fill:rgba(14,12,40,.8);stroke:#46e0a0;stroke-width:1.6} .lockring.unlocked{stroke:#ff6b6b;fill:rgba(255,107,107,.18)}
+  .lockbody{fill:#46e0a0} .shackle{stroke:#46e0a0} .lockg{transition:none} .lockring.unlocked ~ .lockg .lockbody{fill:#ff6b6b}
+  .zone.unlocked .lockring{stroke:#ff6b6b;fill:rgba(255,107,107,.18)} .zone.unlocked .lockbody{fill:#ff6b6b} .zone.unlocked .shackle{stroke:#ff6b6b}
+  .wseg{fill:#46e0a0;opacity:.8} .wdot{fill:#14122e;stroke:#46e0a0;stroke-width:2} .wring{stroke:#46e0a0}
+  [data-sensor].open .wseg{fill:#ffb84d} [data-sensor].open .wdot{fill:#ffb84d;stroke:#ffb84d} [data-sensor].open .wring{stroke:#ffb84d}
+  .toolbar .grp{color:var(--mut)}
+  header{flex-wrap:nowrap;padding:10px 22px 2px;gap:10px} .hgreet{min-width:0} .hgreet .sub{white-space:nowrap} #chip-heat,#pill-ext{display:none}
+  .pill{padding:5px 13px;border-radius:16px} .pill b{font-size:14px} .logo{width:42px;height:42px;border-radius:14px} .clock{font-size:30px}
+  nav.tabs{padding-top:2px;padding-bottom:6px} nav.tabs button{padding:7px 16px}
+  /* level chip + bubble */
+  #levelchip{position:absolute;right:14px;bottom:10px;display:flex;gap:10px;align-items:center;padding:6px 14px 6px 8px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  #levelchip small{display:block;font-size:9.5px;letter-spacing:1.8px;color:var(--mut)} #levelchip b{font-size:14px;font-weight:600} #levelchip span{display:block;font-size:11.5px;color:var(--mut)}
+  .bub{width:46px;height:46px} .bub.big{width:150px;height:150px;flex:none} .bubsvg{width:100%;height:100%}
+  .bubring{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.35);stroke-width:2} .bubring.thin{fill:none;stroke-width:1;stroke:rgba(255,255,255,.2)} .bubcross{stroke:rgba(255,255,255,.2);stroke-width:1}
+  .bubdot{fill:#46e0a0;filter:drop-shadow(0 0 5px currentColor);transition:transform .5s,fill .3s} .bubdot.warn{fill:#ffb84d} .bubdot.bad{fill:#ff6b6b}
+  .levelbig{display:flex;gap:20px;align-items:center} .levelbig .kv{font-size:15px} .lvladvice{background:rgba(255,255,255,.07);border-color:var(--line);color:var(--text);font-size:14px}
+  .callout{background:rgba(255,184,77,.1);border-color:rgba(255,184,77,.5);color:#ffd9a0}
 </style>
 </head>
 <body>
 <header>
-  <h1>🚐 Challenger 260</h1><span class="sub">Ford Transit · <b>MOCKUP</b> (fake data)</span>
+  <div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V8a2 2 0 0 1 2-2h10l5 4 3 2v4h-2"/><path d="M2 16h3M9 16h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+  <div class="hgreet"><div class="greet" id="greet">Hello</div><div class="sub"><span id="datesub"></span> · <span id="hastat">Demo data</span></div></div>
+  <div class="chips"><span class="chip" id="chip-lights"></span><span class="chip" id="chip-open"></span><span class="chip" id="chip-heat"></span></div>
   <span class="spacer"></span>
-  <button class="pill ok" id="pill-lock">🔒 Cabin locked</button>
-  <button class="pill ok" id="pill-shore">🔌 Shore power · 230 V</button>
-  <span class="pill ok">● Parked · Camping Lac Bleu</span>
-  <button class="pill" id="pill-ha" title="Home Assistant connection">⚪ Demo data</button><span class="pill" id="pill-pi">Pi 4 · 2 CPU / 2 GB</span>
-  <span class="pill" id="clock">--:--</span>
+  <button class="pill" id="pill-ext"><small>Outside</small><b>17 °C</b></button>
+  <button class="pill ok" id="pill-lock"><small>Security</small><b>Locked</b></button>
+  <button class="pill ok" id="pill-shore"><small>Power</small><b>Shore 230 V</b></button>
+  <button class="pill" id="pill-ha" title="Home Assistant connection"><small>Home Assistant</small><b>Demo data</b></button><span class="pill" id="pill-pi" style="display:none"></span>
+  <span class="clock" id="clock">--:--</span>
 </header>
 <nav class="tabs">
   <button data-tab="overview" class="on">🏠 Overview</button><button data-tab="cabin">🛋 Cabin</button><button data-tab="power">⚡ Power</button><button data-tab="water">💧 Water</button>
@@ -204,7 +260,9 @@
       <div class="grp">Bed <div class="seg" data-seg="bed"><button class="btn" data-v="up">▲ Up</button><button class="btn" data-v="down">▼ Down</button></div></div>
       <div class="grp">Table <div class="seg" data-seg="table"><button class="btn" data-v="up">▲ Up</button><button class="btn" data-v="down">▼ Down</button></div></div>
       <span class="small muted hint">Front ▶ · tap lights, locks and rooms</span>
-    </div></div>
+    </div>
+    <div id="levelchip" title="Van level (tilt)"><div class="bub"><svg class="bubsvg" viewBox="-50 -50 100 100"><circle r="46" class="bubring"/><circle r="30" class="bubring thin"/><circle r="14" class="bubring thin"/><line x1="-46" x2="46" class="bubcross"/><line y1="-46" y2="46" class="bubcross"/><circle class="bubdot" r="9"/></svg></div><div><small>LEVEL</small><b data-bind="tiltTxt"></b><span data-bind="tiltShort"></span></div></div>
+    </div>
   <div id="tip"></div>
 </section>
 <div class="ovside">
@@ -249,6 +307,12 @@
         <div id="seclist"></div>
         <div id="secwarn" class="callout" style="display:none;margin-top:8px"></div>
         <div class="small muted" style="margin-top:8px">Click a sensor to simulate it opening or closing.</div></section>
+      <section class="card"><h2>Levelling <span class="muted" data-bind="tiltState"></span></h2>
+        <div class="levelbig"><div class="bub big"><svg class="bubsvg" viewBox="-50 -50 100 100"><circle r="46" class="bubring"/><circle r="30" class="bubring thin"/><circle r="14" class="bubring thin"/><line x1="-46" x2="46" class="bubcross"/><line y1="-46" y2="46" class="bubcross"/><circle class="bubdot" r="9"/></svg></div>
+          <div><div class="kv"><span>Pitch (nose)</span><b data-bind="tiltPitch"></b><span>Roll (side)</span><b data-bind="tiltRoll"></b></div>
+          <div class="callout lvladvice" data-bind="tiltAdvice" style="margin-top:10px"></div>
+          <div class="small muted" style="margin-top:8px">Sensor in the floor. Ramp heights assume 3.75 m wheelbase and 1.75 m track. Aim for under 1° for the fridge and drains.</div></div></div></section>
+      
     </div>
   </div>
 </section>

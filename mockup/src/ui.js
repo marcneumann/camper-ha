@@ -17,7 +17,9 @@ function showTab(id) {
 $$('[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showTab(a.getAttribute('href').slice(1)); }));
 
-const clock = () => $('#clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const clock = () => { const d = new Date(), h = d.getHours(); $('#clock').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  $('#greet').textContent = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  $('#datesub').textContent = d.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · Camping Lac Bleu'; };
 clock(); setInterval(clock, 30000);
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
@@ -37,10 +39,17 @@ const SCENES = {
 const LKEY = { kitchen: 'light_kitchen', loungeMain: 'light_lounge_main', loungeRead: 'light_lounge_read', wardrobe: 'light_wardrobe', wc: 'light_wc', bedA: 'light_bed_a', bedB: 'light_bed_b', outside: 'light_outside' };
 const SKEY = { door: 'door_main', cabL: 'door_cab_l', cabR: 'door_cab_r', wKitchen: 'win_kitchen', wLoungeL: 'win_lounge_l', wLoungeR: 'win_lounge_r', fanLid: 'fan_lid' };
 const LIVE = () => ha.status === 'live';
-const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null, fresh: 68, grey: 34, gas: 52, fuel: 64, range: 520, odo: 48213, startV: 12.6, tint: 21.4, text: 17, tfridge: 4.8, tcab: 23 };
+const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null, fresh: 68, grey: 34, gas: 52, fuel: 64, range: 520, odo: 48213, startV: 12.6, tint: 21.4, text: 17, tfridge: 4.8, tcab: 23, pitch: 1.4, roll: -0.8 };
 const sw = (key, on) => ha.call(key, 'switch', on ? 'turn_on' : 'turn_off');
 const lightCall = id => { if (!LIVE()) return; const l = S.lights[id]; l.on ? ha.call(LKEY[id], 'light', 'turn_on', { brightness: Math.max(1, Math.round(l.level * 2.55)) }) : ha.call(LKEY[id], 'light', 'turn_off'); };
 let busy = 0; const lt = {}, throttle = (k, fn) => { busy = Date.now(); clearTimeout(lt[k]); lt[k] = setTimeout(fn, 160); };
+const WHEELBASE = 375, TRACK = 175;   // cm (Ford Transit L3 / rear track approx.)
+const tiltCm = () => ({ rear: Math.tan(V.pitch * Math.PI / 180) * WHEELBASE, left: Math.tan(V.roll * Math.PI / 180) * TRACK });   // + = raise rear / raise left wheels
+const tiltLevel = () => { const m = Math.max(Math.abs(V.pitch), Math.abs(V.roll)); return m <= 0.5 ? 'ok' : m <= 1.5 ? 'warn' : 'bad'; };
+const tiltAdvice = () => { const c = tiltCm(), p = [];
+  if (Math.abs(V.pitch) > 0.5) p.push((c.rear > 0 ? 'Raise rear wheels ' : 'Raise front wheels ') + Math.round(Math.abs(c.rear)) + ' cm');
+  if (Math.abs(V.roll) > 0.5) p.push((c.left > 0 ? 'raise left wheels ' : 'raise right wheels ') + Math.round(Math.abs(c.left)) + ' cm');
+  return p.length ? p.join(' · ').replace(/^./, ch => ch.toUpperCase()) : 'Level, nothing to do'; };
 const allLocked = () => S.lockCab && S.lockBack;
 const fanOn = () => S.fanMode !== 'off';
 const openCount = kind => SENSORS.filter(x => (kind === 'door' ? x.kind === 'door' : x.kind !== 'door') && S.sens[x.id]).length;
@@ -58,6 +67,9 @@ const fmt = {
   chargeW: () => '+' + chargeNow() + ' W', usageNeg: () => '−' + usageNow() + ' W', solarW: () => solarNow() + ' W',
   battPct: () => Math.round(V.soc) + '%', battV: () => V.volt.toFixed(1) + ' V', fuelPct: () => Math.round(V.fuel) + '%', fuelRange: () => Math.round(V.range) + ' km',
   odoTxt: () => Math.round(V.odo).toLocaleString('en') + ' km', startV: () => V.startV.toFixed(1) + ' V',
+  tiltTxt: () => Math.abs(V.pitch).toFixed(1) + '° / ' + Math.abs(V.roll).toFixed(1) + '°', tiltShort: () => tiltLevel() === 'ok' ? 'Level' : tiltAdvice(),
+  tiltPitch: () => (V.pitch >= 0 ? 'Nose up ' : 'Nose down ') + Math.abs(V.pitch).toFixed(1) + '°', tiltRoll: () => (V.roll >= 0 ? 'Right up ' : 'Left up ') + Math.abs(V.roll).toFixed(1) + '°',
+  tiltAdvice: () => tiltAdvice(), tiltState: () => ({ ok: 'level', warn: 'slightly off', bad: 'uneven' })[tiltLevel()],
   fullIn: () => { const n = chargeNow() - usageNow(); if (n <= 5) return '—'; const h = (100 - V.soc) / 100 * 1200 / n; return Math.floor(h) + ' h ' + String(Math.round(h % 1 * 60)).padStart(2, '0'); },
   shoreRow: () => S.shore ? '41 W (float)' : 'not connected',
   secDoors: () => openCount('door') ? openCount('door') + ' open' : 'all closed', secWindows: () => openCount('win') ? openCount('win') + ' open' : 'all closed',
@@ -91,8 +103,8 @@ function apply() {
   // header pills
   const open = openCount('door') + openCount('win'), lp = $('#pill-lock');
   const lockedOpen = SENSORS.filter(x => S.sens[x.id] && (x.id === 'door' ? S.lockBack : x.kind === 'door' ? S.lockCab : (S.lockBack || S.lockCab)));
-  lp.textContent = allLocked() ? (lockedOpen.length ? `🔒 Locked · ${lockedOpen.length} open` : '🔒 Cabin locked') : (S.lockBack || S.lockCab) ? `🔓 ${S.lockBack ? 'Cab' : 'Back door'} unlocked` : '🔓 All unlocked'; lp.className = 'pill ' + (allLocked() ? (lockedOpen.length ? 'warn' : 'ok') : (S.lockBack || S.lockCab) ? 'warn' : 'bad');
-  const sp = $('#pill-shore'); sp.textContent = S.shore ? '🔌 Shore power · 230 V' : '🔌 On battery'; sp.className = 'pill ' + (S.shore ? 'ok' : 'warn');
+  lp.innerHTML = '<small>Security</small><b>' + (allLocked() ? (lockedOpen.length ? `Locked · ${lockedOpen.length} open` : 'Secured') : (S.lockBack || S.lockCab) ? `${S.lockBack ? 'Cab' : 'Back door'} unlocked` : 'Unlocked') + '</b>'; lp.className = 'pill ' + (allLocked() ? (lockedOpen.length ? 'warn' : 'ok') : (S.lockBack || S.lockCab) ? 'warn' : 'bad');
+  const sp = $('#pill-shore'); sp.innerHTML = '<small>Power</small><b>' + (S.shore ? 'Shore 230 V' : 'On battery') + '</b>'; sp.className = 'pill ' + (S.shore ? 'ok' : 'warn');
   const warn = $('#secwarn'); const names = SENSORS.filter(x => S.sens[x.id]).map(x => x.name);
   if (lockedOpen.length) { warn.style.display = ''; warn.textContent = 'Locked, but still open: ' + lockedOpen.map(x => x.name).join(', '); } else warn.style.display = 'none';
   // plan
@@ -111,11 +123,21 @@ function liveBits() {
   tank('fresh', V.fresh, 'Fresh', Math.round(V.fresh * 1.4) + ' L / 140 L'); tank('grey', V.grey, 'Grey', Math.round(V.grey * 1.4) + ' L / 140 L'); tank('gas', V.gas, 'Gas', (V.gas * 0.11).toFixed(1) + ' kg / 11 kg');
   api.setLevels({ fresh: { pct: V.fresh, label: 'Fresh', tip: `<b>Fresh water</b><br>${Math.round(V.fresh * 1.4)} L of 140 L (${Math.round(V.fresh)}%)` }, grey: { pct: V.grey, label: 'Grey', tip: `<b>Grey water</b><br>${Math.round(V.grey * 1.4)} L of 140 L (${Math.round(V.grey)}%)` },
     gas: { pct: V.gas, label: 'Gas', tip: `<b>Gas bottle</b><br>11 kg · ${Math.round(V.gas)}% · ~${(V.gas * 0.11).toFixed(1)} kg` }, batt: { pct: V.soc, label: 'Batt', tip: `<b>House battery</b><br>${Math.round(V.soc)}% · ${V.volt.toFixed(1)} V · ${(V.cur >= 0 ? '+' : '') + V.cur.toFixed(1)} A` } });
-  api.setInfo({ solar: `☀ ${solarNow()} W · 3 panels`, ext: `☁ ${Math.round(V.text)} °C outside`, fridge: V.tfridge.toFixed(1) + ' °C', cab: Math.round(V.tcab) + ' °C', lounge: V.tint.toFixed(1) + ' °C', heat: `🔥 Webasto → ${S.heatSet} °C` });
+  api.setInfo({ solar: `Solar ${solarNow()} W`, ext: `Outside ${Math.round(V.text)} °C`, fridge: V.tfridge.toFixed(1) + ' °C', cab: Math.round(V.tcab) + ' °C', lounge: V.tint.toFixed(1) + ' °C', heat: `Webasto → ${S.heatSet} °C` });
   // header connection pill
   const hp = $('#pill-ha'), st = ha.status;
-  hp.textContent = st === 'live' ? '🟢 Home Assistant' : st === 'connecting' ? '🟡 Connecting…' : st === 'error' ? '🔴 HA error' : '⚪ Demo data';
-  hp.className = 'pill ' + (st === 'live' ? 'ok' : st === 'error' ? 'bad' : '');
+  hp.innerHTML = '<small>Home Assistant</small><b>' + (st === 'live' ? 'Connected' : st === 'connecting' ? 'Connecting…' : st === 'error' ? 'Error' : 'Demo data') + '</b>';
+  hp.className = 'pill ' + (st === 'live' ? 'ok' : st === 'error' ? 'bad' : st === 'connecting' ? 'warn' : '');
+  $('#hastat').textContent = st === 'live' ? 'Home Assistant connected' : st === 'error' ? 'Home Assistant error' : 'Demo data';
+  $('#pill-ext').innerHTML = '<small>Outside</small><b>' + Math.round(V.text) + ' °C</b>';
+  // header chips
+  const nl = LIGHTS.filter(l => S.lights[l.id].on).length, no = openCount('door') + openCount('win');
+  $('#chip-lights').innerHTML = `<b>${nl}</b> ${nl === 1 ? 'light' : 'lights'} on`;
+  $('#chip-open').innerHTML = no ? `<b>${no}</b> open` : 'All closed';
+  $('#chip-heat').innerHTML = S.heater ? `Heating <b>${S.heatMode === 'vent' ? 'vent' : S.heatSet + ' °C'}</b>` : `Inside <b>${V.tint.toFixed(1)} °C</b>`;
+  // level bubbles
+  const lv = tiltLevel(), R = 26, bx = Math.max(-1, Math.min(1, V.pitch / 3)) * R, by = Math.max(-1, Math.min(1, V.roll / 3)) * R;
+  $$('.bubdot').forEach(d => { d.style.transform = `translate(${bx}px, ${by}px)`; d.setAttribute('class', 'bubdot ' + (lv === 'ok' ? '' : lv)); });
 }
 function toggle(k) {
   if (k === 'fan') { S.fanMode = fanOn() ? 'off' : 'out'; if (LIVE()) fanOn() ? ha.call('superfan', 'fan', 'turn_on', { preset_mode: 'exhaust' }) : ha.call('superfan', 'fan', 'turn_off'); toast('Superfan ' + (fanOn() ? 'on (exhaust)' : 'off')); }
@@ -264,7 +286,7 @@ function syncFromHA() {
   const fan = ha.ent('superfan');
   if (fan && fan.state !== 'unavailable') { if (fan.state === 'on') { S.fanMode = { intake: 'in', exhaust: 'out', auto: 'auto' }[fan.attributes.preset_mode] || 'out'; if (fan.attributes.percentage != null) S.fanSpeed = Math.max(1, Math.min(10, Math.round(fan.attributes.percentage / 10))); } else S.fanMode = 'off'; }
   const t = ha.num('heater_target'); if (t != null) S.heatSet = t; v = ha.val('heater_mode'); if (v) S.heatMode = v;
-  Object.entries({ soc: 'battery_soc', volt: 'battery_voltage', cur: 'battery_current', solar: 'solar_power', usage: 'usage_power', charge: 'charge_power', fresh: 'fresh_water', grey: 'grey_water', gas: 'gas_level', fuel: 'fuel_level', range: 'fuel_range', odo: 'odometer', startV: 'starter_voltage', tint: 'interior_temperature', text: 'exterior_temperature', tfridge: 'fridge_temperature' })
+  Object.entries({ soc: 'battery_soc', volt: 'battery_voltage', cur: 'battery_current', solar: 'solar_power', usage: 'usage_power', charge: 'charge_power', fresh: 'fresh_water', grey: 'grey_water', gas: 'gas_level', fuel: 'fuel_level', range: 'fuel_range', odo: 'odometer', startV: 'starter_voltage', tint: 'interior_temperature', text: 'exterior_temperature', tfridge: 'fridge_temperature', pitch: 'tilt_pitch', roll: 'tilt_roll' })
     .forEach(([k, key]) => { const n = ha.num(key); if (n != null) V[k] = n; });
   V.tcab = V.tint + 1.5;
   if (!LIGHTS.some(l => S.lights[l.id].on)) S.scene = 'off'; else if (S.scene === 'off') S.scene = '';
