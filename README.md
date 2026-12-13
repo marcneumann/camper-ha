@@ -57,6 +57,26 @@ Dasselbe Dashboard wie die Seite oben, aber als Lovelace-Dashboard: Es steht in 
 - Auf dem iPad die Seitenleiste ausblenden (Profil > Seitenleiste immer ausblenden), dann hat die Karte die volle Breite. Mit offener Seitenleiste passt alles auch noch, nur der Grundriss wird kleiner.
 - Die Seite `/local/camper.html` (mit Token) gibt es weiterhin.
 
+## Camper2: das Dashboard aus einzelnen Karten (Seitenleiste: **Camper2**)
+
+Dieselbe Oberfläche, aber in Module zerlegt. Jede Karte ist eine eigene Lovelace-Karte; alle teilen sich den Zustand, ein Schalter in einer Karte ist also sofort in allen anderen sichtbar. Das Dashboard ist **in der Oberfläche bearbeitbar** (Stift oben rechts): Karten verschieben, hinzufügen, entfernen, und in jeder Karte per Schalter einzelne Infos ein- oder ausblenden.
+
+| Seite | Karten |
+| --- | --- |
+| Übersicht | Anzeigen (Frisch, Grau, Gas, Akku, Solar, Diesel), Physische Übersicht (Grundriss), Fahrzeug, Wetter, Lichtszenen, Schnellzugriff (inkl. Bett und Tisch), Waage |
+| Kabine | Lichter, Sicherheit, Möbel (Schnellzugriff mit nur Bett und Tisch), Waage |
+| Strom | Strom (Kacheln), Leistung im Zeitverlauf, Ladequellen und Verbraucher |
+| Füllstände | Tanks, Toilette, Tankfüllstände im Zeitverlauf, Pumpe und Ventile |
+| Klima | Webasto-Heizung, Dachlüfter, Temperaturen jetzt, Temperaturen im Zeitverlauf, Wetter |
+| Reisen | Karte und Reiseplanung, Frühere Fahrten, Fahrzeug |
+
+- **Karten hinzufügen:** Bearbeiten > Karte hinzufügen > nach „Camper“ suchen. Es gibt 22 Karten (`custom:camper-plan-card`, `camper-scenes-card`, `camper-quick-card`, `camper-level-card`, `camper-vehicle-card`, `camper-weather-card`, `camper-gauges-card`, `camper-lights-card`, `camper-security-card`, `camper-powertiles-card`, `camper-powerchart-card`, `camper-sources-card`, `camper-tanks-card`, `camper-toilet-card`, `camper-valves-card`, `camper-waterchart-card`, `camper-heater-card`, `camper-fan-card`, `camper-climate-card`, `camper-tempchart-card`, `camper-map-card`, `camper-trips-card`).
+- **Infos ein-/ausblenden:** Karte antippen > Stift. Der Editor zeigt pro Karte Schalter (zum Beispiel beim Schnellzugriff: Heizung, Dachlüfter, Pumpe, Schlösser, Landstrom, Bett, Tisch). Ohne Editor gehen dieselben Optionen im YAML (`heater: false`).
+- **Verweise:** Ein Tipp auf eine Anzeige oder auf Wassertanks, Akku, Solar oder Temperatur im Grundriss springt zur passenden Seite (Pfad `/camper-2/<seite>`; in den Karten mit Verweisen lässt sich `base_path` ändern).
+- **Wetter:** Die Wetter-Karte nimmt die erste `weather.*`-Entität (oder die im Editor gewählte). Eine Wetter-Integration, etwa „Meteorologisk institutt (Met.no)“, muss in HA eingerichtet sein.
+- **Standardlayout wiederherstellen:** Die Datei `/config/.storage/lovelace.camper2` wird nur beim allerersten Start angelegt und danach nie überschrieben, damit deine Änderungen Updates überstehen. Zum Zurücksetzen die Datei löschen (oder den Container einmal mit `CAMPER2_RESET=1` starten) und HA neu starten.
+- Technik: `mockup/src/cards.js` und `mockup/src/cards/defs.js` (Definitionen), gebaut nach `ha/config/www/camper-cards.js`. Das Standardlayout steht in `mockup/src/cards/layout.js` und landet als `ha/seed/camper2.json` im Image; `ha/seed_dashboards.py` trägt es beim Start ein.
+
 Die Lichtszenen-Skripte `script.camper_scene_*` aus `ha/config/packages/camper.yaml` und das Theme **Camper** sind weiterhin vorhanden (für eigene Automationen oder Dashboards).
 
 Dem Image gehören und bei jedem Containerstart aufgefrischt werden: `configuration.yaml`, `dashboards/`, `themes/`, `packages/`, `www/`. Eigene Automationen, Secrets und alles, was in der Oberfläche erstellt wurde, bleibt unberührt.

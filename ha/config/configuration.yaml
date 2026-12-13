@@ -10,7 +10,8 @@ homeassistant:
 frontend:
   themes: !include_dir_merge_named themes
   extra_module_url:
-    - /local/camper-card.js?v=639b5a41
+    - /local/camper-card.js?v=52038dc1
+    - /local/camper-cards.js?v=5031f25c
 
 # Broker is a sibling container; MQTT integration is configured via UI
 # (host: mqtt, port: 1883) unless a config entry is added automatically below.

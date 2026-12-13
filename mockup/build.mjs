@@ -56,3 +56,33 @@ mkdirSync('../ha/config/www', { recursive: true });
   if (next !== cfg) writeFileSync(cp, next);
   console.log('camper-card.js', (js.length / 1024).toFixed(0), 'KB, version', ver);
 }
+
+/* ---------- 3. modular Lovelace cards (dashboard "Camper2"), served at /local/camper-cards.js ---------- */
+{
+  const hassBridge = { name: 'hass-bridge', setup(b) { b.onResolve({ filter: /\/ha\.js$/ }, () => ({ path: resolve('src/ha_hass.js') })); } };
+  const out = await build({
+    entryPoints: ['src/cards.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', outdir: 'out-cards',
+    loader: { '.png': 'dataurl', '.svg': 'dataurl' }, plugins: [hassBridge],
+  });
+  const leafletCss = (out.outputFiles.find(f => f.path.endsWith('.css'))?.text) || '';
+  // page CSS without any @media block (cards size themselves), :root/body -> :host/.cc
+  const stripMedia = s => { let r = '', i = 0; while (i < s.length) { const m = s.indexOf('@media', i); if (m < 0) { r += s.slice(i); break; } r += s.slice(i, m); let d = 0, j = s.indexOf('{', m); for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && --d === 0) { j++; break; } } i = j; } return r; };
+  let css = stripMedia(tpl.match(/<style>([\s\S]*?)<\/style>/)[1])
+    .replace(/:root\{/g, ':host{').replace(/html,body\{/g, '.cc{').replace(/(^|[\s,}])body\{/g, '$1.cc{');
+  css += '\n' + readFileSync('src/cards.css', 'utf8') + '\n' + leafletCss;
+  let js = out.outputFiles.find(f => f.path.endsWith('.js')).text;
+  const before = js.length;
+  js = js.replace('"__CARDS_CSS__"', () => JSON.stringify(css));
+  if (js.length === before) throw new Error('cards placeholder not found');
+  writeFileSync('../ha/config/www/camper-cards.js', js);
+  const ver = createHash('sha1').update(js).digest('hex').slice(0, 8);
+  const cp = '../ha/config/configuration.yaml', cfg = readFileSync(cp, 'utf8');
+  const next = cfg.replace(/(\/local\/camper-cards\.js\?v=)[0-9a-f]+/, `$1${ver}`);
+  if (next !== cfg) writeFileSync(cp, next);
+  console.log('camper-cards.js', (js.length / 1024).toFixed(0), 'KB, version', ver);
+
+  // default dashboard (storage format), seeded into /config/.storage on the first start
+  const { DASHBOARD } = await import('./src/cards/layout.js');
+  mkdirSync('../ha/seed', { recursive: true });
+  writeFileSync('../ha/seed/camper2.json', JSON.stringify(DASHBOARD, null, 2) + '\n');
+}

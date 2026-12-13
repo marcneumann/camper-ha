@@ -1,0 +1,429 @@
+{
+  "title": "Camper2",
+  "views": [
+    {
+      "type": "sections",
+      "title": "Übersicht",
+      "path": "uebersicht",
+      "icon": "mdi:home-outline",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "custom:camper-gauges-card",
+              "hide_title": true,
+              "base_path": "/camper-2",
+              "fresh": true,
+              "grey": true,
+              "gas": true,
+              "batt": true,
+              "solar": true,
+              "fuel": false,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-plan-card",
+              "hide_title": true,
+              "base_path": "/camper-2",
+              "temp_in": true,
+              "temp_out": true,
+              "temp_fridge": true,
+              "solar": true,
+              "shore": true,
+              "tanks": true,
+              "furniture": false,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-vehicle-card",
+              "hide_title": false,
+              "fuel": true,
+              "range": true,
+              "odo": true,
+              "startv": true,
+              "grid_options": {
+                "columns": 6,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-weather-card",
+              "hide_title": false,
+              "entity": "",
+              "wind": true,
+              "humidity": true,
+              "tomorrow": true,
+              "grid_options": {
+                "columns": 6,
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:camper-scenes-card",
+              "hide_title": false,
+              "welcome": true,
+              "cosy": true,
+              "reading": true,
+              "movie": true,
+              "goodnight": true,
+              "off": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-quick-card",
+              "hide_title": false,
+              "heater": true,
+              "fan": true,
+              "pump": true,
+              "lock_back": true,
+              "lock_cab": true,
+              "shore": true,
+              "bed": true,
+              "table": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-level-card",
+              "hide_title": false,
+              "values": true,
+              "advice": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sections",
+      "title": "Kabine",
+      "path": "kabine",
+      "icon": "mdi:sofa-outline",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "custom:camper-lights-card",
+              "hide_title": false,
+              "scenes": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-security-card",
+              "hide_title": false,
+              "lock_all": true,
+              "locks": true,
+              "sensors": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:camper-quick-card",
+              "title": "Möbel",
+              "hide_title": false,
+              "heater": false,
+              "fan": false,
+              "pump": false,
+              "lock_back": false,
+              "lock_cab": false,
+              "shore": false,
+              "bed": true,
+              "table": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-level-card",
+              "hide_title": false,
+              "values": true,
+              "advice": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sections",
+      "title": "Strom",
+      "path": "strom",
+      "icon": "mdi:flash-outline",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "custom:camper-powertiles-card",
+              "hide_title": true,
+              "batt": true,
+              "charge": true,
+              "usage": true,
+              "full": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-powerchart-card",
+              "hide_title": false,
+              "height": 230,
+              "soc": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:camper-sources-card",
+              "hide_title": false,
+              "sources": true,
+              "lights": true,
+              "fridge": true,
+              "pi": true,
+              "heater": true,
+              "fan": true,
+              "pump": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sections",
+      "title": "Füllstände",
+      "path": "fuellstaende",
+      "icon": "mdi:water-outline",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "custom:camper-tanks-card",
+              "hide_title": false,
+              "fresh": true,
+              "grey": true,
+              "gas": true,
+              "grid_options": {
+                "columns": 6,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-toilet-card",
+              "hide_title": false,
+              "grid_options": {
+                "columns": 6,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-waterchart-card",
+              "hide_title": false,
+              "height": 135,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:camper-valves-card",
+              "hide_title": false,
+              "pump": true,
+              "in": true,
+              "fresh": true,
+              "grey": true,
+              "low": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sections",
+      "title": "Klima",
+      "path": "klima",
+      "icon": "mdi:thermometer",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "custom:camper-heater-card",
+              "hide_title": false,
+              "mode": true,
+              "power": true,
+              "state": true,
+              "grid_options": {
+                "columns": 6,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-fan-card",
+              "hide_title": false,
+              "hint": true,
+              "grid_options": {
+                "columns": 6,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-tempchart-card",
+              "hide_title": false,
+              "height": 160,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:camper-climate-card",
+              "hide_title": false,
+              "inside": true,
+              "outside": true,
+              "fridge": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-weather-card",
+              "hide_title": false,
+              "entity": "",
+              "wind": true,
+              "humidity": true,
+              "tomorrow": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sections",
+      "title": "Reisen",
+      "path": "reisen",
+      "icon": "mdi:compass-outline",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "custom:camper-map-card",
+              "hide_title": false,
+              "height": 420,
+              "modes": true,
+              "route": true,
+              "rain": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:camper-trips-card",
+              "hide_title": false,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-vehicle-card",
+              "hide_title": false,
+              "fuel": true,
+              "range": true,
+              "odo": true,
+              "startv": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

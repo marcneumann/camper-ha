@@ -11,4 +11,6 @@ for d in dashboards themes packages www; do
 done
 # dashboards that no longer exist (old native Lovelace pages)
 rm -f /config/dashboards/camper_home.yaml /config/dashboards/camper.yaml
+# editable dashboard "Camper2": registered once, never overwritten afterwards
+python3 /seed_dashboards.py || echo "seed_dashboards failed (ignored)"
 exec "$@"

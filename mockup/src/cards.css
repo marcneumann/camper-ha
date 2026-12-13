@@ -1,0 +1,37 @@
+/* extra styles for the modular cards (appended after the page CSS, which is reused with its @media rules removed) */
+:host{display:block;color:var(--text);--panel:rgba(27,25,72,.95);--panel2:rgba(255,255,255,.1);--line:rgba(255,255,255,.13);--mut:#a8aacb;--text:#f5f5fc}
+.cc{display:block!important;height:auto!important;min-width:0!important;overflow:visible!important;background:none!important;padding:0!important;font-size:14px;line-height:1.4;color:var(--text)}
+.cc .card{margin:0;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:22px}
+.cc .card h2{margin:0 0 10px;min-height:18px}
+.cc .card h2 .hd{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0}
+.cc .card h2 .hd .btn{min-height:34px;padding:4px 12px;font-size:13px}
+.cc .rng button{min-height:32px;padding:3px 11px;font-size:12px}
+[data-off]{display:none!important}
+.cerr{margin:0 0 8px;padding:7px 10px;border-radius:10px;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.5);color:#ffb3b3;font-size:12.5px}
+.cc[data-key=gauges] .card,.cc[data-key=powertiles] .card{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gauges .ltile{margin:0;cursor:default}
+.vlist .vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);color:var(--mut)}
+.vlist .vrow:last-child{border-bottom:0} .vlist .vrow b{font-size:19px;font-weight:600;color:var(--text)}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:10px} .frow>span{color:var(--mut)}
+.two{display:flex;gap:6px} .two>*{flex:1}
+.scenes{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))} .scenes .scene{min-height:62px}
+.scenes.six{margin-bottom:10px}
+.levelbig{display:flex;gap:18px;align-items:center;flex-wrap:wrap} .levelinfo{flex:1;min-width:150px} .levelinfo .callout{margin-top:10px}
+.tanks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.tank{flex-direction:column;align-items:center;gap:8px;text-align:center} .tankbox{width:62px;height:104px}
+.wxnow{display:flex;gap:14px;align-items:center;margin-bottom:6px} .wxico{font-size:46px;line-height:1} .wxnow b{font-size:32px;font-weight:600} .wxnow .muted{font-size:14px}
+.subh{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin:12px 0 6px;display:flex;justify-content:space-between;align-items:center}
+.cc .card>.subh:first-child{margin-top:0}
+.mapplan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:10px} .mapplan .subh{margin-top:0}
+#map{position:relative;z-index:0;isolation:isolate}
+.chart{min-height:60px}
+#plan{padding:4px 4px 6px} .cc.fur #plan{padding-bottom:62px}
+.cc #hero{padding:10px;margin:0}
+.tile b small{font-size:13px}
+.sheetwrap{z-index:9999}
+.cc[data-key=powertiles] .tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
+.gauges{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.frow{flex-wrap:wrap} .frow .seg{flex-wrap:nowrap} .frow .seg button{padding:6px 11px;font-size:13.5px;white-space:nowrap;min-height:42px}
+.wcrow,.valve{flex-wrap:wrap} .wcrow .btn,.valve .btn{white-space:nowrap}
+.wcrow>div{min-width:0}
