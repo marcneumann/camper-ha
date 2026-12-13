@@ -80,3 +80,20 @@ Dieselbe Oberfläche, aber in Module zerlegt. Jede Karte ist eine eigene Lovelac
 Die Lichtszenen-Skripte `script.camper_scene_*` aus `ha/config/packages/camper.yaml` und das Theme **Camper** sind weiterhin vorhanden (für eigene Automationen oder Dashboards).
 
 Dem Image gehören und bei jedem Containerstart aufgefrischt werden: `configuration.yaml`, `dashboards/`, `themes/`, `packages/`, `www/`. Eigene Automationen, Secrets und alles, was in der Oberfläche erstellt wurde, bleibt unberührt.
+
+## HA-MCP: Live-Zugriff auf die Simulation
+
+Im Image steckt die Integration **HA-MCP** (`custom_components/ha_mcp_tools`, Release `v10.0.0.dev4017` von
+[homeassistant-ai/ha-mcp](https://github.com/homeassistant-ai/ha-mcp), per SHA-256 festgelegt). Sie läuft im
+HA-Core-Container, ein Add-on oder Supervisor ist nicht nötig. Damit kann Claude Dashboards, Automationen, Helfer und
+Entitäten der Simulation direkt ändern, ohne Push, Pull und Build. Karten-Code (`camper-cards.js`) steckt weiter im Image.
+
+Einrichtung:
+
+1. `docker compose pull`, dann `docker compose up -d --force-recreate`. Im Log steht `ha_mcp_tools installed: ...`.
+2. HA: Einstellungen, Geräte & Dienste, Integration hinzufügen, **HA-MCP** wählen.
+3. Zugangsdaten: am besten ein eigener Admin-Benutzer (z. B. `claude-sim`) mit einem langlebigen Token (Profil, Sicherheit).
+4. In der Integration den Zugriff **Local network** aktivieren. Sie zeigt eine URL `http://<server-ip>:9584/private_...`.
+   Diese URL ist das Passwort. Nicht teilen und den Port 9584 nicht ins Internet freigeben.
+5. In Claude einen **neuen** Connector mit eigenem Namen (z. B. `ha-mcp-camper-sim`) mit dieser URL hinzufügen. Den
+   bestehenden Heim-HA-Connector nicht ändern.

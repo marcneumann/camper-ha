@@ -4,6 +4,8 @@ services:
     restart: unless-stopped
     ports:
       - "${HA_PORT:-8333}:8123"
+      # HA-MCP (Live-Zugriff fuer Claude): nur erreichbar, wenn in der Integration "Local network" aktiviert ist
+      - "${HA_MCP_PORT:-9584}:9584"
     volumes:
       - ha_config:/config
     environment:
