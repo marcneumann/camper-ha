@@ -1,10 +1,11 @@
 /* Challenger 260 Graphite floor plan (top view, front = right), modern flat style.
    1 m = 130 px. Layout follows the manufacturer's plan. */
 import { LIGHTS } from './shared.js';
+import { root } from './dom.js';
 
-const svg = document.getElementById('planSvg');
-const tipEl = document.getElementById('tip');
-const hero = document.getElementById('hero');
+const svg = root.getElementById('planSvg');
+const tipEl = root.getElementById('tip');
+const hero = root.getElementById('hero');
 const s = 130, ox = 50, oy = 70;
 const X = m => +(ox + m * s).toFixed(1), Y = m => +(oy + m * s).toFixed(1), L = m => +(m * s).toFixed(1);
 const R = (x, y, w, h, r = 6, fill = 'none', stroke = 'none', ex = '') => `<rect x="${X(x)}" y="${Y(y)}" width="${L(w)}" height="${L(h)}" rx="${r}" fill="${fill}" stroke="${stroke}" ${ex}/>`;
@@ -164,7 +165,7 @@ export const api = {
 const gcache = {};
 function tint(l, color) {
   if (l.outside) return;
-  const id = 'gl_' + l.id; let g = document.getElementById(id);
+  const id = 'gl_' + l.id; let g = root.getElementById(id);
   if (!g) { const ns = 'http://www.w3.org/2000/svg'; g = document.createElementNS(ns, 'radialGradient'); g.id = id; g.innerHTML = '<stop offset="0" stop-opacity=".9"/><stop offset="1" stop-opacity="0"/>'; svg.querySelector('defs').appendChild(g); $(`[data-glow="${l.id}"]`).setAttribute('fill', `url(#${id})`); }
   g.children[0].setAttribute('stop-color', color); g.children[1].setAttribute('stop-color', color);
 }

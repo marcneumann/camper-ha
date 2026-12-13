@@ -48,9 +48,18 @@ Entitäten werden über ihre MQTT-Unique-ID (`camper_sim_*`) gefunden, Umbenenne
 Seite nach Änderungen an `mockup/src` neu bauen: `cd mockup && npm install && node build.mjs` (aktualisiert auch `ha/config/www/camper.html`).
 Noch nicht angebunden: Kartenposition (feste Beispielposition), Fahrtenverlauf und Einstellungs-Regler. Mit einer echten Webasto ersetzt eine W-Bus-Brücke den Simulator und stellt dieselben Entitäten bereit.
 
-## Lovelace-Dashboard (Apple-Stil)
+## Camper-Dashboard in Lovelace (Seitenleiste: **Camper**)
 
-Ein zweites, natives Dashboard steht als **Camper** (Symbol: Van) in der HA-Seitenleiste. Es nutzt nur eingebaute Karten (Sections-Layout, Tile-Karten mit Bedienfunktionen) und das Theme **Camper** (hell und dunkel, runde Karten, iOS-Blau/Grün). Ansichten: Home, Lichter, Strom, Wasser, Klima, Reisen. Kein Token nötig, funktioniert in der HA-App und im Browser; auf dem iPad die HA-App oder Safari > Zum Home-Bildschirm nutzen.
+Dasselbe Dashboard wie die Seite oben, aber als Lovelace-Dashboard: Es steht in der HA-Seitenleiste, nutzt die HA-Anmeldung (**kein Token nötig**) und läuft auch in der HA-App.
+
+- Technik: eine eigene Lovelace-Karte `custom:camper-dashboard-card` (`mockup/src/card.js`, gebaut nach `ha/config/www/camper-card.js`). `configuration.yaml` lädt sie über `frontend: extra_module_url`, das Dashboard `ha/config/dashboards/camper_live.yaml` ist eine Panel-Ansicht mit genau dieser Karte. Die Versionsnummer hinter `?v=` in `configuration.yaml` setzt `node build.mjs` automatisch (Cache-Busting).
+- Die Karte findet die Entitäten über die Entity-Registry (MQTT-Unique-ID `camper_sim_*`). Dafür braucht der HA-Benutzer Administratorrechte.
+- Auf dem iPad die Seitenleiste ausblenden (Profil > Seitenleiste immer ausblenden), dann hat die Karte die volle Breite. Mit offener Seitenleiste passt alles auch noch, nur der Grundriss wird kleiner.
+- Die Seite `/local/camper.html` (mit Token) gibt es weiterhin.
+
+## Natives Lovelace-Dashboard (Apple-Stil, Sidebar: **Camper (nativ)**)
+
+Ein weiteres, natives Dashboard aus eingebauten Karten. Es nutzt nur eingebaute Karten (Sections-Layout, Tile-Karten mit Bedienfunktionen) und das Theme **Camper** (hell und dunkel, runde Karten, iOS-Blau/Grün). Ansichten: Home, Lichter, Strom, Wasser, Klima, Reisen. Kein Token nötig, funktioniert in der HA-App und im Browser; auf dem iPad die HA-App oder Safari > Zum Home-Bildschirm nutzen.
 
 - Die Lichtszenen (Welcome, Cosy, Reading, Movie, Good night, All off) sind die Skripte `script.camper_scene_*` aus `ha/config/packages/camper.yaml`.
 - Die älteren Seiten gibt es weiterhin: **Camper (basic)** in der Seitenleiste und die eigenständige Seite unter `/local/camper.html`.

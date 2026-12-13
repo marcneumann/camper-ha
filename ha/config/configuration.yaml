@@ -9,6 +9,8 @@ homeassistant:
 
 frontend:
   themes: !include_dir_merge_named themes
+  extra_module_url:
+    - /local/camper-card.js?v=639b5a41
 
 # Broker is a sibling container; MQTT integration is configured via UI
 # (host: mqtt, port: 1883) unless a config entry is added automatically below.
@@ -29,10 +31,16 @@ automation: !include automations.yaml
 lovelace:
   mode: storage
   dashboards:
-    camper-home:
+    camper-live:
       mode: yaml
       title: Camper
       icon: mdi:van-utility
+      show_in_sidebar: true
+      filename: dashboards/camper_live.yaml
+    camper-home:
+      mode: yaml
+      title: Camper (nativ)
+      icon: mdi:view-dashboard-outline
       show_in_sidebar: true
       filename: dashboards/camper_home.yaml
     camper-dash:

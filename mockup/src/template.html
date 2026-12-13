@@ -262,6 +262,12 @@
     #tab-cabin .levelbig .kv{font-size:13px} #tab-cabin .lvladvice{font-size:12.5px;padding:8px 10px}
     #tab-water .wcrow .btn,#tab-water .valve .btn{padding:4px 10px;min-height:34px;font-size:12px;white-space:nowrap} #tab-water .wcrow small{font-size:8.5px;letter-spacing:1px} #tab-water .valve{font-size:13px} #tab-water .stack .btn{min-height:40px}
   }
+  /* schmale Breite (z. B. iPad mit offener HA-Seitenleiste) */
+  @media (max-width:1300px){#levelchip span{display:none} #levelchip{padding:5px 12px 5px 6px}}
+  @media (max-width:1100px){
+    #levelchip{padding:5px 12px 5px 6px} .toolbar .btn,.toolbar .seg button{min-height:38px;padding:6px 11px;font-size:14px} .toolbar{gap:8px}
+    #tab-climate .g3{grid-template-columns:repeat(3,minmax(0,1fr))} #tab-climate .stepper button{width:40px;height:40px} #tab-climate .stepper .big{font-size:28px;min-width:90px} #tab-climate .seg button{min-height:34px} #tab-climate .tgl{min-height:44px}
+  }
 </style>
 </head>
 <body>

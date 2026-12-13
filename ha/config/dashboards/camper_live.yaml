@@ -1,0 +1,10 @@
+# Camper-Dashboard als Lovelace-Karte (siehe mockup/src/card.js, gebaut nach www/camper-card.js).
+# Eine Panel-Ansicht: die Karte füllt den ganzen Bildschirm, Navigation (Übersicht, Kabine, ...) steckt in der Karte.
+title: Camper
+views:
+  - title: Camper
+    path: camper
+    icon: mdi:van-utility
+    panel: true
+    cards:
+      - type: custom:camper-dashboard-card

@@ -1,9 +1,10 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { root } from './dom.js';
 
 /* Real map: OpenStreetMap tiles (dark via CSS filter), RainViewer radar, OSRM routing, Nominatim search.
    Needs internet in the browser. Past routes and the camper position are fake sample data. */
-const $ = s => document.querySelector(s);
+const $ = s => root.querySelector(s);
 const CAMPER = [45.56, 5.79];
 const PAST = [
   { name: 'Lyon → Lac Bleu', color: '#3fb6a8', pts: [[45.764, 4.836], CAMPER] },
@@ -67,18 +68,18 @@ async function dodge() {
 function setMode(m, only) {
   if (only) { Object.keys(mode).forEach(k => mode[k] = k === m); } else mode[m] = !mode[m];
   Object.keys(grp).forEach(k => mode[k] ? grp[k].addTo(map) : map.removeLayer(grp[k]));
-  document.querySelectorAll('#mapmodes [data-m]').forEach(b => { if (b.dataset.m !== 'radar') b.classList.toggle('on', !!mode[b.dataset.m]); });
+  root.querySelectorAll('#mapmodes [data-m]').forEach(b => { if (b.dataset.m !== 'radar') b.classList.toggle('on', !!mode[b.dataset.m]); });
 }
 
 export function initMap() {
   if (inited) { setTimeout(() => map.invalidateSize(), 50); return; }
   inited = true;
-  map = L.map('map', { zoomControl: true }).setView([45.3, 5.4], 8);
+  map = L.map($('#map'), { zoomControl: true }).setView([45.3, 5.4], 8);
   map.createPane('radar').style.zIndex = 250;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   L.marker(CAMPER, { icon: L.divIcon({ className: '', html: '<div class="mk" style="background:#3fb6a8"></div>', iconSize: [14, 14] }), zIndexOffset: 1000 }).bindTooltip('Camper · Camping Lac Bleu').addTo(map);
   grp.past.addTo(map); loadPast(); radar();
-  document.querySelectorAll('#mapmodes [data-m]').forEach(b => b.onclick = () => {
+  root.querySelectorAll('#mapmodes [data-m]').forEach(b => b.onclick = () => {
     if (b.dataset.m === 'radar') { radarOn = !radarOn; b.classList.toggle('on', radarOn); if (radarLayer) radarOn ? radarLayer.addTo(map) : map.removeLayer(radarLayer); return; }
     if (b.dataset.m === 'next' && !grp.next.getLayers().length) { route($('#dest').value); return; }
     if (b.dataset.m === 'rain' && !grp.rain.getLayers().length) { dodge(); return; }

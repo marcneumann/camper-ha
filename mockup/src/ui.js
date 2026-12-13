@@ -2,15 +2,16 @@ import { api } from './plan.js';
 import { LIGHTS, SENSORS } from './shared.js';
 import { initMap } from './map.js';
 import { ha } from './ha.js';
+import { root } from './dom.js';
 
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const $ = (s, r = root) => r.querySelector(s), $$ = (s, r = root) => [...r.querySelectorAll(s)];
 
 /* ---------- tabs ---------- */
 function showTab(id) {
   if (!$('#tab-' + id)) id = 'overview';
   $$('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + id));
   $$('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
-  try { history.replaceState(null, '', '#' + id); } catch (e) { /* file preview */ }
+  if (!globalThis.__camperRoot) try { history.replaceState(null, '', '#' + id); } catch (e) { /* file preview */ }
   if (id === 'trips') initMap();
   window.dispatchEvent(new Event('resize'));
 }
@@ -321,10 +322,10 @@ ha.onStatus(st => { if (st === 'live') { syncFromHA(); refreshLive(); toast('Mit
 
 const dlg = $('#hadlg'), msg = t => $('#ha-msg').textContent = t;
 function openDlg() { const c = ha.conf() || {}; $('#ha-url').value = c.url || (/^https?:/.test(location.protocol) ? location.origin : ''); $('#ha-token').value = c.token || ''; msg(''); dlg.style.display = 'flex'; }
-$('#pill-ha').onclick = openDlg;
+$('#pill-ha').onclick = () => { if (!ha.hosted) openDlg(); };
 $('#ha-demo').onclick = () => { ha.forget(); dlg.style.display = 'none'; toast('Demodaten'); };
 $('#ha-go').onclick = async () => { msg('Verbinde…'); try { await ha.connect($('#ha-url').value, $('#ha-token').value.trim()); dlg.style.display = 'none'; } catch (e) { msg('✗ ' + e.message); } };
 dlg.onclick = e => { if (e.target === dlg) dlg.style.display = 'none'; };
 const saved = ha.conf(); if (saved) ha.connect(saved.url, saved.token).catch(() => { });
 
-renderLists(); render(); apply(); showTab(location.hash.slice(1) || 'overview');
+renderLists(); render(); apply(); showTab(globalThis.__camperRoot ? 'overview' : (location.hash.slice(1) || 'overview'));
