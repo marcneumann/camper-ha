@@ -9,4 +9,6 @@ cp -f /defaults/configuration.yaml /config/configuration.yaml
 for d in dashboards themes packages www; do
   if [ -d "/defaults/$d" ]; then mkdir -p "/config/$d" && cp -rf "/defaults/$d/." "/config/$d/"; fi
 done
+# dashboards that no longer exist (old native Lovelace pages)
+rm -f /config/dashboards/camper_home.yaml /config/dashboards/camper.yaml
 exec "$@"

@@ -57,11 +57,6 @@ Dasselbe Dashboard wie die Seite oben, aber als Lovelace-Dashboard: Es steht in 
 - Auf dem iPad die Seitenleiste ausblenden (Profil > Seitenleiste immer ausblenden), dann hat die Karte die volle Breite. Mit offener Seitenleiste passt alles auch noch, nur der Grundriss wird kleiner.
 - Die Seite `/local/camper.html` (mit Token) gibt es weiterhin.
 
-## Natives Lovelace-Dashboard (Apple-Stil, Sidebar: **Camper (nativ)**)
+Die Lichtszenen-Skripte `script.camper_scene_*` aus `ha/config/packages/camper.yaml` und das Theme **Camper** sind weiterhin vorhanden (für eigene Automationen oder Dashboards).
 
-Ein weiteres, natives Dashboard aus eingebauten Karten. Es nutzt nur eingebaute Karten (Sections-Layout, Tile-Karten mit Bedienfunktionen) und das Theme **Camper** (hell und dunkel, runde Karten, iOS-Blau/Grün). Ansichten: Home, Lichter, Strom, Wasser, Klima, Reisen. Kein Token nötig, funktioniert in der HA-App und im Browser; auf dem iPad die HA-App oder Safari > Zum Home-Bildschirm nutzen.
-
-- Die Lichtszenen (Welcome, Cosy, Reading, Movie, Good night, All off) sind die Skripte `script.camper_scene_*` aus `ha/config/packages/camper.yaml`.
-- Die älteren Seiten gibt es weiterhin: **Camper (basic)** in der Seitenleiste und die eigenständige Seite unter `/local/camper.html`.
-- Dem Image gehören und bei jedem Containerstart aufgefrischt werden: `configuration.yaml`, `dashboards/`, `themes/`, `packages/`, `www/`. Eigene Automationen, Secrets und alles, was in der Oberfläche erstellt wurde, bleibt unberührt. Zum Anpassen eines Dashboards eine Kopie unter neuem Namen anlegen und in `configuration.yaml` registrieren (sonst wird die Änderung beim Neustart überschrieben).
-- Entity-IDs folgen der HA-Benennung aus dem Entitätsnamen, z. B. `light.camper_lounge_main_light`. Die Dashboard-Dateien wurden gegen die Entitätsliste des Simulators geprüft.
+Dem Image gehören und bei jedem Containerstart aufgefrischt werden: `configuration.yaml`, `dashboards/`, `themes/`, `packages/`, `www/`. Eigene Automationen, Secrets und alles, was in der Oberfläche erstellt wurde, bleibt unberührt.
