@@ -4,8 +4,8 @@ function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) /
 export function gen(range) {
   const days = range === '7d' ? 7 : 1, step = range === '7d' ? 0.5 : 1 / 12, n = Math.round(days * 24 / step);
   const r = rng(42), nowH = 14.33, last = Math.round(((days - 1) * 24 + nowH) / step);
-  const cloudDay = [0.9, 0.55, 0.8, 0.4, 0.95, 0.7, 0.85], d = { xs: [], solar: [], fcst: [], alt: [], cons: [], soc: [], ext: [], int: [], fridge: [], set: [], fresh: [], grey: [] };
-  let soc = range === '7d' ? 55 : 71, fresh = 82, grey = 12;
+  const cloudDay = [0.9, 0.55, 0.8, 0.4, 0.95, 0.7, 0.85], d = { xs: [], solar: [], fcst: [], alt: [], cons: [], soc: [], ext: [], int: [], fridge: [], set: [], fresh: [], grey: [], gas: [] };
+  let soc = range === '7d' ? 55 : 71, fresh = 82, grey = 12, gas = range === '7d' ? 78 : 56;
   for (let i = 0; i < n; i++) {
     const t = i * step, h = t % 24, day = Math.floor(t / 24), cl = cloudDay[day % 7] * (0.85 + 0.15 * Math.sin(t * 1.9));
     const sun = h > 6.5 && h < 19.5 ? Math.sin(Math.PI * (h - 6.5) / 13) : 0;
@@ -20,10 +20,11 @@ export function gen(range) {
     const inn = ext + 4 + (h > 20.5 || h < 7.5 ? 3.5 : 0) + 1.2 * Math.sin(h);
     const use = (h > 7 && h < 9 ? 7 : 0) + (h > 12 && h < 13.5 ? 5 : 0) + (h > 18 && h < 21 ? 7 : 0) + 0.3;
     fresh -= use * step * 0.7; if (fresh < 30) fresh += 68; grey = grey + use * step * 0.65 * (140 / 140); if (grey > 85) grey = 6;
+    gas = Math.max(0, gas - step * (h < 7.5 || h > 20.5 ? 0.2 : 0.08));
     const live = i <= last;
     d.xs.push(t); d.solar.push(live ? solar : null); d.fcst.push(i >= last ? solar : null); d.alt.push(live ? alt : null); d.cons.push(live ? cons : null);
     d.soc.push(live ? soc : null); d.ext.push(live ? ext : null); d.int.push(live ? inn : null); d.fridge.push(live ? 4.6 + 0.5 * Math.sin(t * 9) : null);
-    d.set.push(heat); d.fresh.push(live ? Math.max(0, fresh) : null); d.grey.push(live ? grey : null);
+    d.set.push(heat); d.fresh.push(live ? Math.max(0, fresh) : null); d.grey.push(live ? grey : null); d.gas.push(live ? gas : null);
   }
   d.days = days; return d;
 }

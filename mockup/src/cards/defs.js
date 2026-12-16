@@ -126,7 +126,7 @@ export const CARDS = {
         .map(([k, t, v, d]) => `<div class="valve" data-opt="${k}"><span>${t}</span><span><span class="st" data-valvest="${v}"></span> <button class="btn" data-valve="${v}"${d}>Umschalten</button></span></div>`).join('')}`,
   },
   waterchart: {
-    type: 'camper-waterchart-card', title: 'Tankfüllstände im Zeitverlauf', desc: 'Frisch- und Grauwasser über 24 Stunden oder 7 Tage', cols: 12, opts: [], extra: { height: 135 }, head: RNG('water'),
+    type: 'camper-waterchart-card', title: 'Tankfüllstände im Zeitverlauf', desc: 'Frischwasser, Grauwasser und Gas über 24 Stunden oder 7 Tage', cols: 12, opts: [], extra: { height: 135 }, head: RNG('water'),
     tpl: cfg => `<div class="legend" id="lg-water"></div><div class="chart" id="ch-water" data-h="${cfg.height || 135}"></div>`,
   },
 

@@ -35,3 +35,5 @@
 .frow{flex-wrap:wrap} .frow .seg{flex-wrap:nowrap} .frow .seg button{padding:6px 11px;font-size:13.5px;white-space:nowrap;min-height:42px}
 .wcrow,.valve{flex-wrap:wrap} .wcrow .btn,.valve .btn{white-space:nowrap}
 .wcrow>div{min-width:0}
+.cc .wcrow{box-sizing:border-box;max-width:100%} .cc .wcrow>div{flex:1 1 120px} .cc .wcrow .btn{flex:1 1 auto;max-width:100%;white-space:normal;text-align:center}
+.cc .stepper{gap:8px;max-width:100%} .cc .stepper .big{min-width:0;flex:1 1 auto;font-size:32px;white-space:nowrap} .cc .stepper button{flex:none;width:38px;height:38px}

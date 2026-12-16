@@ -107,7 +107,7 @@ export function mount(root, opts = {}) {
     });
     ch('ch-soc', el => { const d = st.getSeries(ranges.soc); chart(el, { series: [{ name: 'Batterie', color: '#6ddf8a', xs: d.xs, data: d.soc, fill: true, u: ' %', dec: 0 }], days: d.days, unit: '%', yMax: 100, height: +el.dataset.h || 130 }); });
     ch('ch-water', el => {
-      const d = st.getSeries(ranges.water), ws = [{ name: 'Frisch', color: '#4aa8ff', xs: d.xs, data: d.fresh, fill: true, u: ' %' }, { name: 'Grau', color: '#9aa5b1', xs: d.xs, data: d.grey, fill: true, u: ' %' }];
+      const d = st.getSeries(ranges.water), ws = [{ name: 'Frisch', color: '#4aa8ff', xs: d.xs, data: d.fresh, fill: true, u: ' %' }, { name: 'Grau', color: '#9aa5b1', xs: d.xs, data: d.grey, fill: true, u: ' %' }, { name: 'Gas', color: '#ff9f43', xs: d.xs, data: d.gas, fill: true, u: ' %' }];
       legend($('#lg-water'), ws); chart(el, { series: ws, days: d.days, unit: '%', yMax: 100, height: +el.dataset.h || 135 });
     });
     ch('ch-climate', el => {

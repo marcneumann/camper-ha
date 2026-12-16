@@ -127,9 +127,9 @@ async function loadLive(r) {
   const days = r === '7d' ? 7 : 1, step = r === '7d' ? 1800e3 : 300e3, d0 = new Date(); d0.setHours(0, 0, 0, 0);
   const start = d0.getTime() - (days - 1) * 864e5, end = d0.getTime() + 864e5;
   try {
-    const h = await ha.history(['solar_power', 'usage_power', 'battery_soc', 'exterior_temperature', 'interior_temperature', 'fridge_temperature', 'fresh_water', 'grey_water'], start, end, step);
+    const h = await ha.history(['solar_power', 'usage_power', 'battery_soc', 'exterior_temperature', 'interior_temperature', 'fridge_temperature', 'fresh_water', 'grey_water', 'gas_level'], start, end, step);
     const n = h.solar_power.length, xs = [...Array(n)].map((_, i) => i * step / 36e5), none = xs.map(() => null);
-    liveCache[r] = { days, xs, solar: h.solar_power, fcst: none, alt: none, cons: h.usage_power, soc: h.battery_soc, ext: h.exterior_temperature, int: h.interior_temperature, fridge: h.fridge_temperature, set: xs.map(() => S.heatSet), fresh: h.fresh_water, grey: h.grey_water };
+    liveCache[r] = { days, xs, solar: h.solar_power, fcst: none, alt: none, cons: h.usage_power, soc: h.battery_soc, ext: h.exterior_temperature, int: h.interior_temperature, fridge: h.fridge_temperature, set: xs.map(() => S.heatSet), fresh: h.fresh_water, grey: h.grey_water, gas: h.gas_level };
   } catch (e) { console.warn('history failed', e); }
 }
 let liveTimer = null;
