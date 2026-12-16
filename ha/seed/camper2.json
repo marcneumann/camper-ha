@@ -10,7 +10,7 @@
       "sections": [
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 3,
           "cards": [
             {
               "type": "custom:camper-gauges-card",
@@ -23,7 +23,7 @@
               "solar": true,
               "fuel": false,
               "grid_options": {
-                "columns": 12,
+                "columns": 27,
                 "rows": "auto"
               }
             },
@@ -38,6 +38,36 @@
               "shore": true,
               "tanks": true,
               "furniture": false,
+              "grid_options": {
+                "columns": 27,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-scenes-card",
+              "hide_title": false,
+              "welcome": true,
+              "cosy": true,
+              "reading": true,
+              "movie": true,
+              "goodnight": true,
+              "off": true,
+              "grid_options": {
+                "columns": 9,
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:camper-quick-card",
+              "hide_title": false,
+              "heater": true,
+              "fan": true,
+              "pump": true,
+              "lock_back": true,
+              "lock_cab": true,
+              "shore": true,
+              "bed": true,
+              "table": true,
               "grid_options": {
                 "columns": 12,
                 "rows": "auto"
@@ -64,41 +94,6 @@
               "tomorrow": true,
               "grid_options": {
                 "columns": 6,
-                "rows": "auto"
-              }
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "cards": [
-            {
-              "type": "custom:camper-scenes-card",
-              "hide_title": false,
-              "welcome": true,
-              "cosy": true,
-              "reading": true,
-              "movie": true,
-              "goodnight": true,
-              "off": true,
-              "grid_options": {
-                "columns": 12,
-                "rows": "auto"
-              }
-            },
-            {
-              "type": "custom:camper-quick-card",
-              "hide_title": false,
-              "heater": true,
-              "fan": true,
-              "pump": true,
-              "lock_back": true,
-              "lock_cab": true,
-              "shore": true,
-              "bed": true,
-              "table": true,
-              "grid_options": {
-                "columns": 12,
                 "rows": "auto"
               }
             },
@@ -192,7 +187,7 @@
       "sections": [
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 3,
           "cards": [
             {
               "type": "custom:camper-powertiles-card",
@@ -202,25 +197,20 @@
               "usage": true,
               "full": true,
               "grid_options": {
-                "columns": 12,
+                "columns": 36,
                 "rows": "auto"
               }
             },
             {
               "type": "custom:camper-powerchart-card",
               "hide_title": false,
-              "height": 230,
+              "height": 300,
               "soc": true,
               "grid_options": {
-                "columns": 12,
+                "columns": 18,
                 "rows": "auto"
               }
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "cards": [
+            },
             {
               "type": "custom:camper-sources-card",
               "hide_title": false,
@@ -232,11 +222,14 @@
               "fan": true,
               "pump": true,
               "grid_options": {
-                "columns": 12,
-                "rows": "auto"
+                "columns": 18
               }
             }
-          ]
+          ],
+          "background": {
+            "color": "deep-purple",
+            "opacity": 8
+          }
         }
       ]
     },
@@ -249,7 +242,7 @@
       "sections": [
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 3,
           "cards": [
             {
               "type": "custom:camper-tanks-card",
@@ -258,32 +251,18 @@
               "grey": true,
               "gas": true,
               "grid_options": {
-                "columns": 6,
-                "rows": "auto"
+                "columns": 12,
+                "rows": 6
               }
             },
             {
               "type": "custom:camper-toilet-card",
               "hide_title": false,
               "grid_options": {
-                "columns": 6,
-                "rows": "auto"
+                "columns": 12,
+                "rows": 6
               }
             },
-            {
-              "type": "custom:camper-waterchart-card",
-              "hide_title": false,
-              "height": 135,
-              "grid_options": {
-                "columns": 12,
-                "rows": "auto"
-              }
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "cards": [
             {
               "type": "custom:camper-valves-card",
               "hide_title": false,
@@ -294,6 +273,15 @@
               "low": true,
               "grid_options": {
                 "columns": 12,
+                "rows": 6
+              }
+            },
+            {
+              "type": "custom:camper-waterchart-card",
+              "hide_title": false,
+              "height": 135,
+              "grid_options": {
+                "columns": "full",
                 "rows": "auto"
               }
             }
@@ -310,7 +298,7 @@
       "sections": [
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 3,
           "cards": [
             {
               "type": "custom:camper-heater-card",
@@ -319,7 +307,7 @@
               "power": true,
               "state": true,
               "grid_options": {
-                "columns": 6,
+                "columns": 12,
                 "rows": "auto"
               }
             },
@@ -328,24 +316,10 @@
               "hide_title": false,
               "hint": true,
               "grid_options": {
-                "columns": 6,
-                "rows": "auto"
-              }
-            },
-            {
-              "type": "custom:camper-tempchart-card",
-              "hide_title": false,
-              "height": 160,
-              "grid_options": {
                 "columns": 12,
                 "rows": "auto"
               }
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "cards": [
+            },
             {
               "type": "custom:camper-climate-card",
               "hide_title": false,
@@ -357,6 +331,19 @@
                 "rows": "auto"
               }
             },
+            {
+              "type": "custom:camper-tempchart-card",
+              "hide_title": false,
+              "height": 160,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
             {
               "type": "custom:camper-weather-card",
               "hide_title": false,
