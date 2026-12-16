@@ -83,7 +83,7 @@ Dem Image gehören und bei jedem Containerstart aufgefrischt werden: `configurat
 
 ## HA-MCP: Live-Zugriff auf die Simulation
 
-Im Image steckt die Integration **HA-MCP** (`custom_components/ha_mcp_tools`, Release `v10.0.0.dev4017` von
+Im Image steckt die Integration **HA-MCP** (`custom_components/ha_mcp_tools`, Release `v10.0.0.dev4067` von
 [homeassistant-ai/ha-mcp](https://github.com/homeassistant-ai/ha-mcp), per SHA-256 festgelegt). Sie läuft im
 HA-Core-Container, ein Add-on oder Supervisor ist nicht nötig. Damit kann Claude Dashboards, Automationen, Helfer und
 Entitäten der Simulation direkt ändern, ohne Push, Pull und Build. Karten-Code (`camper-cards.js`) steckt weiter im Image.
