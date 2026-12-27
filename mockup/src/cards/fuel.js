@@ -159,7 +159,8 @@ export function mountFuel(root, { kind, cfg, toast }) {
     const persons = Math.max(1, Math.round(+q('#t-pers').value) || 1);
     const row = (a, b) => `<span>${a}</span><span>${b}</span>`;
     q('#t-out').innerHTML = t.error ? `<span class="muted">${t.error}</span>` : row('Gefahren', nf(t.km) + ' km') + row('Spritkosten', money(t.cost)) + (persons > 1 ? row('Pro Person', money(t.cost / persons)) : '')
-      + row('Verbrauch ca.', nf(t.liters, 0) + ' l') + row(`An der Zapfsäule bezahlt (${t.fills}×)`, money(t.paid)) + (t.partial ? row('Hinweis', 'Zeitraum ist nicht ganz mit Tankungen belegt') : '');
+      + row('Verbrauch ca.', nf(t.liters, 0) + ' l') + row(`An der Zapfsäule bezahlt (${t.fills}×)`, money(t.paid)) + (t.partial ? row('Hinweis', 'Zeitraum ist nicht ganz mit Tankungen belegt') : '')
+      + (t.ignoredOdometer ? row('Hinweis', `Kilometerzähler (${nf(t.ignoredOdometer)} km) passt nicht zur letzten Tankung und zählt nicht mit`) : '');
   }
 
   const draw = () => (kind === 'fuel' ? list() : figures());

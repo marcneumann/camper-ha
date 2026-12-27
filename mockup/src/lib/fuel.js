@@ -85,6 +85,9 @@ function kmAt(points, date, side) {
   return before.km + (after.km - before.km) * (dayNo(date) - dayNo(before.date)) / (dayNo(after.date) - dayNo(before.date));
 }
 
+/** a live odometer further than this beyond the last logged fill does not belong to the log (or fills are missing) */
+export const MAX_UNLOGGED_KM = 2000;
+
 /** cost of the driving between two days; now = {date, km} of the live odometer (optional) */
 export function trip(entries, from, to, now) {
   const s = stats(entries);
@@ -92,13 +95,16 @@ export function trip(entries, from, to, now) {
   if (!from || !to || from > to) return { error: 'Bitte einen gültigen Zeitraum wählen.' };
   const points = sortEntries(entries).map(e => ({ date: e.date, km: e.km }));
   const last = points[points.length - 1];
-  if (now && now.km >= last.km && now.date >= last.date) points.push(now);
+  const gap = now ? now.km - last.km : 0;
+  const off = gap > MAX_UNLOGGED_KM;
+  if (now && !off && gap >= 0 && now.date >= last.date) points.push(now);
   const km = Math.round(kmAt(points, to, 'to') - kmAt(points, from, 'from'));
   const paid = entries.filter(e => e.date >= from && e.date <= to);
   return {
     km, cost: km * s.costPerKm, liters: km * s.per100 / 100,
     paid: sum(paid, e => e.total), fills: paid.length,
     partial: from < points[0].date || to > points[points.length - 1].date,
+    ignoredOdometer: off ? now.km : null,
   };
 }
 

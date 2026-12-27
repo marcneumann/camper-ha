@@ -69,3 +69,11 @@ test('the per-litre limit depends on the currency', () => {
   assert.equal(price(31000, 50, 'auto', 'HUF').mode, 'total');
   assert.equal(price(18.5, 50, 'auto', 'CHF').mode, 'total');
 });
+
+test('a live odometer far beyond the log is ignored', () => {
+  const two = [e(1, '2026-12-17', 3800, 32, 63.1), e(2, '2026-12-27', 4000, 30, 54.94)];
+  const t = trip(two, '2026-11-27', '2026-12-27', { date: '2026-12-27', km: 48213 });
+  assert.equal(t.km, 200);
+  near(t.cost, 54.94);
+  assert.equal(t.ignoredOdometer, 48213);
+});
