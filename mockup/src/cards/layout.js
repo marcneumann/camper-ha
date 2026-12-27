@@ -29,7 +29,7 @@ export const DASHBOARD = {
       section(3, card('heater', 12), card('fan', 12), card('climate', 12), card('tempchart', { columns: 'full' }, { height: 160 })),
       section(1, card('weather', 12))),
     view('Reisen', NAV.views.trips, 'mdi:compass-outline',
-      section(2, card('map', 12, { height: 420 })),
-      section(1, card('trips', 12), card('vehicle', 12))),
+      section(2, card('map', 12, { height: 420 }), card('fuelstats', 12)),
+      section(1, card('fuel', 12), card('trips', 12), card('vehicle', 12))),
   ],
 };

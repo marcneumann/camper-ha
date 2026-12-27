@@ -198,7 +198,7 @@ class Camper:
             "grey_water": round(self.grey, 1),
             "gas_level": round(self.gas, 1),
             "fuel_level": round(self.fuel, 1),
-            "fuel_range": round(self.fuel * 8.1),
+            "fuel_range": round(self.fuel * 6.5),
             "odometer": round(self.odometer),
             "starter_voltage": 12.6,
             "toilet_sealings": self.sealings,

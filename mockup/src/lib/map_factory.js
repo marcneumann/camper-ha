@@ -53,7 +53,7 @@ async function route(name) {
   L.polyline(r.line, { color: '#ffd166', weight: 5, dashArray: '10 8' }).addTo(grp.next);
   L.marker(dest, { icon: L.divIcon({ className: '', html: '<div class="mk" style="background:#ffd166"></div>', iconSize: [14, 14] }) }).bindTooltip(label).addTo(grp.next);
   const kv = $('#routekv'); const km = r.km ? Math.round(r.km) + ' km' : 'k. A. (offline)', t = r.min ? Math.floor(r.min / 60) + ' Std ' + String(Math.round(r.min % 60)).padStart(2, '0') : 'k. A.';
-  kv.innerHTML = `<span>Entfernung</span><span>${km}</span><span>Fahrzeit</span><span>${t}</span><span>Diesel nötig?</span><span>${r.km && r.km > 480 ? 'Ja, unterwegs tanken' : 'Nein (Reichweite 520 km)'}</span>`;
+  kv.innerHTML = `<span>Entfernung</span><span>${km}</span><span>Fahrzeit</span><span>${t}</span><span>Diesel nötig?</span><span>${r.km && r.km > 380 ? 'Ja, unterwegs tanken' : 'Nein (Reichweite 416 km)'}</span>`;
   setMode('next', true); map.fitBounds(L.latLngBounds(r.line).pad(0.15)); note('OpenStreetMap · Live-Regenradar');
 }
 async function dodge() {

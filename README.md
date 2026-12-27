@@ -77,6 +77,12 @@ Dieselbe Oberfläche, aber in Module zerlegt. Jede Karte ist eine eigene Lovelac
 - **Standardlayout wiederherstellen:** Die Datei `/config/.storage/lovelace.camper2` wird nur beim allerersten Start angelegt und danach nie überschrieben, damit deine Änderungen Updates überstehen. Zum Zurücksetzen die Datei löschen (oder den Container einmal mit `CAMPER2_RESET=1` starten) und HA neu starten.
 - Technik: `mockup/src/cards.js` und `mockup/src/cards/defs.js` (Definitionen), gebaut nach `ha/config/www/camper-cards.js`. Das Standardlayout steht in `mockup/src/cards/layout.js` und landet als `ha/seed/camper2.json` im Image; `ha/seed_dashboards.py` trägt es beim Start ein.
 
+### Tankbuch (Seite Reisen)
+
+Zwei Karten: `camper-fuel-card` (Tankung mit Datum, Kilometerstand, Liter und Preis erfassen, ändern, löschen, als CSV exportieren) und `camper-fuelstats-card` (Verbrauch, Kosten, Preisverlauf, Reichweite, Tripkosten für einen Zeitraum). Die Währung wird pro Tankung gewählt, alle Auswertungen sind in CHF: Entweder wird der bei Revolut abgebuchte CHF-Betrag eingetragen, sonst gilt der EZB-Referenzkurs des Tanktags (api.frankfurter.dev; eine öffentliche Kurshistorie von Revolut wurde nicht gefunden). Ein kleiner Preis wird als Literpreis gelesen, ein großer als Gesamtbetrag (Grenze je Währung, CHF/EUR: 4). Tankgröße: 65 l. Der Verbrauch wird von Volltank zu Volltank berechnet. Die Einträge liegen in Home Assistant (`frontend` System-Daten, Schlüssel `camper_fuel`), Speichern geht nur mit Administratorrechten. Tests: `cd mockup && node --test test/fuel.test.mjs`.
+
+Ein bereits vorhandenes Dashboard bekommt neue Karten nicht automatisch: Bearbeiten > Karte hinzufügen > „Camper“.
+
 Die Lichtszenen-Skripte `script.camper_scene_*` aus `ha/config/packages/camper.yaml` und das Theme **Camper** sind weiterhin vorhanden (für eigene Automationen oder Dashboards).
 
 Dem Image gehören und bei jedem Containerstart aufgefrischt werden: `configuration.yaml`, `dashboards/`, `themes/`, `packages/`, `www/`. Eigene Automationen, Secrets und alles, was in der Oberfläche erstellt wurde, bleibt unberührt.

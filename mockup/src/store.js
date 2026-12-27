@@ -21,7 +21,7 @@ export const SCENE_NAMES = { welcome: 'Willkommen', cosy: 'Gemütlich', reading:
 const LKEY = { kitchen: 'light_kitchen', loungeMain: 'light_lounge_main', loungeRead: 'light_lounge_read', wardrobe: 'light_wardrobe', garage: 'light_garage', wc: 'light_wc', bedA: 'light_bed_a', bedB: 'light_bed_b', outside: 'light_outside' };
 const SKEY = { door: 'door_main', cabL: 'door_cab_l', cabR: 'door_cab_r', wKitchen: 'win_kitchen', wLoungeL: 'win_lounge_l', wLoungeR: 'win_lounge_r', fanLid: 'fan_lid' };
 export const LIVE = () => ha.status === 'live';
-export const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null, fresh: 68, grey: 34, gas: 52, fuel: 64, range: 520, odo: 48213, startV: 12.6, tint: 21.4, text: 17, tfridge: 4.8, tcab: 23, pitch: 1.4, roll: -0.8, wcN: 23, wcLiner: Date.now() - 9 * 864e5, wcBatt: Date.now() - 4 * 864e5 };
+export const V = { soc: 87, volt: 13.1, cur: 6.2, solar: 312, usage: null, charge: null, fresh: 68, grey: 34, gas: 52, fuel: 64, range: 416, odo: 48213, startV: 12.6, tint: 21.4, text: 17, tfridge: 4.8, tcab: 23, pitch: 1.4, roll: -0.8, wcN: 23, wcLiner: Date.now() - 9 * 864e5, wcBatt: Date.now() - 4 * 864e5 };
 
 /* ---------- subscriptions, toast ---------- */
 const subs = new Set(), dsubs = new Set(), tsubs = new Set();

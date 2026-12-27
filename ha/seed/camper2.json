@@ -382,12 +382,33 @@
                 "columns": 12,
                 "rows": "auto"
               }
+            },
+            {
+              "type": "custom:camper-fuelstats-card",
+              "hide_title": false,
+              "tank": 65,
+              "figures": true,
+              "charts": true,
+              "trip": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
             }
           ]
         },
         {
           "type": "grid",
           "cards": [
+            {
+              "type": "custom:camper-fuel-card",
+              "hide_title": false,
+              "list": true,
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            },
             {
               "type": "custom:camper-trips-card",
               "hide_title": false,

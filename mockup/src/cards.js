@@ -5,6 +5,7 @@ import * as st from './store.js';
 import { mount } from './view.js';
 import { createPlan } from './lib/plan_factory.js';
 import { createMap } from './lib/map_factory.js';
+import { mountFuel, estimateCost } from './cards/fuel.js';
 import { CARDS, LABELS, NAV, defaultsOf } from './cards/defs.js';
 
 const CSS = '__CARDS_CSS__';
@@ -49,18 +50,19 @@ function define(key, def) {
       def.opts.forEach(x => schema.push({ name: x.k, selector: { boolean: {} } }));
       if (def.links) schema.push({ name: 'base_path', selector: { text: {} } });
       if (key === 'weather') schema.push({ name: 'entity', selector: { entity: { domain: 'weather' } } });
-      Object.keys(def.extra || {}).filter(k => k === 'height').forEach(k => schema.push({ name: k, selector: { number: { min: 100, max: 900, step: 10, mode: 'box', unit_of_measurement: 'px' } } }));
+      const X = { height: { number: { min: 100, max: 900, step: 10, mode: 'box', unit_of_measurement: 'px' } }, tank: { number: { min: 20, max: 300, step: 1, mode: 'box', unit_of_measurement: 'l' } } };
+      Object.keys(def.extra || {}).filter(k => X[k]).forEach(k => schema.push({ name: k, selector: X[k] }));
       const labels = { ...LABELS, ...Object.fromEntries(def.opts.map(x => [x.k, x.label])) };
       return { schema, computeLabel: s => labels[s.name] || s.name };
     }
     setConfig(cfg) { this._cfg = { ...dflt, ...cfg }; if (this._built) { this._inner(); } }
     get _c() { return this._cfg || dflt; }
-    set hass(h) { this._hass = h; ha.setHass(h); if (this._wx) this._wx.hass(h); }
+    set hass(h) { this._hass = h; ha.setHass(h); if (this._wx) this._wx.hass(h); if (this._fuel) this._fuel.hass(h); }
     get hass() { return this._hass; }
     getCardSize() { return def.rows || 4; }
     getGridOptions() { return { columns: def.cols || 6, rows: 'auto', min_columns: 3 }; }
     connectedCallback() { this._build(); }
-    disconnectedCallback() { if (this._view) this._view.unmount(); if (this._ro) this._ro.disconnect(); if (this._wx) this._wx.stop(); this._built = false; this._view = null; }
+    disconnectedCallback() { if (this._view) this._view.unmount(); if (this._ro) this._ro.disconnect(); if (this._wx) this._wx.stop(); if (this._fuel) this._fuel.stop(); this._fuel = null; this._built = false; this._view = null; }
 
     _build() {
       if (this._built) return; this._built = true;
@@ -78,6 +80,8 @@ function define(key, def) {
       this._api = api;
       if (key === 'map') { const init = createMap(sh); this._map = init; this._ro = new ResizeObserver(() => init()); this._ro.observe(q('#map')); }
       if (key === 'weather') { this._wx = weather({ root: sh, cfg: () => this._c }); if (this._hass) this._wx.hass(this._hass); }
+      if (def.fuel) { this._fuel = mountFuel(sh, { kind: key, cfg: () => this._c, toast }); if (this._hass) this._fuel.hass(this._hass); }
+      if (key === 'map') this._estimate(sh);
       this._inner();
       st.start(); if (this._hass) ha.setHass(this._hass);
     }
@@ -92,6 +96,17 @@ function define(key, def) {
       if (key === 'map') { const m = sh.querySelector('#map'); if (m) { m.style.height = (+c.height || 420) + 'px'; if (this._map) setTimeout(this._map, 50); } }
       if (def.extra && def.extra.height && key !== 'map') { sh.querySelectorAll('.chart').forEach(e => e.dataset.h = c.height || def.extra.height); if (this._view) this._view.charts(); }
       if (this._wx) this._wx.cfg();
+      if (this._fuel) this._fuel.redraw();
+    }
+    /** adds the expected fuel cost below distance and time of the route planner */
+    _estimate(sh) {
+      const kv = sh.querySelector('#routekv'); if (!kv) return;
+      const add = () => {
+        const m = /Entfernung<\/span><span>(\d+) km/.exec(kv.innerHTML), cost = m && estimateCost(+m[1]);
+        if (cost == null || cost === false || kv.querySelector('.fest')) return;
+        kv.insertAdjacentHTML('beforeend', `<span class="fest">Spritkosten ca.</span><span>${cost.toLocaleString('de-DE', { maximumFractionDigits: 0 })} CHF</span>`);
+      };
+      new MutationObserver(add).observe(kv, { childList: true });
     }
   }
   customElements.define(def.type, El);

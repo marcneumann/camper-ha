@@ -1,6 +1,8 @@
 /* Definitions of the modular Lovelace cards (pure data, no DOM): type, title, options, markup.
    Used by the browser bundle (cards.js) and by build.mjs (to write the default Camper2 dashboard). */
 
+import { FORM_TPL, STATS_TPL } from './fuel_tpl.js';
+
 const o = (k, label, def = true) => ({ k, label, def });
 const BUB = '<svg class="bubsvg" viewBox="-50 -50 100 100"><circle r="46" class="bubring"/><circle r="30" class="bubring thin"/><circle r="14" class="bubring thin"/><line x1="-46" x2="46" class="bubcross"/><line y1="-46" y2="46" class="bubcross"/><circle class="bubdot" r="9"/></svg>';
 const SEG_UD = (key, up, down) => `<div class="seg" data-seg="${key}"><button class="btn" data-v="up">▲ ${up}</button><button class="btn" data-v="down">▼ ${down}</button></div>`;
@@ -160,9 +162,17 @@ export const CARDS = {
     opts: [o('modes', 'Tasten für Routen, Ziel, Regen und Radar'), o('route', 'Zielsuche mit Entfernung und Fahrzeit'), o('rain', 'Dem Regen davonfahren')], extra: { height: 420 }, head: '<span class="muted" style="text-transform:none;letter-spacing:0" id="mapnote">OpenStreetMap · Live-Regenradar</span>',
     tpl: cfg => `<div class="seg" data-opt="modes" style="margin-bottom:8px" id="mapmodes"><button class="btn on" data-m="past">Frühere Routen</button><button class="btn" data-m="next">Nächstes Ziel</button><button class="btn" data-m="rain">Regen ausweichen</button><button class="btn on" data-m="radar" style="margin-left:10px">🌧 Radar</button></div>
       <div id="map" style="height:${+cfg.height || 420}px"></div>
-      <div class="mapplan"><div data-opt="route"><div class="subh">Nächstes Ziel planen</div><input type="text" id="dest" value="Annecy"><div class="kv" style="margin:8px 0" id="routekv"><span>Entfernung</span><span>—</span><span>Fahrzeit</span><span>—</span><span>Diesel nötig?</span><span>Nein (Reichweite 520 km)</span></div><button class="btn on" id="setdest">Suchen &amp; Route</button></div>
+      <div class="mapplan"><div data-opt="route"><div class="subh">Nächstes Ziel planen</div><input type="text" id="dest" value="Annecy"><div class="kv" style="margin:8px 0" id="routekv"><span>Entfernung</span><span>—</span><span>Fahrzeit</span><span>—</span><span>Diesel nötig?</span><span>Nein (Reichweite 416 km)</span></div><button class="btn on" id="setdest">Suchen &amp; Route</button></div>
       <div data-opt="rain"><div class="subh">Dem Regen davonfahren</div><div class="muted small">Findet den nächsten trockenen Ort innerhalb deiner Fahrzeit (nutzt das Radar).</div>
         <label class="small muted">Max. Fahrt: <b id="dv" style="color:var(--text)">2 Std</b></label><input type="range" id="drive" min="1" max="5" step="0.5" value="2"><button class="btn" id="runbtn" style="background:#16324d;border-color:var(--water)">☔ Trockenen Ort finden</button></div></div>`,
+  },
+  fuel: {
+    type: 'camper-fuel-card', title: 'Tanken', desc: 'Tankungen erfassen: Datum, Kilometerstand, Liter und Preis', cols: 12, rows: 8, fuel: true,
+    opts: [o('list', 'Liste der letzten Tankungen')], tpl: () => FORM_TPL,
+  },
+  fuelstats: {
+    type: 'camper-fuelstats-card', title: 'Spritkosten und Verbrauch', desc: 'Durchschnittsverbrauch, Ausgaben, Preisverlauf und Tripkosten aus dem Tankbuch', cols: 12, rows: 8, fuel: true, extra: { tank: 65 },
+    opts: [o('figures', 'Kennzahlen'), o('charts', 'Diagramme'), o('trip', 'Tripkosten')], tpl: () => STATS_TPL,
   },
   trips: {
     type: 'camper-trips-card', title: 'Frühere Fahrten', desc: 'Liste der letzten Fahrten (Beispieldaten)', cols: 6, opts: [],
@@ -170,5 +180,5 @@ export const CARDS = {
   },
 };
 
-export const LABELS = { title: 'Titel (leer = Standard)', hide_title: 'Titel ausblenden', base_path: 'Pfad des Dashboards (für Verweise auf andere Seiten)', entity: 'Wetter-Entität (leer = erste gefundene)', height: 'Höhe in Pixeln' };
+export const LABELS = { title: 'Titel (leer = Standard)', hide_title: 'Titel ausblenden', base_path: 'Pfad des Dashboards (für Verweise auf andere Seiten)', entity: 'Wetter-Entität (leer = erste gefundene)', height: 'Höhe in Pixeln', tank: 'Tankgröße in Litern' };
 export const defaultsOf = def => ({ title: '', hide_title: !!def.noTitle, ...(def.links ? { base_path: NAV.base } : {}), ...(def.extra || {}), ...Object.fromEntries(def.opts.map(x => [x.k, x.def])) });
